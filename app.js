@@ -1,60 +1,886 @@
-/***************************************************************************/
-/*                                                                         */
-/*  This obfuscated code was created by Javascript Obfuscator Free Version.*/
-/*  Paid plans remove this notice and add stronger protection:             */
-/*  https://javascriptobfuscator.com/?src=freebanner-local                 */
-/*                                                                         */
-/***************************************************************************/
-if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){lucide.createIcons();}const firebaseConfig={apiKey:"\x41\x49\x7a\x61\x53\x79\x44\x55\x58\x7a\x39\x54\x32\x58\x49\x4e\x49\x72\x36\x71\x4f\x6a\x42\x79\x79\x64\x48\x79\x62\x54\x61\x36\x62\x65\x41\x70\x36\x56\x51",authDomain:"\x66\x33\x30\x6e\x2d\x64\x38\x62\x62\x62\x2e\x66\x69\x72\x65\x62\x61\x73\x65\x61\x70\x70\x2e\x63\x6f\x6d",projectId:"\x66\x33\x30\x6e\x2d\x64\x38\x62\x62\x62",databaseURL:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x66\x33\x30\x6e\x2d\x64\x38\x62\x62\x62\x2d\x64\x65\x66\x61\x75\x6c\x74\x2d\x72\x74\x64\x62\x2e\x61\x73\x69\x61\x2d\x73\x6f\x75\x74\x68\x65\x61\x73\x74\x31\x2e\x66\x69\x72\x65\x62\x61\x73\x65\x64\x61\x74\x61\x62\x61\x73\x65\x2e\x61\x70\x70",storageBucket:"\x66\x33\x30\x6e\x2d\x64\x38\x62\x62\x62\x2e\x66\x69\x72\x65\x62\x61\x73\x65\x73\x74\x6f\x72\x61\x67\x65\x2e\x61\x70\x70",messagingSenderId:"\x36\x32\x31\x39\x31\x33\x32\x30\x36\x39\x32\x34",appId:"\x31\x3a\x36\x32\x31\x39\x31\x33\x32\x30\x36\x39\x32\x34\x3a\x77\x65\x62\x3a\x32\x36\x39\x33\x63\x38\x37\x33\x64\x33\x63\x34\x31\x36\x30\x37\x39\x38\x38\x62\x61\x39",measurementId:"\x47\x2d\x32\x4d\x4d\x59\x38\x58\x33\x43\x50\x58"};if(!firebase.apps.length){firebase.initializeApp(firebaseConfig);}const db=firebase.database();const auth=firebase.auth();const MAX_AVATAR_RAW_BYTES=5*1024*1024;const AVATAR_TARGET_SIZE=240;const AVATAR_TARGET_QUALITY=0.68;const MAX_AVATAR_DATAURL_CHARS=120000;let allDelegatesData=[];let currentFilter='\x61\x6c\x6c';let currentSearchQuery='';let isAdminLoggedIn=false;let currentAdminUser=null;let currentPageView='\x68\x6f\x6d\x65';let currentDetailedDay=1;let lastCreatedCode='';let pendingAvatarData={'\x70\x2d\x72\x65\x67':'','\x65\x64\x69\x74':''};const SPORTS_LIST=['\x50\x69\x63\x6b\x6c\x65\x62\x61\x6c\x6c','\x42\xf3\x6e\x67\x20\u0111\xe1','\x43\u1ea7\x75\x20\x6c\xf4\x6e\x67','\x42\u01a1\x69\x20\x6c\u1ed9\x69','\x43\x68\u1ea1\x79\x20\x62\u1ed9'];let currentSportTab='\x50\x69\x63\x6b\x6c\x65\x62\x61\x6c\x6c';let currentSportBranch='\x41\x4c\x4c';let currentSportSearch='';const SPORTS_PAGE_SIZE=20;let currentSportPage=1;let currentDrawGroup='\x61\x6c\x6c';let isDrawing=false;let winningHistory=[];const prizeConfig={'\x47\x69\u1ea3\x69\x20\x42\u1ea3\x79':{max:7},'\x47\x69\u1ea3\x69\x20\x53\xe1\x75':{max:6},'\x47\x69\u1ea3\x69\x20\x4e\u0103\x6d':{max:5},'\x47\x69\u1ea3\x69\x20\x54\u01b0':{max:4},'\x47\x69\u1ea3\x69\x20\x42\x61':{max:3},'\x47\x69\u1ea3\x69\x20\x4e\x68\xec':{max:2},'\x47\x69\u1ea3\x69\x20\x4e\x68\u1ea5\x74':{max:1}};let currentPrize='\x47\x69\u1ea3\x69\x20\x42\u1ea3\x79';let prizeCounts={'\x47\x69\u1ea3\x69\x20\x42\u1ea3\x79':0,'\x47\x69\u1ea3\x69\x20\x53\xe1\x75':0,'\x47\x69\u1ea3\x69\x20\x4e\u0103\x6d':0,'\x47\x69\u1ea3\x69\x20\x54\u01b0':0,'\x47\x69\u1ea3\x69\x20\x42\x61':0,'\x47\x69\u1ea3\x69\x20\x4e\x68\xec':0,'\x47\x69\u1ea3\x69\x20\x4e\x68\u1ea5\x74':0};let reelBranchFilter='\x41\x4c\x4c';let reelList=[];let reelIndex=0;let reelPlaying=false;let reelIntervalId=null;let reelProgressRafId=null;let reelSlideStartTime=0;let reelDurationMs=3500;auth.onAuthStateChanged((d)=>{currentAdminUser=d||null;isAdminLoggedIn=Boolean(d);const b=document.getElementById('\x6c\x64\x2d\x61\x75\x74\x68\x2d\x73\x74\x61\x74\x75\x73\x2d\x62\x61\x64\x67\x65');const c=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x61\x75\x74\x68\x2d\x69\x6e\x64\x69\x63\x61\x74\x6f\x72');const e=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x6c\x6f\x67\x67\x65\x64\x2d\x69\x6e\x2d\x61\x63\x74\x69\x6f\x6e\x73');const f=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x63\x75\x72\x72\x65\x6e\x74\x2d\x65\x6d\x61\x69\x6c');const a=document.getElementById('\x68\x65\x61\x64\x65\x72\x2d\x61\x64\x6d\x69\x6e\x2d\x62\x74\x6e');if(isAdminLoggedIn){if(b){b.textContent=`🔓 BTC: ${d.email||'\u0110\xe3\x20\x78\xe1\x63\x20\x74\x68\u1ef1\x63'}`;b.className='\x70\x78\x2d\x33\x2e\x35\x20\x70\x79\x2d\x31\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x66\x75\x6c\x6c\x20\x62\x67\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x35\x30\x30\x2f\x32\x35\x20\x62\x6f\x72\x64\x65\x72\x20\x62\x6f\x72\x64\x65\x72\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x33\x30\x30\x2f\x36\x30\x20\x74\x65\x78\x74\x2d\x5b\x31\x31\x70\x78\x5d\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x74\x65\x78\x74\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x31\x30\x30';}if(c){c.textContent='\u0110\xe3\x20\x78\xe1\x63\x20\x74\x68\u1ef1\x63';c.className='\x74\x65\x78\x74\x2d\x5b\x31\x31\x70\x78\x5d\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x70\x78\x2d\x32\x2e\x35\x20\x70\x79\x2d\x30\x2e\x35\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x66\x75\x6c\x6c\x20\x62\x67\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x31\x30\x30\x20\x74\x65\x78\x74\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x37\x30\x30';}if(e)e.classList.remove('\x68\x69\x64\x64\x65\x6e');if(f)f.textContent=d.email||'';if(a){a.classList.remove('\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x74\x65\x78\x74\x4d\x75\x74\x65\x64');a.classList.add('\x74\x65\x78\x74\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x36\x30\x30','\x62\x67\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x35\x30');a.title=`BTC đã đăng nhập (${d.email})`;}}else{if(b){b.textContent='\ud83d\udd12\x20\x43\x68\u1ebf\x20\u0111\u1ed9\x20\x78\x65\x6d\x20\x28\u0110\u0103\x6e\x67\x20\x6e\x68\u1ead\x70\x20\x42\x54\x43\x20\u0111\u1ec3\x20\x71\x75\x61\x79\x20\x73\u1ed1\x29';b.className='\x70\x78\x2d\x33\x2e\x35\x20\x70\x79\x2d\x31\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x66\x75\x6c\x6c\x20\x62\x67\x2d\x66\x61\x73\x74\x2d\x64\x65\x65\x70\x65\x72\x2f\x37\x30\x20\x62\x6f\x72\x64\x65\x72\x20\x62\x6f\x72\x64\x65\x72\x2d\x66\x61\x73\x74\x2d\x67\x6f\x6c\x64\x2f\x36\x30\x20\x74\x65\x78\x74\x2d\x5b\x31\x31\x70\x78\x5d\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x74\x65\x78\x74\x2d\x61\x6d\x62\x65\x72\x2d\x32\x30\x30';}if(c){c.textContent='\x43\x68\u01b0\x61\x20\u0111\u0103\x6e\x67\x20\x6e\x68\u1ead\x70';c.className='\x74\x65\x78\x74\x2d\x5b\x31\x31\x70\x78\x5d\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x70\x78\x2d\x32\x2e\x35\x20\x70\x79\x2d\x30\x2e\x35\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x66\x75\x6c\x6c\x20\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x31\x30\x30\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x30';}if(e)e.classList.add('\x68\x69\x64\x64\x65\x6e');if(f)f.textContent='';if(a){a.classList.add('\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x74\x65\x78\x74\x4d\x75\x74\x65\x64');a.classList.remove('\x74\x65\x78\x74\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x36\x30\x30','\x62\x67\x2d\x65\x6d\x65\x72\x61\x6c\x64\x2d\x35\x30');a.title='\x51\x75\u1ea3\x6e\x20\x74\x72\u1ecb\x20\x42\x54\x43';}}updateDelegatesUI();updateWinnerHistoryUI();if(currentPageView==='\x73\x70\x6f\x72\x74\x73'){renderSportsView();}});db.ref('\x64\x65\x6c\x65\x67\x61\x74\x65\x73').on('\x76\x61\x6c\x75\x65',(b)=>{const a=b.val();allDelegatesData=[];if(a){Object.keys(a).forEach(b=>{allDelegatesData.push({id:b,firebaseKey:b,...a[b]});});allDelegatesData.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));}updateDelegatesUI();if(currentPageView==='\x73\x70\x6f\x72\x74\x73'){renderSportsView();}if(reelPlaying){renderCurrentReelSlide(false);}},(a)=>{console.error("\x4c\u1ed7\x69\x20\u0111\u1ecd\x63\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x20\x74\u1eeb\x20\x46\x69\x72\x65\x62\x61\x73\x65\x3a",a);});db.ref('\x6c\x75\x63\x6b\x79\x44\x72\x61\x77\x57\x69\x6e\x6e\x65\x72\x73').on('\x76\x61\x6c\x75\x65',(d)=>{const a=d.val();const b=[];const c={'\x47\x69\u1ea3\x69\x20\x42\u1ea3\x79':0,'\x47\x69\u1ea3\x69\x20\x53\xe1\x75':0,'\x47\x69\u1ea3\x69\x20\x4e\u0103\x6d':0,'\x47\x69\u1ea3\x69\x20\x54\u01b0':0,'\x47\x69\u1ea3\x69\x20\x42\x61':0,'\x47\x69\u1ea3\x69\x20\x4e\x68\xec':0,'\x47\x69\u1ea3\x69\x20\x4e\x68\u1ea5\x74':0};if(a){Object.keys(a).forEach(e=>{const d={firebaseKey:e,...a[e]};b.push(d);if(d.prizeWon&&Object.prototype.hasOwnProperty.call(c,d.prizeWon)){c[d.prizeWon]++;}});b.sort((a,b)=>(b.drawnAt||0)-(a.drawnAt||0));}winningHistory=b;prizeCounts=c;updatePrizeCardsUI();updateWinnerHistoryUI();},()=>{});const ALLOWED_BRANCH_CODES=new Set(['\x46\x48\x4e','\x46\x44\x4e','\x46\x53\x47']);const ALLOWED_GROUPS=new Set(['\x43\x42\x4e\x56\x20\x46\x41\x53\x54\x20\x48\xe0\x20\x4e\u1ed9\x69\x20\x28\x46\x48\x4e\x29','\x43\x42\x4e\x56\x20\x46\x41\x53\x54\x20\u0110\xe0\x20\x4e\u1eb5\x6e\x67\x20\x28\x46\x44\x4e\x29','\x43\x42\x4e\x56\x20\x46\x41\x53\x54\x20\x54\x50\x2e\x48\x43\x4d\x20\x28\x46\x53\x47\x29']);function normalizePersonName(a){return String(a||'').normalize('\x4e\x46\x43').replace(/[\u0000-\u001F\u007F<>]/g,'').replace(/\s+/g,'\x20').trim().split('\x20').filter(Boolean).map(a=>a.charAt(0).toUpperCase()+a.slice(1)).join('\x20');}function isValidPersonName(a){if(!a||a.length<2||a.length>80)return false;return/^[\p{L}\s'.-]+$/u.test(a);}function normalizeVietnamPhone(b){let a=String(b||'').replace(/[^\d+]/g,'').trim();if(a.startsWith('\x2b\x38\x34')){a='\x30'+a.slice(3);}else if(a.startsWith('\x38\x34')&&a.length===11){a='\x30'+a.slice(2);}return a.replace(/\D/g,'');}function isValidVietnamPhone(a){return/^0(2\d{8,9}|[35789]\d{8})$/.test(a);}function normalizeEmailAddress(a){return String(a||'').normalize('\x4e\x46\x43').trim().toLowerCase();}function isValidEmailAddress(a){if(!a||a.length>120)return false;return/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(a);}function normalizeShortText(a,b=100){return String(a||'').normalize('\x4e\x46\x43').replace(/[\u0000-\u001F\u007F<>]/g,'').replace(/\s+/g,'\x20').trim().slice(0,b);}function extractBranchCode(b){const a=String(b||'').normalize('\x4e\x46\x43').toUpperCase();if(a.includes('\x46\x48\x4e')||a.includes('\x48\xc0\x20\x4e\u1ed8\x49')||a.includes('\x48\x41\x20\x4e\x4f\x49'))return'\x46\x48\x4e';if(a.includes('\x46\x44\x4e')||a.includes('\x46\u0110\x4e')||a.includes('\u0110\xc0\x20\x4e\u1eb4\x4e\x47')||a.includes('\x44\x41\x20\x4e\x41\x4e\x47'))return'\x46\x44\x4e';if(a.includes('\x46\x53\x47')||a.includes('\x54\x50\x2e\x48\x43\x4d')||a.includes('\x48\u1ed2\x20\x43\x48\xcd\x20\x4d\x49\x4e\x48')||a.includes('\x48\x4f\x20\x43\x48\x49\x20\x4d\x49\x4e\x48')||a.includes('\x53\xc0\x49\x20\x47\xd2\x4e'))return'\x46\x53\x47';return'';}function normalizeAndValidateDelegateInput(a){const d=normalizePersonName(a.name);if(!isValidPersonName(d)){return{error:"\x48\u1ecd\x20\x76\xe0\x20\x74\xea\x6e\x20\x6b\x68\xf4\x6e\x67\x20\x68\u1ee3\x70\x20\x6c\u1ec7\x20\x28\x32\u2013\x38\x30\x20\x6b\xfd\x20\x74\u1ef1\x2c\x20\x63\x68\u1ec9\x20\x67\u1ed3\x6d\x20\x63\x68\u1eef\x20\x63\xe1\x69\x20\x76\xe0\x20\x6b\x68\x6f\u1ea3\x6e\x67\x20\x74\x72\u1eaf\x6e\x67\x29\x2e"};}const b=normalizeShortText(a.group,100);const e=extractBranchCode(`${a.branch||''} ${b} ${a.company||''}`);if(!ALLOWED_GROUPS.has(b)||!ALLOWED_BRANCH_CODES.has(e)){return{error:"\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x63\x68\u1ecd\x6e\x20\u0111\xfa\x6e\x67\x20\x43\x68\x69\x20\x6e\x68\xe1\x6e\x68\x20\x68\u1ee3\x70\x20\x6c\u1ec7\x20\x28\x46\x48\x4e\x2c\x20\x46\x44\x4e\x20\x68\x6f\u1eb7\x63\x20\x46\x53\x47\x29\x2e"};}const f=normalizeVietnamPhone(a.phone);if(!isValidVietnamPhone(f)){return{error:"\x53\u1ed1\x20\u0111\x69\u1ec7\x6e\x20\x74\x68\x6f\u1ea1\x69\x20\x6b\x68\xf4\x6e\x67\x20\x68\u1ee3\x70\x20\x6c\u1ec7\x20\x28\x63\u1ea7\x6e\x20\u0111\xfa\x6e\x67\x20\u0111\u1ecb\x6e\x68\x20\x64\u1ea1\x6e\x67\x20\x53\u0110\x54\x20\x56\x69\u1ec7\x74\x20\x4e\x61\x6d\x20\x31\x30\u2013\x31\x31\x20\x73\u1ed1\x2c\x20\x62\u1eaf\x74\x20\u0111\u1ea7\x75\x20\x62\u1eb1\x6e\x67\x20\x30\x20\x68\x6f\u1eb7\x63\x20\x2b\x38\x34\x29\x2e"};}const g=normalizeEmailAddress(a.email);if(!isValidEmailAddress(g)){return{error:"\u0110\u1ecb\x61\x20\x63\x68\u1ec9\x20\x45\x6d\x61\x69\x6c\x20\x6b\x68\xf4\x6e\x67\x20\x68\u1ee3\x70\x20\x6c\u1ec7\x20\x28\x76\xed\x20\x64\u1ee5\x3a\x20\x74\x65\x6e\x62\x61\x6e\x40\x66\x61\x73\x74\x2e\x63\x6f\x6d\x2e\x76\x6e\x29\x2e"};}const h=normalizeShortText(a.role,80)||'\x43\x42\x4e\x56\x20\x46\x41\x53\x54';const i=normalizeShortText(a.company,100)||b;const j=normalizeShortText(a.travel,100)||'\u0110\x69\x20\x63\xf9\x6e\x67\x20\u0111\x6f\xe0\x6e\x20\x46\x41\x53\x54';const k=normalizeShortText(a.activity,100)||'\x54\x68\x61\x6d\x20\x64\u1ef1\x20\x74\x72\u1ecd\x6e\x20\x67\xf3\x69';const l=Array.isArray(a.sports)?Array.from(new Set(a.sports.filter(a=>SPORTS_LIST.includes(a)))):[];const m=new Set(['\x56\u1ee3\x2f\x43\x68\u1ed3\x6e\x67','\x43\x6f\x6e\x20\x63\xe1\x69','\x42\u1ed1\x2f\x4d\u1eb9']);const n=new Set(['\x4e\x67\u01b0\u1edd\x69\x20\x6c\u1edb\x6e','\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3e\x20\x36\x20\x74\x75\u1ed5\x69\x29','\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3c\x20\x36\x20\x74\x75\u1ed5\x69\x29']);const c=[];if(Array.isArray(a.relatives)){for(const b of a.relatives){const a=String(b?.name||'').trim();if(!a)continue;const d=normalizePersonName(a);if(!isValidPersonName(d)){return{error:`Tên người thân "${a}" không hợp lệ (2–80 ký tự chữ).`};}const e=m.has(b.relation)?b.relation:'\x56\u1ee3\x2f\x43\x68\u1ed3\x6e\x67';const f=n.has(b.type)?b.type:'\x4e\x67\u01b0\u1edd\x69\x20\x6c\u1edb\x6e';c.push({name:d,relation: e,type: f});}}return{data:{name: d,group: b,branch: e,company: i,role: h,phone: f,email: g,travel: j,activity: k,sports:l,relatives:c.length>0?c:null}};}function switchPageView(a){currentPageView=a;const b={home:document.getElementById('\x68\x6f\x6d\x65\x2d\x76\x69\x65\x77'),program:document.getElementById('\x70\x72\x6f\x67\x72\x61\x6d\x2d\x76\x69\x65\x77'),register:document.getElementById('\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x76\x69\x65\x77'),sports:document.getElementById('\x73\x70\x6f\x72\x74\x73\x2d\x76\x69\x65\x77'),luckydraw:document.getElementById('\x6c\x75\x63\x6b\x79\x64\x72\x61\x77\x2d\x76\x69\x65\x77')};Object.keys(b).forEach(c=>{if(!b[c])return;if(c===a){b[c].classList.remove('\x68\x69\x64\x64\x65\x6e');}else{b[c].classList.add('\x68\x69\x64\x64\x65\x6e');}});const c={program:document.getElementById('\x6e\x61\x76\x2d\x6c\x69\x6e\x6b\x2d\x70\x72\x6f\x67\x72\x61\x6d'),sports:document.getElementById('\x6e\x61\x76\x2d\x6c\x69\x6e\x6b\x2d\x73\x70\x6f\x72\x74\x73'),luckydraw:document.getElementById('\x6e\x61\x76\x2d\x6c\x69\x6e\x6b\x2d\x6c\x75\x63\x6b\x79\x64\x72\x61\x77')};Object.keys(c).forEach(b=>{if(c[b]){if(b===a)c[b].classList.add('\x6e\x61\x76\x2d\x6c\x69\x6e\x6b\x2d\x61\x63\x74\x69\x76\x65');else c[b].classList.remove('\x6e\x61\x76\x2d\x6c\x69\x6e\x6b\x2d\x61\x63\x74\x69\x76\x65');}});if(a==='\x72\x65\x67\x69\x73\x74\x65\x72'){resetPageRegisterForm();}else if(a==='\x73\x70\x6f\x72\x74\x73'){selectSportTab(currentSportTab);}else if(a==='\x6c\x75\x63\x6b\x79\x64\x72\x61\x77'){selectPrizeCard(currentPrize);updatePrizeCardsUI();updateWinnerHistoryUI();}window.scrollTo({top:0,behavior:'\x73\x6d\x6f\x6f\x74\x68'});if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}function navigateToHomeSection(a){if(currentPageView!=='\x68\x6f\x6d\x65'){switchPageView('\x68\x6f\x6d\x65');}setTimeout(()=>{const b=document.getElementById(a);if(b){b.scrollIntoView({behavior:'\x73\x6d\x6f\x6f\x74\x68',block:'\x73\x74\x61\x72\x74'});}},60);}let isMobileMenuOpen=false;function toggleMobileMenu(){isMobileMenuOpen=!isMobileMenuOpen;const a=document.getElementById('\x6d\x6f\x62\x69\x6c\x65\x2d\x6d\x65\x6e\x75');const b=document.getElementById('\x6d\x65\x6e\x75\x2d\x74\x6f\x67\x67\x6c\x65\x2d\x69\x63\x6f\x6e');if(isMobileMenuOpen){if(a)a.classList.remove('\x68\x69\x64\x64\x65\x6e');if(b)b.classList.add('\x72\x6f\x74\x61\x74\x65\x2d\x39\x30');}else{closeMobileMenu();}}function closeMobileMenu(){isMobileMenuOpen=false;const a=document.getElementById('\x6d\x6f\x62\x69\x6c\x65\x2d\x6d\x65\x6e\x75');const b=document.getElementById('\x6d\x65\x6e\x75\x2d\x74\x6f\x67\x67\x6c\x65\x2d\x69\x63\x6f\x6e');if(a)a.classList.add('\x68\x69\x64\x64\x65\x6e');if(b)b.classList.remove('\x72\x6f\x74\x61\x74\x65\x2d\x39\x30');}function compressAvatarToSquareDataUrl(a,b=AVATAR_TARGET_SIZE,c=AVATAR_TARGET_QUALITY){return new Promise((f,d)=>{const g=new Set(['\x69\x6d\x61\x67\x65\x2f\x6a\x70\x65\x67','\x69\x6d\x61\x67\x65\x2f\x70\x6e\x67','\x69\x6d\x61\x67\x65\x2f\x77\x65\x62\x70']);if(!a||!g.has(a.type)){d(new Error("\x43\x68\u1ec9\x20\x63\x68\u1ea5\x70\x20\x6e\x68\u1ead\x6e\x20\u1ea3\x6e\x68\x20\u0111\u1ecb\x6e\x68\x20\x64\u1ea1\x6e\x67\x20\x4a\x50\x47\x2c\x20\x50\x4e\x47\x20\x68\x6f\u1eb7\x63\x20\x57\x45\x42\x50\x2e"));return;}if(a.size>MAX_AVATAR_RAW_BYTES){d(new Error("\x44\x75\x6e\x67\x20\x6c\u01b0\u1ee3\x6e\x67\x20\u1ea3\x6e\x68\x20\x76\u01b0\u1ee3\x74\x20\x71\x75\xe1\x20\x35\x4d\x42\x2e\x20\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x63\x68\u1ecd\x6e\x20\u1ea3\x6e\x68\x20\x6e\x68\u1eb9\x20\x68\u01a1\x6e\x2e"));return;}const e=new FileReader();e.onload=(e)=>{const a=new Image();a.onload=()=>{const g=Math.min(a.width,a.height);const j=Math.floor((a.width-g)/2);const k=Math.floor((a.height-g)/2);const e=document.createElement('\x63\x61\x6e\x76\x61\x73');e.width=b;e.height=b;const i=e.getContext('\x32\x64');i.imageSmoothingEnabled=true;i.imageSmoothingQuality='\x68\x69\x67\x68';i.drawImage(a,j,k,g,g,0,0,b,b);let h=e.toDataURL('\x69\x6d\x61\x67\x65\x2f\x6a\x70\x65\x67',c);if(h.length>MAX_AVATAR_DATAURL_CHARS){h=e.toDataURL('\x69\x6d\x61\x67\x65\x2f\x6a\x70\x65\x67',0.52);}if(h.length>MAX_AVATAR_DATAURL_CHARS){d(new Error("\u1ea2\x6e\x68\x20\x73\x61\x75\x20\x6e\xe9\x6e\x20\x76\u1eab\x6e\x20\x76\u01b0\u1ee3\x74\x20\x6e\x67\u01b0\u1ee1\x6e\x67\x20\x64\x75\x6e\x67\x20\x6c\u01b0\u1ee3\x6e\x67\x20\x63\x68\x6f\x20\x70\x68\xe9\x70\x2e\x20\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x63\x68\u1ecd\x6e\x20\u1ea3\x6e\x68\x20\x6b\x68\xe1\x63\x2e"));return;}f(h);};a.onerror=()=>d(new Error("\x4b\x68\xf4\x6e\x67\x20\x74\x68\u1ec3\x20\u0111\u1ecd\x63\x20\u1ea3\x6e\x68\x20\u0111\xe3\x20\x63\x68\u1ecd\x6e\x2e"));a.src=e.target.result;};e.onerror=()=>d(new Error("\x4c\u1ed7\x69\x20\x6b\x68\x69\x20\x74\u1ea3\x69\x20\x66\x69\x6c\x65\x20\u1ea3\x6e\x68\x2e"));e.readAsDataURL(a);});}function resolveAvatarForDatabase(a){if(!a||typeof a!=='\x73\x74\x72\x69\x6e\x67')return null;if(a.startsWith('\x64\x61\x74\x61\x3a\x69\x6d\x61\x67\x65\x2f')&&a.length<=MAX_AVATAR_DATAURL_CHARS){return a;}return null;}function setAvatarPreviewUI(b,e){pendingAvatarData[b]=e||'';const a=document.getElementById(`${b}-avatar-preview`);const c=document.getElementById(`${b}-avatar-placeholder`);const d=document.getElementById(`${b}-avatar-clear`);if(e){if(a){a.src=e;a.classList.remove('\x68\x69\x64\x64\x65\x6e');}if(c)c.classList.add('\x68\x69\x64\x64\x65\x6e');if(d)d.classList.remove('\x68\x69\x64\x64\x65\x6e');}else{if(a){a.src='';a.classList.add('\x68\x69\x64\x64\x65\x6e');}if(c)c.classList.remove('\x68\x69\x64\x64\x65\x6e');if(d)d.classList.add('\x68\x69\x64\x64\x65\x6e');}}function handleAvatarFileChange(a,c){const b=a.target?.files?.[0];if(!b)return;compressAvatarToSquareDataUrl(b,AVATAR_TARGET_SIZE,AVATAR_TARGET_QUALITY).then((a)=>{const b=Math.round((a.length*3)/4/1024);setAvatarPreviewUI(c,a);showToast(`Đã nén ảnh chân dung (~${b} KB) cho thẻ đại biểu!`);}).catch((b)=>{alert(b.message||"\x4b\x68\xf4\x6e\x67\x20\x74\x68\u1ec3\x20\x78\u1eed\x20\x6c\xfd\x20\u1ea3\x6e\x68\x2e");a.target.value='';});}function clearAvatarSelection(a){const b=document.getElementById(`${a}-avatar-file`);if(b)b.value='';setAvatarPreviewUI(a,'');}function getDelegateAvatarSrc(a){if(a&&typeof a.avatar==='\x73\x74\x72\x69\x6e\x67'&&a.avatar.startsWith('\x64\x61\x74\x61\x3a\x69\x6d\x61\x67\x65\x2f')){return a.avatar;}const b=encodeURIComponent((a?.name||'\x46\x41\x53\x54\x20\x33\x30').trim().slice(0,2).toUpperCase());return`https://ui-avatars.com/api/?name=${b}&background=00686B&color=FDE047&size=256&bold=true`;}function buildDelegateBadgeCardHtml(a){const c=getDelegateAvatarSrc(a);const d=getMemberBranch(a);const e=Array.isArray(a.sports)&&a.sports.length?a.sports.join('\x2c\x20'):'\x43\x68\u01b0\x61\x20\x63\x68\u1ecd\x6e';const b=getRelativesArray(a);const f=b.length>0?`
+if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+}
+
+// ==================== 1. CẤU HÌNH FIREBASE & AUTH (GÓI FREE - KHÔNG DÙNG STORAGE) ====================
+const firebaseConfig = {
+    apiKey: "AIzaSyDUXz9T2XINIr6qOjByydHybTa6beAp6VQ",
+    authDomain: "f30n-d8bbb.firebaseapp.com",
+    projectId: "f30n-d8bbb",
+    databaseURL: "https://f30n-d8bbb-default-rtdb.asia-southeast1.firebasedatabase.app",
+    storageBucket: "f30n-d8bbb.firebasestorage.app",
+    messagingSenderId: "621913206924",
+    appId: "1:621913206924:web:2693c873d3c41607988ba9",
+    measurementId: "G-2MMY8X3CPX"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.database();
+const auth = firebase.auth();
+
+// Tối ưu cho quy mô 500-600 người trên Firebase Spark (Free) không dùng Storage
+const MAX_AVATAR_RAW_BYTES = 5 * 1024 * 1024;  // File ảnh gốc tối đa 5MB
+const AVATAR_TARGET_SIZE = 240;                // Nén vuông 240x240px để nhẹ dung lượng & băng thông
+const AVATAR_TARGET_QUALITY = 0.68;            // Chất lượng nén ~12-20KB/ảnh
+const MAX_AVATAR_DATAURL_CHARS = 120000;       // Giới hạn an toàn ~88KB sau nén
+
+// Cây phòng ban theo từng chi nhánh (có thể cập nhật lại danh sách chuẩn sau)
+const BRANCH_DEPARTMENTS = {
+    FHN: [
+        'Ban Giám đốc / Điều hành',
+        'Kinh doanh & Tư vấn giải pháp',
+        'Triển khai & Hỗ trợ nghiệp vụ',
+        'Nghiên cứu & Phát triển (R&D)',
+        'Hành chính – Nhân sự',
+        'Tài chính – Kế toán',
+        'Marketing & Truyền thông',
+        'Khác'
+    ],
+    FDN: [
+        'Ban Giám đốc / Điều hành',
+        'Kinh doanh & Tư vấn giải pháp',
+        'Triển khai & Hỗ trợ nghiệp vụ',
+        'Hành chính – Kế toán',
+        'Khác'
+    ],
+    FSG: [
+        'Ban Giám đốc / Điều hành',
+        'Kinh doanh & Tư vấn giải pháp',
+        'Triển khai & Hỗ trợ nghiệp vụ',
+        'Phát triển sản phẩm / Kỹ thuật',
+        'Hành chính – Nhân sự',
+        'Tài chính – Kế toán',
+        'Khác'
+    ]
+};
+
+// Cấu hình phân xe 45 chỗ tự động theo chi nhánh & phòng ban (di chuyển tại resort)
+const BUS_CAPACITY = 45;
+const BRANCH_BUS_START = {
+    FHN: 1,   // Bắt đầu từ Xe 01
+    FDN: 20,  // Bắt đầu từ Xe 20
+    FSG: 30   // Bắt đầu từ Xe 30
+};
+
+// ==================== 2. BIẾN TRẠNG THÁI TOÀN CỤC ====================
+let allDelegatesData = [];
+let currentFilter = 'all';
+let onlyWithRelatives = false;
+let currentDepartmentFilter = 'ALL';
+let currentTravelFilter = 'ALL';
+let currentBusFilter = 'ALL';
+let currentSearchQuery = '';
+let isAdminLoggedIn = false;
+let currentAdminUser = null;
+let currentPageView = 'home';
+let currentDetailedDay = 1;
+let lastCreatedCode = '';
+let pendingAvatarData = {
+    'p-reg': '',
+    'edit': ''
+};
+
+// Trạng thái Tab Thể thao
+const SPORTS_LIST = ['Pickleball', 'Bóng đá', 'Cầu lông', 'Bơi lội', 'Chạy bộ'];
+let currentSportTab = 'Pickleball';
+let currentSportBranch = 'ALL';
+let currentSportSearch = '';
+const SPORTS_PAGE_SIZE = 20;
+let currentSportPage = 1;
+
+// Trạng thái Lucky Draw
+let currentDrawGroup = 'all';
+let isDrawing = false;
+let winningHistory = [];
+const prizeConfig = {
+    'Giải Bảy': { max: 7 },
+    'Giải Sáu': { max: 6 },
+    'Giải Năm': { max: 5 },
+    'Giải Tư': { max: 4 },
+    'Giải Ba': { max: 3 },
+    'Giải Nhì': { max: 2 },
+    'Giải Nhất': { max: 1 }
+};
+let currentPrize = 'Giải Bảy';
+let prizeCounts = {
+    'Giải Bảy': 0,
+    'Giải Sáu': 0,
+    'Giải Năm': 0,
+    'Giải Tư': 0,
+    'Giải Ba': 0,
+    'Giải Nhì': 0,
+    'Giải Nhất': 0
+};
+
+// Trạng thái Clip Chào Mừng
+let reelBranchFilter = 'ALL';
+let reelList = [];
+let reelIndex = 0;
+let reelPlaying = false;
+let reelIntervalId = null;
+let reelProgressRafId = null;
+let reelSlideStartTime = 0;
+let reelDurationMs = 3500;
+
+// ==================== 3. LẮNG NGHE FIREBASE AUTH & DATABASE ====================
+auth.onAuthStateChanged((user) => {
+    currentAdminUser = user || null;
+    isAdminLoggedIn = Boolean(user);
+
+    const statusBadge = document.getElementById('ld-auth-status-badge');
+    const authIndicator = document.getElementById('admin-auth-indicator');
+    const loggedInBox = document.getElementById('admin-logged-in-actions');
+    const currentEmailEl = document.getElementById('admin-current-email');
+    const headerAdminBtn = document.getElementById('header-admin-btn');
+
+    if (isAdminLoggedIn) {
+        if (statusBadge) {
+            statusBadge.textContent = `🔓 BTC: ${user.email || 'Đã xác thực'}`;
+            statusBadge.className = 'px-3.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-[11px] font-bold text-emerald-100';
+        }
+        if (authIndicator) {
+            authIndicator.textContent = 'Đã xác thực';
+            authIndicator.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        }
+        if (loggedInBox) loggedInBox.classList.remove('hidden');
+        if (currentEmailEl) currentEmailEl.textContent = user.email || '';
+        if (headerAdminBtn) {
+            headerAdminBtn.classList.remove('text-fast-textMuted');
+            headerAdminBtn.classList.add('text-emerald-600', 'bg-emerald-50');
+            headerAdminBtn.title = `BTC đã đăng nhập (${user.email})`;
+        }
+    } else {
+        if (statusBadge) {
+            statusBadge.textContent = '🔒 Chế độ xem (Đăng nhập BTC để quay số)';
+            statusBadge.className = 'px-3.5 py-1 rounded-full bg-fast-deeper/70 border border-fast-gold/60 text-[11px] font-bold text-amber-200';
+        }
+        if (authIndicator) {
+            authIndicator.textContent = 'Chưa đăng nhập';
+            authIndicator.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500';
+        }
+        if (loggedInBox) loggedInBox.classList.add('hidden');
+        if (currentEmailEl) currentEmailEl.textContent = '';
+        if (headerAdminBtn) {
+            headerAdminBtn.classList.add('text-fast-textMuted');
+            headerAdminBtn.classList.remove('text-emerald-600', 'bg-emerald-50');
+            headerAdminBtn.title = 'Quản trị BTC';
+        }
+    }
+
+    updateDelegatesUI();
+    updateWinnerHistoryUI();
+    if (currentPageView === 'sports') {
+        renderSportsView();
+    }
+});
+
+db.ref('delegates').on('value', (snapshot) => {
+    const data = snapshot.val();
+    allDelegatesData = [];
+
+    if (data) {
+        Object.keys(data).forEach(key => {
+            allDelegatesData.push({ id: key, firebaseKey: key, ...data[key] });
+        });
+        allDelegatesData.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    updateDelegatesUI();
+    if (currentPageView === 'sports') {
+        renderSportsView();
+    }
+    if (reelPlaying) {
+        renderCurrentReelSlide(false);
+    }
+}, (error) => {
+    console.error("Lỗi đọc dữ liệu từ Firebase:", error);
+});
+
+db.ref('luckyDrawWinners').on('value', (snapshot) => {
+    const val = snapshot.val();
+    const list = [];
+    const counts = {
+        'Giải Bảy': 0,
+        'Giải Sáu': 0,
+        'Giải Năm': 0,
+        'Giải Tư': 0,
+        'Giải Ba': 0,
+        'Giải Nhì': 0,
+        'Giải Nhất': 0
+    };
+
+    if (val) {
+        Object.keys(val).forEach(k => {
+            const item = { firebaseKey: k, ...val[k] };
+            list.push(item);
+            if (item.prizeWon && Object.prototype.hasOwnProperty.call(counts, item.prizeWon)) {
+                counts[item.prizeWon]++;
+            }
+        });
+        list.sort((a, b) => (b.drawnAt || 0) - (a.drawnAt || 0));
+    }
+
+    winningHistory = list;
+    prizeCounts = counts;
+    updatePrizeCardsUI();
+    updateWinnerHistoryUI();
+}, () => {});
+
+// ==================== 4. CÂY PHÒNG BAN, CHUẨN HÓA & KIỂM TRA DỮ LIỆU ĐẦU VÀO ====================
+const ALLOWED_BRANCH_CODES = new Set(['FHN', 'FDN', 'FSG']);
+const ALLOWED_GROUPS = new Set([
+    'CBNV FAST Hà Nội (FHN)',
+    'CBNV FAST Đà Nẵng (FDN)',
+    'CBNV FAST TP.HCM (FSG)'
+]);
+
+function populateDepartmentDropdownForForm(prefix, branchCode, selectedValue = '') {
+    const deptSelect = document.getElementById(`${prefix}-role`);
+    if (!deptSelect) return;
+
+    const cleanBranch = extractBranchCode(branchCode);
+    const list = BRANCH_DEPARTMENTS[cleanBranch] || [];
+
+    if (!cleanBranch || list.length === 0) {
+        deptSelect.innerHTML = `<option value="">-- Chọn chi nhánh trước --</option>`;
+        return;
+    }
+
+    const cleanSelected = String(selectedValue || '').trim();
+    const options = [...list];
+    if (cleanSelected && !options.includes(cleanSelected)) {
+        options.unshift(cleanSelected);
+    }
+
+    deptSelect.innerHTML = `<option value="">-- Chọn phòng ban (${cleanBranch}) --</option>` +
+        options.map(d => `<option value="${escapeHTML(d)}" ${d === cleanSelected ? 'selected' : ''}>${escapeHTML(d)}</option>`).join('');
+}
+
+function handleBranchSelectionChange(prefix) {
+    const groupSelect = document.getElementById(`${prefix}-group`);
+    const deptSelect = document.getElementById(`${prefix}-role`);
+    if (!groupSelect || !deptSelect) return;
+
+    const currentDept = deptSelect.value;
+    populateDepartmentDropdownForForm(prefix, groupSelect.value, currentDept);
+}
+
+function normalizePersonName(rawName) {
+    return String(rawName || '')
+        .normalize('NFC')
+        .replace(/[\u0000-\u001F\u007F<>]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .split(' ')
+        .filter(Boolean)
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+}
+
+function isValidPersonName(name) {
+    if (!name || name.length < 2 || name.length > 80) return false;
+    return /^[\p{L}\s'.-]+$/u.test(name);
+}
+
+function normalizeVietnamPhone(rawPhone) {
+    let digits = String(rawPhone || '').replace(/[^\d+]/g, '').trim();
+    if (digits.startsWith('+84')) {
+        digits = '0' + digits.slice(3);
+    } else if (digits.startsWith('84') && digits.length === 11) {
+        digits = '0' + digits.slice(2);
+    }
+    return digits.replace(/\D/g, '');
+}
+
+function isValidVietnamPhone(phone) {
+    return /^0(2\d{8,9}|[35789]\d{8})$/.test(phone);
+}
+
+function normalizeEmailAddress(rawEmail) {
+    return String(rawEmail || '')
+        .normalize('NFC')
+        .trim()
+        .toLowerCase();
+}
+
+function isValidEmailAddress(email) {
+    if (!email || email.length > 120) return false;
+    return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email);
+}
+
+function normalizeShortText(rawText, maxLen = 100) {
+    return String(rawText || '')
+        .normalize('NFC')
+        .replace(/[\u0000-\u001F\u007F<>]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen);
+}
+
+function extractBranchCode(groupOrCompany) {
+    const text = String(groupOrCompany || '').normalize('NFC').toUpperCase();
+    if (text.includes('FHN') || text.includes('HÀ NỘI') || text.includes('HA NOI')) return 'FHN';
+    if (text.includes('FDN') || text.includes('FĐN') || text.includes('ĐÀ NẴNG') || text.includes('DA NANG')) return 'FDN';
+    if (text.includes('FSG') || text.includes('TP.HCM') || text.includes('HỒ CHÍ MINH') || text.includes('HO CHI MINH') || text.includes('SÀI GÒN')) return 'FSG';
+    return '';
+}
+
+function normalizeTravelMethod(rawTravel) {
+    const t = String(rawTravel || '').normalize('NFC').toLowerCase().trim();
+    if (t.includes('máy bay') || t.includes('bay') || t.includes('vdh')) return 'Máy bay';
+    if (t.includes('tàu') || t.includes('tau')) return 'Tàu hỏa';
+    if (t.includes('tự túc') || t.includes('tu tuc')) return 'Tự túc';
+    return 'Máy bay';
+}
+
+function normalizeBusLabel(rawBus) {
+    const text = normalizeShortText(rawBus, 40);
+    if (!text) return '';
+    const m = text.match(/^(?:xe\s*)?0*(\d+)$/i);
+    if (m) {
+        return `Xe ${String(parseInt(m[1], 10)).padStart(2, '0')}`;
+    }
+    return text;
+}
+
+function normalizeAndValidateDelegateInput(rawInput) {
+    const name = normalizePersonName(rawInput.name);
+    if (!isValidPersonName(name)) {
+        return { error: "Họ và tên không hợp lệ (2–80 ký tự, chỉ gồm chữ cái và khoảng trắng)." };
+    }
+
+    const group = normalizeShortText(rawInput.group, 100);
+    const branch = extractBranchCode(`${rawInput.branch || ''} ${group} ${rawInput.company || ''}`);
+    if (!ALLOWED_GROUPS.has(group) || !ALLOWED_BRANCH_CODES.has(branch)) {
+        return { error: "Vui lòng chọn đúng Chi nhánh hợp lệ (FHN, FDN hoặc FSG)." };
+    }
+
+    const role = normalizeShortText(rawInput.role, 80);
+    if (!role) {
+        return { error: "Vui lòng chọn Phòng ban / Bộ phận thuộc chi nhánh." };
+    }
+
+    const phone = normalizeVietnamPhone(rawInput.phone);
+    if (!isValidVietnamPhone(phone)) {
+        return { error: "Số điện thoại không hợp lệ (cần đúng định dạng SĐT Việt Nam 10–11 số, bắt đầu bằng 0 hoặc +84)." };
+    }
+
+    const email = normalizeEmailAddress(rawInput.email);
+    if (!isValidEmailAddress(email)) {
+        return { error: "Địa chỉ Email không hợp lệ (ví dụ: tenban@fast.com.vn)." };
+    }
+
+    const company = normalizeShortText(rawInput.company, 100) || group;
+    const travel = normalizeTravelMethod(rawInput.travel);
+    const activity = normalizeShortText(rawInput.activity, 100) || 'Tham dự trọn gói';
+    const bus = normalizeBusLabel(rawInput.bus);
+
+    const validSports = Array.isArray(rawInput.sports)
+        ? Array.from(new Set(rawInput.sports.filter(s => SPORTS_LIST.includes(s))))
+        : [];
+
+    const allowedRelations = new Set(['Vợ/Chồng', 'Con cái', 'Bố/Mẹ']);
+    const allowedRelTypes = new Set(['Người lớn', 'Trẻ em (> 6 tuổi)', 'Trẻ em (< 6 tuổi)']);
+    const validRelatives = [];
+
+    if (Array.isArray(rawInput.relatives)) {
+        for (const rel of rawInput.relatives) {
+            const rawRelName = String(rel?.name || '').trim();
+            if (!rawRelName) continue;
+            const cleanRelName = normalizePersonName(rawRelName);
+            if (!isValidPersonName(cleanRelName)) {
+                return { error: `Tên người thân "${rawRelName}" không hợp lệ (2–80 ký tự chữ).` };
+            }
+            const relation = allowedRelations.has(rel.relation) ? rel.relation : 'Vợ/Chồng';
+            const type = allowedRelTypes.has(rel.type) ? rel.type : 'Người lớn';
+            validRelatives.push({ name: cleanRelName, relation, type });
+        }
+    }
+
+    return {
+        data: {
+            name,
+            group,
+            branch,
+            company,
+            role,
+            phone,
+            email,
+            travel,
+            activity,
+            bus,
+            sports: validSports,
+            relatives: validRelatives.length > 0 ? validRelatives : null
+        }
+    };
+}
+
+// ==================== 5. PHÂN XE 45 CHỖ TỰ ĐỘNG THEO CHI NHÁNH & PHÒNG BAN ====================
+function getDelegateSeatCount(item) {
+    return 1 + getRelativesArray(item).length;
+}
+
+function getBranchStartBusNumber(branchCode) {
+    const clean = extractBranchCode(branchCode);
+    return BRANCH_BUS_START[clean] || 1;
+}
+
+function allocateNextBusNumberForBranch(branchCode, existingBusNumbersSet) {
+    const startNum = getBranchStartBusNumber(branchCode);
+    let candidate = startNum;
+    while (existingBusNumbersSet.has(candidate)) {
+        candidate++;
+    }
+    existingBusNumbersSet.add(candidate);
+    return candidate;
+}
+
+function suggestBusForNewRegistration(branchCode, deptName, newSeats = 1) {
+    const cleanBranch = extractBranchCode(branchCode);
+    const cleanDept = String(deptName || '').trim();
+    const seatsNeeded = Math.max(1, Number(newSeats) || 1);
+
+    const busMap = new Map();
+    const usedBusNumbers = new Set();
+
+    allDelegatesData.forEach(d => {
+        const rawBus = normalizeBusLabel(d.bus);
+        const match = rawBus.match(/(\d+)/);
+        if (match) {
+            usedBusNumbers.add(parseInt(match[1], 10));
+        }
+
+        if (!rawBus) return;
+        const dBranch = getMemberBranch(d);
+        if (dBranch !== cleanBranch) return;
+
+        const dDept = String(d.role || d.department || '').trim();
+        const dSeats = getDelegateSeatCount(d);
+
+        if (!busMap.has(rawBus)) {
+            busMap.set(rawBus, {
+                label: rawBus,
+                branch: dBranch,
+                usedSeats: 0,
+                hasSameDept: false
+            });
+        }
+        const b = busMap.get(rawBus);
+        b.usedSeats += dSeats;
+        if (cleanDept && dDept === cleanDept) {
+            b.hasSameDept = true;
+        }
+    });
+
+    const candidates = Array.from(busMap.values()).filter(
+        b => b.usedSeats + seatsNeeded <= BUS_CAPACITY
+    );
+
+    const sameDeptCandidates = candidates
+        .filter(b => b.hasSameDept)
+        .sort((a, b) => b.usedSeats - a.usedSeats);
+    if (sameDeptCandidates.length > 0) {
+        return sameDeptCandidates[0].label;
+    }
+
+    const otherDeptCandidates = candidates
+        .sort((a, b) => b.usedSeats - a.usedSeats);
+    if (otherDeptCandidates.length > 0) {
+        return otherDeptCandidates[0].label;
+    }
+
+    const nextNum = allocateNextBusNumberForBranch(cleanBranch, usedBusNumbers);
+    return `Xe ${String(nextNum).padStart(2, '0')}`;
+}
+
+function computeAutoBusPlan(delegates) {
+    const branchOrder = ['FHN', 'FDN', 'FSG'];
+    const assignments = new Map();
+    const buses = [];
+    const usedBusNumbers = new Set();
+
+    branchOrder.forEach(branchCode => {
+        const branchMembers = delegates.filter(d => getMemberBranch(d) === branchCode);
+        if (branchMembers.length === 0) return;
+
+        const deptGroupsMap = new Map();
+        branchMembers.forEach(m => {
+            const dept = String(m.role || m.department || 'Chưa phân phòng ban').trim();
+            if (!deptGroupsMap.has(dept)) deptGroupsMap.set(dept, []);
+            deptGroupsMap.get(dept).push(m);
+        });
+
+        const sortedDepts = Array.from(deptGroupsMap.entries()).sort((a, b) => b[1].length - a[1].length);
+        const remainingUnits = [];
+        sortedDepts.forEach(([dept, members]) => {
+            const sortedMembers = [...members].sort((a, b) => getDelegateSeatCount(b) - getDelegateSeatCount(a));
+            sortedMembers.forEach(m => {
+                remainingUnits.push({
+                    item: m,
+                    dept,
+                    seats: getDelegateSeatCount(m)
+                });
+            });
+        });
+
+        while (remainingUnits.length > 0) {
+            const busNumber = allocateNextBusNumberForBranch(branchCode, usedBusNumbers);
+            const busLabel = `Xe ${String(busNumber).padStart(2, '0')}`;
+            const currentBus = {
+                busNumber,
+                busLabel,
+                branch: branchCode,
+                usedSeats: 0,
+                members: []
+            };
+
+            const first = remainingUnits.shift();
+            currentBus.usedSeats += first.seats;
+            currentBus.members.push(first);
+
+            while (currentBus.usedSeats < BUS_CAPACITY && remainingUnits.length > 0) {
+                const freeSeats = BUS_CAPACITY - currentBus.usedSeats;
+                const lastDept = currentBus.members[currentBus.members.length - 1].dept;
+
+                let nextIdx = remainingUnits.findIndex(u => u.dept === lastDept && u.seats <= freeSeats);
+
+                if (nextIdx === -1) {
+                    let bestSeats = -1;
+                    remainingUnits.forEach((u, idx) => {
+                        if (u.seats <= freeSeats && u.seats > bestSeats) {
+                            bestSeats = u.seats;
+                            nextIdx = idx;
+                        }
+                    });
+                }
+
+                if (nextIdx === -1) break;
+
+                const picked = remainingUnits.splice(nextIdx, 1)[0];
+                currentBus.usedSeats += picked.seats;
+                currentBus.members.push(picked);
+            }
+
+            currentBus.members.forEach(u => {
+                const key = u.item.firebaseKey || u.item.id;
+                assignments.set(key, {
+                    busLabel: currentBus.busLabel,
+                    branch: branchCode,
+                    seats: u.seats
+                });
+            });
+            buses.push(currentBus);
+        }
+    });
+
+    return { assignments, buses };
+}
+
+async function runAutoBusAssignment() {
+    if (!requireAdminAuth('đề xuất chia xe 45 chỗ tự động')) return;
+    if (!allDelegatesData.length) {
+        showToast("Chưa có dữ liệu đại biểu để chia xe.");
+        return;
+    }
+
+    const { assignments, buses } = computeAutoBusPlan(allDelegatesData);
+    if (buses.length === 0) {
+        alert("Không có dữ liệu hợp lệ để phân xe.");
+        return;
+    }
+
+    const previewLines = buses.slice(0, 10).map(
+        b => `• ${b.busLabel} (${b.branch}): ${b.usedSeats}/${BUS_CAPACITY} ghế`
+    );
+    if (buses.length > 10) {
+        previewLines.push(`... và ${buses.length - 10} xe tiếp theo (tổng ${buses.length} xe).`);
+    }
+
+    const ok = confirm(
+        `ĐỀ XUẤT PHÂN XE 45 CHỖ TỰ ĐỘNG (FHN từ 01 · FDN từ 20 · FSG từ 30):\n\n` +
+        previewLines.join('\n') +
+        `\n\nBấm OK để cập nhật nhãn xe cho toàn bộ danh sách (nhập/chọn "Xe 01" để xem full danh sách và xuất CSV).`
+    );
+    if (!ok) return;
+
+    try {
+        const updates = {};
+        allDelegatesData.forEach(item => {
+            const key = item.firebaseKey || item.id;
+            if (!key) return;
+            const assigned = assignments.get(key);
+            if (assigned) {
+                updates[`${key}/bus`] = assigned.busLabel;
+            }
+        });
+
+        await db.ref('delegates').update(updates);
+        showToast(`Đã cập nhật phân xe tự động (${buses.length} xe 45 chỗ)!`);
+    } catch (err) {
+        console.error("Lỗi lưu phân xe tự động:", err);
+        alert("Không thể lưu phân xe. Vui lòng kiểm tra quyền BTC.");
+    }
+}
+
+// ==================== 6. ĐIỀU HƯỚNG VIEW & MENU ====================
+function switchPageView(view) {
+    currentPageView = view;
+
+    const views = {
+        home: document.getElementById('home-view'),
+        program: document.getElementById('program-view'),
+        register: document.getElementById('register-view'),
+        sports: document.getElementById('sports-view'),
+        luckydraw: document.getElementById('luckydraw-view')
+    };
+
+    Object.keys(views).forEach(key => {
+        if (!views[key]) return;
+        if (key === view) {
+            views[key].classList.remove('hidden');
+        } else {
+            views[key].classList.add('hidden');
+        }
+    });
+
+    const navMap = {
+        program: document.getElementById('nav-link-program'),
+        sports: document.getElementById('nav-link-sports'),
+        luckydraw: document.getElementById('nav-link-luckydraw')
+    };
+    Object.keys(navMap).forEach(k => {
+        if (navMap[k]) {
+            if (k === view) navMap[k].classList.add('nav-link-active');
+            else navMap[k].classList.remove('nav-link-active');
+        }
+    });
+
+    if (view === 'register') {
+        resetPageRegisterForm();
+    } else if (view === 'sports') {
+        selectSportTab(currentSportTab);
+    } else if (view === 'luckydraw') {
+        selectPrizeCard(currentPrize);
+        updatePrizeCardsUI();
+        updateWinnerHistoryUI();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function navigateToHomeSection(sectionId) {
+    if (currentPageView !== 'home') {
+        switchPageView('home');
+    }
+    setTimeout(() => {
+        const targetElement = document.getElementById(sectionId);
+        if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }, 60);
+}
+
+let isMobileMenuOpen = false;
+function toggleMobileMenu() {
+    isMobileMenuOpen = !isMobileMenuOpen;
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-toggle-icon');
+
+    if (isMobileMenuOpen) {
+        if (mobileMenu) mobileMenu.classList.remove('hidden');
+        if (menuIcon) menuIcon.classList.add('rotate-90');
+    } else {
+        closeMobileMenu();
+    }
+}
+
+function closeMobileMenu() {
+    isMobileMenuOpen = false;
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-toggle-icon');
+    if (mobileMenu) mobileMenu.classList.add('hidden');
+    if (menuIcon) menuIcon.classList.remove('rotate-90');
+}
+
+// ==================== 7. NÉN ẢNH NHỎ GỌN CHO REALTIME DATABASE (GÓI FREE) ====================
+function compressAvatarToSquareDataUrl(file, maxSize = AVATAR_TARGET_SIZE, quality = AVATAR_TARGET_QUALITY) {
+    return new Promise((resolve, reject) => {
+        const allowedMimes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+        if (!file || !allowedMimes.has(file.type)) {
+            reject(new Error("Chỉ chấp nhận ảnh định dạng JPG, PNG hoặc WEBP."));
+            return;
+        }
+        if (file.size > MAX_AVATAR_RAW_BYTES) {
+            reject(new Error("Dung lượng ảnh vượt quá 5MB. Vui lòng chọn ảnh nhẹ hơn."));
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const side = Math.min(img.width, img.height);
+                const sx = Math.floor((img.width - side) / 2);
+                const sy = Math.floor((img.height - side) / 2);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = maxSize;
+                canvas.height = maxSize;
+                const ctx = canvas.getContext('2d');
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, maxSize, maxSize);
+
+                let compressed = canvas.toDataURL('image/jpeg', quality);
+                if (compressed.length > MAX_AVATAR_DATAURL_CHARS) {
+                    compressed = canvas.toDataURL('image/jpeg', 0.52);
+                }
+                if (compressed.length > MAX_AVATAR_DATAURL_CHARS) {
+                    reject(new Error("Ảnh sau nén vẫn vượt ngưỡng dung lượng cho phép. Vui lòng chọn ảnh khác."));
+                    return;
+                }
+                resolve(compressed);
+            };
+            img.onerror = () => reject(new Error("Không thể đọc ảnh đã chọn."));
+            img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Lỗi khi tải file ảnh."));
+        reader.readAsDataURL(file);
+    });
+}
+
+function resolveAvatarForDatabase(avatarValue) {
+    if (!avatarValue || typeof avatarValue !== 'string') return null;
+    if (avatarValue.startsWith('data:image/') && avatarValue.length <= MAX_AVATAR_DATAURL_CHARS) {
+        return avatarValue;
+    }
+    return null;
+}
+
+function setAvatarPreviewUI(prefix, dataUrl) {
+    pendingAvatarData[prefix] = dataUrl || '';
+    const imgEl = document.getElementById(`${prefix}-avatar-preview`);
+    const phEl = document.getElementById(`${prefix}-avatar-placeholder`);
+    const clearBtn = document.getElementById(`${prefix}-avatar-clear`);
+
+    if (dataUrl) {
+        if (imgEl) {
+            imgEl.src = dataUrl;
+            imgEl.classList.remove('hidden');
+        }
+        if (phEl) phEl.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+    } else {
+        if (imgEl) {
+            imgEl.src = '';
+            imgEl.classList.add('hidden');
+        }
+        if (phEl) phEl.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+    }
+}
+
+function handleAvatarFileChange(event, prefix) {
+    const file = event.target?.files?.[0];
+    if (!file) return;
+
+    compressAvatarToSquareDataUrl(file, AVATAR_TARGET_SIZE, AVATAR_TARGET_QUALITY)
+        .then((dataUrl) => {
+            const approxKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+            setAvatarPreviewUI(prefix, dataUrl);
+            showToast(`Đã nén ảnh chân dung (~${approxKb} KB) cho thẻ đại biểu!`);
+        })
+        .catch((err) => {
+            alert(err.message || "Không thể xử lý ảnh.");
+            event.target.value = '';
+        });
+}
+
+function clearAvatarSelection(prefix) {
+    const fileInput = document.getElementById(`${prefix}-avatar-file`);
+    if (fileInput) fileInput.value = '';
+    setAvatarPreviewUI(prefix, '');
+}
+
+function getDelegateAvatarSrc(item) {
+    if (item && typeof item.avatar === 'string' && item.avatar.startsWith('data:image/')) {
+        return item.avatar;
+    }
+    const initials = encodeURIComponent((item?.name || 'FAST 30').trim().slice(0, 2).toUpperCase());
+    return `https://ui-avatars.com/api/?name=${initials}&background=00686B&color=FDE047&size=256&bold=true`;
+}
+
+function buildDelegateBadgeCardHtml(item) {
+    const avatarSrc = getDelegateAvatarSrc(item);
+    const branch = getMemberBranch(item);
+    const sportsList = Array.isArray(item.sports) && item.sports.length ? item.sports.join(', ') : 'Chưa chọn';
+    const busLabel = normalizeBusLabel(item.bus);
+    const rels = getRelativesArray(item);
+
+    const relativesBlock = rels.length > 0
+        ? `
             <div class="pt-3.5 border-t border-white/15 text-xs sm:text-sm">
-                <div class="font-bold text-[#FDE047] mb-2">👨‍👩‍👧 Người thân đi kèm (${b.length})</div>
+                <div class="font-bold text-[#FDE047] mb-2">👨‍👩‍👧 Người thân đi kèm (${rels.length})</div>
                 <div class="flex flex-wrap gap-2">
-                    ${b.map(a=>`
+                    ${rels.map(r => `
                         <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white/95 font-medium">
-                            ${escapeHTML(a.name||'\x4e\x67\u01b0\u1edd\x69\x20\u0111\x69\x20\x6b\xe8\x6d')}${a.relation?` · ${escapeHTML(a.relation)}`:''}
+                            ${escapeHTML(r.name || 'Người đi kèm')}${r.relation ? ` · ${escapeHTML(r.relation)}` : ''}
                         </span>
                     `).join('')}
                 </div>
             </div>
-        `:'';return`
+        `
+        : '';
+
+    const busRowHtml = busLabel
+        ? `
+            <div class="px-4 py-3 rounded-2xl bg-black/20 border border-white/10 flex items-center justify-between gap-3">
+                <span class="text-teal-100/80 shrink-0">Xe di chuyển resort</span>
+                <strong class="text-[#FDE047] text-right">🚌 ${escapeHTML(busLabel)}</strong>
+            </div>
+        `
+        : '';
+
+    return `
         <div class="relative rounded-[32px] overflow-hidden border-2 border-[#E5C158] shadow-[0_24px_65px_rgba(0,0,0,0.6)] text-white"
              style="background: radial-gradient(circle at 90% 12%, rgba(253, 224, 71, 0.24), transparent 42%), radial-gradient(circle at 12% 88%, rgba(255, 107, 53, 0.22), transparent 45%), linear-gradient(145deg, #003E41 0%, #00686B 55%, #00898E 100%);">
 
-            <!-- Dải đầu thẻ -->
             <div class="px-4 sm:px-8 py-3 sm:py-3.5 bg-[#00282A]/80 border-b border-[#E5C158]/35 flex items-center justify-between gap-2 pr-12 sm:pr-14">
                 <div class="flex items-center gap-2 min-w-0">
-					${buildFast30CardLogoHtml()}
-					<span class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wider sm:tracking-[0.14em] text-[#FDE047] truncate">
-						FAST 30 NĂM<br>1997–2027
-					</span>
-				</div>			
+                    ${buildFast30CardLogoHtml()}
+                    <span class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wider sm:tracking-[0.14em] text-[#FDE047] truncate">
+                        FAST 30 NĂM<br>1997–2027
+                    </span>
+                </div>
                 <span class="px-3 py-1 rounded-full bg-[#FF6B35] text-white font-mono text-xs sm:text-sm font-extrabold shadow whitespace-nowrap shrink-0">
-                    ${escapeHTML(a.code||'\x46\x41\x53\x54\x33\x30\x2d\x58\x58\x58\x58')}
+                    ${escapeHTML(item.code || 'FAST30-XXXX')}
                 </span>
             </div>
 
-            <!-- Thân thẻ lớn -->
             <div class="p-5 sm:p-8 space-y-5">
                 <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
                     <div class="relative shrink-0">
                         <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl p-1.5 bg-gradient-to-br from-[#FDE047] via-amber-300 to-[#FF6B35] shadow-xl">
-                            <img src="${c}" alt="${escapeHTML(a.name||'\x43\x42\x4e\x56')}" class="w-full h-full object-cover rounded-[20px] bg-white">
+                            <img src="${avatarSrc}" alt="${escapeHTML(item.name || 'CBNV')}" class="w-full h-full object-cover rounded-[20px] bg-white">
                         </div>
                     </div>
 
                     <div class="min-w-0 flex-1 w-full text-center sm:text-left space-y-1.5">
                         <span class="inline-block px-3 py-1 rounded-xl bg-white/15 border border-[#FDE047]/40 text-[11px] font-extrabold uppercase tracking-wider text-[#FDE047]">
-                            CHI NHÁNH ${escapeHTML(d)}
+                            CHI NHÁNH ${escapeHTML(branch)}
                         </span>
 
                         <div class="flex items-center justify-center sm:justify-between gap-2.5 flex-wrap">
                             <h4 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug break-words">
-                                ${escapeHTML(a.name||'')}
+                                ${escapeHTML(item.name || '')}
                             </h4>
                         </div>
 
                         <p class="text-sm text-teal-100 font-semibold">
-                            ${escapeHTML(a.role||a.group||'\x43\x42\x4e\x56\x20\x46\x41\x53\x54')}
+                            ${escapeHTML(item.role || item.group || 'CBNV FAST')}
                         </p>
                         <p class="text-xs sm:text-sm text-amber-200/95 font-medium">
                             FLC Quảng Bình · 10–13/07/2027 (4N3Đ)
@@ -62,173 +888,1183 @@ if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){lucide.createIcons();
                     </div>
                 </div>
 
-                <!-- Thông tin tham dự -->
                 <div class="grid grid-cols-1 gap-2.5 pt-4 border-t border-white/15 text-xs sm:text-sm">
                     <div class="px-4 py-3 rounded-2xl bg-black/20 border border-white/10 flex items-center justify-between gap-3">
                         <span class="text-teal-100/80 shrink-0">Chương trình</span>
-                        <strong class="text-white text-right">${escapeHTML(a.activity||'\u2014')}</strong>
+                        <strong class="text-white text-right">${escapeHTML(item.activity || '—')}</strong>
                     </div>
                     <div class="px-4 py-3 rounded-2xl bg-black/20 border border-white/10 flex items-center justify-between gap-3">
                         <span class="text-teal-100/80 shrink-0">Môn thể thao</span>
-                        <strong class="text-[#FDE047] text-right">${escapeHTML(e)}</strong>
+                        <strong class="text-[#FDE047] text-right">${escapeHTML(sportsList)}</strong>
                     </div>
+                    ${busRowHtml}
                 </div>
 
-                ${f}
+                ${relativesBlock}
 
-                <!-- Chân thẻ -->
                 <div class="pt-3 border-t border-white/15 text-center text-xs sm:text-sm text-amber-100/95 italic">
                     “Am hiểu nghiệp vụ, Tận tâm đồng hành”
                 </div>
             </div>
         </div>
-    `;}function openDelegateCardModal(a){const b=allDelegatesData.find(b=>b.code===a||b.id===a||b.firebaseKey===a)||winningHistory.find(b=>b.code===a||b.id===a);if(!b)return;const c=document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x2d\x63\x61\x72\x64\x2d\x6d\x6f\x64\x61\x6c\x2d\x62\x6f\x64\x79');if(c)c.innerHTML=buildDelegateBadgeCardHtml(b);document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x2d\x63\x61\x72\x64\x2d\x6d\x6f\x64\x61\x6c')?.classList.remove('\x68\x69\x64\x64\x65\x6e');if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}function closeDelegateCardModal(){document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x2d\x63\x61\x72\x64\x2d\x6d\x6f\x64\x61\x6c')?.classList.add('\x68\x69\x64\x64\x65\x6e');}function addPageRelativeRow(e='',a='\x56\u1ee3\x2f\x43\x68\u1ed3\x6e\x67',b='\x4e\x67\u01b0\u1edd\x69\x20\x6c\u1edb\x6e'){const c=document.getElementById('\x70\x2d\x72\x65\x6c\x61\x74\x69\x76\x65\x73\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72');if(!c)return;const d='\x70\x2d\x72\x65\x6c\x2d\x72\x6f\x77\x2d'+Date.now()+Math.floor(Math.random()*1000);c.insertAdjacentHTML('\x62\x65\x66\x6f\x72\x65\x65\x6e\x64',`
-        <div id="${d}" class="p-3.5 rounded-2xl bg-fast-body border border-fast-border space-y-2.5 text-xs">
+    `;
+}
+
+function openDelegateCardModal(codeOrId) {
+    const found = allDelegatesData.find(d => d.code === codeOrId || d.id === codeOrId || d.firebaseKey === codeOrId)
+        || winningHistory.find(w => w.code === codeOrId || w.id === codeOrId);
+    if (!found) return;
+    const bodyEl = document.getElementById('delegate-card-modal-body');
+    if (bodyEl) bodyEl.innerHTML = buildDelegateBadgeCardHtml(found);
+    document.getElementById('delegate-card-modal')?.classList.remove('hidden');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeDelegateCardModal() {
+    document.getElementById('delegate-card-modal')?.classList.add('hidden');
+}
+
+// ==================== 8. ĐĂNG KÝ (TRANG RIÊNG & MODAL) ====================
+function addPageRelativeRow(name = '', relation = 'Vợ/Chồng', type = 'Người lớn') {
+    const container = document.getElementById('p-relatives-container');
+    if (!container) return;
+
+    const rowId = 'p-rel-row-' + Date.now() + Math.floor(Math.random() * 1000);
+    container.insertAdjacentHTML('beforeend', `
+        <div id="${rowId}" class="p-3.5 rounded-2xl bg-fast-body border border-fast-border space-y-2.5 text-xs">
             <div class="flex items-center justify-between">
                 <span class="font-extrabold text-fast-dark">Người thân đi kèm</span>
-                <button type="button" onclick="document.getElementById('${d}').remove()" class="text-red-500 hover:text-red-600 font-bold">Xóa dòng</button>
+                <button type="button" onclick="document.getElementById('${rowId}').remove()" class="text-red-500 hover:text-red-600 font-bold">Xóa dòng</button>
             </div>
-            <input type="text" value="${escapeHTML(e)}" maxlength="80" placeholder="Họ và tên người thân..." class="p-rel-name-input w-full px-3 py-2 rounded-xl border border-fast-border bg-white outline-none">
+            <input type="text" value="${escapeHTML(name)}" maxlength="80" placeholder="Họ và tên người thân..." class="p-rel-name-input w-full px-3 py-2 rounded-xl border border-fast-border bg-white outline-none">
             <div class="grid grid-cols-2 gap-2">
                 <select class="p-rel-relation-input px-3 py-2 rounded-xl border border-fast-border bg-white outline-none">
-                    <option value="Vợ/Chồng" ${a==='\x56\u1ee3\x2f\x43\x68\u1ed3\x6e\x67'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Vợ / Chồng</option>
-                    <option value="Con cái" ${a==='\x43\x6f\x6e\x20\x63\xe1\x69'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Con cái</option>
-                    <option value="Bố/Mẹ" ${a==='\x42\u1ed1\x2f\x4d\u1eb9'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Bố / Mẹ</option>
+                    <option value="Vợ/Chồng" ${relation === 'Vợ/Chồng' ? 'selected' : ''}>Vợ / Chồng</option>
+                    <option value="Con cái" ${relation === 'Con cái' ? 'selected' : ''}>Con cái</option>
+                    <option value="Bố/Mẹ" ${relation === 'Bố/Mẹ' ? 'selected' : ''}>Bố / Mẹ</option>
                 </select>
                 <select class="p-rel-type-input px-3 py-2 rounded-xl border border-fast-border bg-white outline-none">
-                    <option value="Người lớn" ${b==='\x4e\x67\u01b0\u1edd\x69\x20\x6c\u1edb\x6e'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Người lớn</option>
-                    <option value="Trẻ em (> 6 tuổi)" ${b==='\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3e\x20\x36\x20\x74\x75\u1ed5\x69\x29'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Trẻ em (&gt; 6 tuổi)</option>
-                    <option value="Trẻ em (< 6 tuổi)" ${b==='\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3c\x20\x36\x20\x74\x75\u1ed5\x69\x29'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Trẻ em (&lt; 6 tuổi)</option>
+                    <option value="Người lớn" ${type === 'Người lớn' ? 'selected' : ''}>Người lớn</option>
+                    <option value="Trẻ em (> 6 tuổi)" ${type === 'Trẻ em (> 6 tuổi)' ? 'selected' : ''}>Trẻ em (&gt; 6 tuổi)</option>
+                    <option value="Trẻ em (< 6 tuổi)" ${type === 'Trẻ em (< 6 tuổi)' ? 'selected' : ''}>Trẻ em (&lt; 6 tuổi)</option>
                 </select>
             </div>
         </div>
-    `);if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}async function handlePageRegistrationSubmit(f){f.preventDefault();const g=Array.from(document.querySelectorAll('\x69\x6e\x70\x75\x74\x5b\x6e\x61\x6d\x65\x3d\x22\x70\x2d\x72\x65\x67\x2d\x73\x70\x6f\x72\x74\x73\x22\x5d\x3a\x63\x68\x65\x63\x6b\x65\x64')).map(a=>a.value);const e=[];document.querySelectorAll('\x23\x70\x2d\x72\x65\x6c\x61\x74\x69\x76\x65\x73\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72\x20\x3e\x20\x64\x69\x76').forEach(a=>{const b=a.querySelector('\x2e\x70\x2d\x72\x65\x6c\x2d\x6e\x61\x6d\x65\x2d\x69\x6e\x70\x75\x74');e.push({name:b?b.value:'',relation:a.querySelector('\x2e\x70\x2d\x72\x65\x6c\x2d\x72\x65\x6c\x61\x74\x69\x6f\x6e\x2d\x69\x6e\x70\x75\x74')?.value,type:a.querySelector('\x2e\x70\x2d\x72\x65\x6c\x2d\x74\x79\x70\x65\x2d\x69\x6e\x70\x75\x74')?.value});});const c=normalizeAndValidateDelegateInput({name:document.getElementById('\x70\x2d\x72\x65\x67\x2d\x6e\x61\x6d\x65').value,group:document.getElementById('\x70\x2d\x72\x65\x67\x2d\x67\x72\x6f\x75\x70').value,role:document.getElementById('\x70\x2d\x72\x65\x67\x2d\x72\x6f\x6c\x65').value,phone:document.getElementById('\x70\x2d\x72\x65\x67\x2d\x70\x68\x6f\x6e\x65').value,email:document.getElementById('\x70\x2d\x72\x65\x67\x2d\x65\x6d\x61\x69\x6c').value,travel:document.getElementById('\x70\x2d\x72\x65\x67\x2d\x74\x72\x61\x76\x65\x6c').value,activity:document.getElementById('\x70\x2d\x72\x65\x67\x2d\x61\x63\x74\x69\x76\x69\x74\x79').value,sports:g,relatives:e});if(c.error){alert(c.error);return;}const a=c.data;const d=allDelegatesData.find(b=>normalizeVietnamPhone(b.phone)===a.phone||normalizeEmailAddress(b.email)===a.email);if(d){const a=confirm(`SĐT hoặc Email này đã tồn tại trong danh sách (${d.name} - ${d.code}). Bạn vẫn muốn tạo đăng ký mới chứ?`);if(!a)return;}const b=document.getElementById('\x62\x74\x6e\x2d\x70\x2d\x72\x65\x67\x2d\x73\x75\x62\x6d\x69\x74');if(b){b.disabled=true;b.textContent='\u0110\x61\x6e\x67\x20\x6c\u01b0\x75\x20\u0111\u0103\x6e\x67\x20\x6b\xfd\x2e\x2e\x2e';}try{const f=new Set(allDelegatesData.map(a=>String(a.code||'').toUpperCase()));let b='';let c=0;do{b=`FAST30-${Math.floor(1000+Math.random()*9000)}`;c++;}while(f.has(b)&&c<10000);lastCreatedCode=b;const g=resolveAvatarForDatabase(pendingAvatarData['\x70\x2d\x72\x65\x67']);const d={code:b,name:a.name,company:a.company,group:a.group,branch:a.branch,role:a.role,phone:a.phone,email:a.email,travel:a.travel,activity:a.activity,avatar:g,sports:a.sports.length>0?a.sports:null,relatives:a.relatives,createdAt:firebase.database.ServerValue.TIMESTAMP};await db.ref('\x64\x65\x6c\x65\x67\x61\x74\x65\x73').push(d);document.getElementById('\x70\x2d\x73\x75\x63\x63\x2d\x6e\x61\x6d\x65').textContent=a.name;document.getElementById('\x70\x2d\x73\x75\x63\x63\x2d\x63\x6f\x64\x65').textContent=b;const e=document.getElementById('\x70\x2d\x73\x75\x63\x63\x2d\x62\x61\x64\x67\x65\x2d\x63\x61\x72\x64');if(e)e.innerHTML=buildDelegateBadgeCardHtml(d);document.getElementById('\x70\x61\x67\x65\x2d\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x66\x6f\x72\x6d\x2d\x76\x69\x65\x77').classList.add('\x68\x69\x64\x64\x65\x6e');document.getElementById('\x70\x61\x67\x65\x2d\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x73\x75\x63\x63\x65\x73\x73\x2d\x76\x69\x65\x77').classList.remove('\x68\x69\x64\x64\x65\x6e');if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();showToast(`Đăng ký thành công! Mã: ${b}`);}catch(a){console.error("\x4c\u1ed7\x69\x20\x6c\u01b0\x75\x20\u0111\u0103\x6e\x67\x20\x6b\xfd\x20\x74\x72\x61\x6e\x67\x20\x72\x69\xea\x6e\x67\x3a",a);alert("\x43\xf3\x20\x6c\u1ed7\x69\x20\x78\u1ea3\x79\x20\x72\x61\x20\x6b\x68\x69\x20\x6c\u01b0\x75\x20\x74\x68\xf4\x6e\x67\x20\x74\x69\x6e\x20\x6c\xea\x6e\x20\x46\x69\x72\x65\x62\x61\x73\x65\x2c\x20\x76\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6b\x69\u1ec3\x6d\x20\x74\x72\x61\x20\x6c\u1ea1\x69\x2e");}finally{if(b){b.disabled=false;b.textContent='\x58\xe1\x63\x20\x6e\x68\u1ead\x6e\x20\u0111\u0103\x6e\x67\x20\x6b\xfd';}}}function resetPageRegisterForm(){const a=document.getElementById('\x70\x61\x67\x65\x2d\x72\x65\x67\x69\x73\x74\x72\x61\x74\x69\x6f\x6e\x2d\x66\x6f\x72\x6d');if(a)a.reset();clearAvatarSelection('\x70\x2d\x72\x65\x67');const b=document.getElementById('\x70\x2d\x72\x65\x6c\x61\x74\x69\x76\x65\x73\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72');if(b)b.innerHTML='';const c=document.getElementById('\x70\x61\x67\x65\x2d\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x73\x75\x63\x63\x65\x73\x73\x2d\x76\x69\x65\x77');const d=document.getElementById('\x70\x61\x67\x65\x2d\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x66\x6f\x72\x6d\x2d\x76\x69\x65\x77');if(c)c.classList.add('\x68\x69\x64\x64\x65\x6e');if(d)d.classList.remove('\x68\x69\x64\x64\x65\x6e');}function openRegisterModal(){const a=document.getElementById('\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x66\x6f\x72\x6d\x2d\x76\x69\x65\x77');const b=document.getElementById('\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x73\x75\x63\x63\x65\x73\x73\x2d\x76\x69\x65\x77');const c=document.getElementById('\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x6d\x6f\x64\x61\x6c');if(a)a.classList.remove('\x68\x69\x64\x64\x65\x6e');if(b)b.classList.add('\x68\x69\x64\x64\x65\x6e');if(c)c.classList.remove('\x68\x69\x64\x64\x65\x6e');if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}function closeRegisterModal(){document.getElementById('\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x6d\x6f\x64\x61\x6c')?.classList.add('\x68\x69\x64\x64\x65\x6e');}function copyRegCode(){if(lastCreatedCode){copyTextFallback(lastCreatedCode);showToast(`Đã sao chép mã: ${lastCreatedCode}`);}}function switchToLookupFromSuccess(){closeRegisterModal();openLookupModal();if(lastCreatedCode){document.getElementById('\x6c\x6f\x6f\x6b\x75\x70\x2d\x71\x75\x65\x72\x79').value=lastCreatedCode;performLookup(lastCreatedCode);}}function getMemberBranch(a){const b=extractBranchCode(`${a.branch||''} ${a.group||''} ${a.company||''}`);return b||'\x4b\x48\xc1\x43';}function selectSportTab(a){currentSportTab=a;currentSportPage=1;SPORTS_LIST.forEach(c=>{const b=document.getElementById(`sport-tab-${c}`);if(!b)return;if(c===a){b.className='\x73\x70\x6f\x72\x74\x2d\x74\x61\x62\x2d\x62\x74\x6e\x20\x70\x78\x2d\x34\x20\x70\x79\x2d\x32\x2e\x35\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x32\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x73\x6d\x3a\x74\x65\x78\x74\x2d\x73\x6d\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x62\x67\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65\x20\x73\x68\x61\x64\x6f\x77\x20\x74\x72\x61\x6e\x73\x69\x74\x69\x6f\x6e';}else{b.className='\x73\x70\x6f\x72\x74\x2d\x74\x61\x62\x2d\x62\x74\x6e\x20\x70\x78\x2d\x34\x20\x70\x79\x2d\x32\x2e\x35\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x32\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x73\x6d\x3a\x74\x65\x78\x74\x2d\x73\x6d\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x62\x67\x2d\x66\x61\x73\x74\x2d\x63\x61\x72\x64\x20\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x74\x65\x78\x74\x4d\x61\x69\x6e\x20\x62\x6f\x72\x64\x65\x72\x20\x62\x6f\x72\x64\x65\x72\x2d\x66\x61\x73\x74\x2d\x62\x6f\x72\x64\x65\x72\x20\x68\x6f\x76\x65\x72\x3a\x62\x6f\x72\x64\x65\x72\x2d\x66\x61\x73\x74\x2d\x70\x72\x69\x6d\x61\x72\x79\x20\x74\x72\x61\x6e\x73\x69\x74\x69\x6f\x6e';}});renderSportsView();}function setSportBranchFilter(a){currentSportBranch=a;currentSportPage=1;['\x41\x4c\x4c','\x46\x48\x4e','\x46\x44\x4e','\x46\x53\x47'].forEach(b=>{const c=document.getElementById(`sport-branch-${b}`);if(!c)return;c.className=(b===a)?'\x70\x78\x2d\x33\x2e\x35\x20\x70\x79\x2d\x32\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x62\x67\x2d\x66\x61\x73\x74\x2d\x70\x72\x69\x6d\x61\x72\x79\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65':'\x70\x78\x2d\x33\x2e\x35\x20\x70\x79\x2d\x32\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x31\x30\x30\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x37\x30\x30\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x32\x30\x30';});renderSportsView();}function handleSportSearchInput(a){currentSportSearch=String(a.target.value||'').trim();currentSportPage=1;renderSportsView();}function goToSportPage(b){currentSportPage=b;renderSportsView();const a=document.getElementById('\x73\x70\x6f\x72\x74\x73\x2d\x76\x69\x65\x77');if(a)a.scrollIntoView({behavior:'\x73\x6d\x6f\x6f\x74\x68',block:'\x73\x74\x61\x72\x74'});}function renderSportsPagination(b){const c=document.getElementById('\x73\x70\x6f\x72\x74\x73\x2d\x70\x61\x67\x69\x6e\x61\x74\x69\x6f\x6e');const d=document.getElementById('\x73\x70\x6f\x72\x74\x73\x2d\x70\x61\x67\x65\x2d\x69\x6e\x66\x6f');const e=document.getElementById('\x73\x70\x6f\x72\x74\x73\x2d\x70\x61\x67\x65\x2d\x62\x75\x74\x74\x6f\x6e\x73');if(!c||!d||!e)return;if(b<=SPORTS_PAGE_SIZE){c.classList.add('\x68\x69\x64\x64\x65\x6e');e.innerHTML='';d.textContent='';return;}const a=Math.ceil(b/SPORTS_PAGE_SIZE);if(currentSportPage>a)currentSportPage=a;if(currentSportPage<1)currentSportPage=1;const g=(currentSportPage-1)*SPORTS_PAGE_SIZE+1;const h=Math.min(currentSportPage*SPORTS_PAGE_SIZE,b);c.classList.remove('\x68\x69\x64\x64\x65\x6e');d.innerHTML=`Hiển thị <b>${g}–${h}</b> / <b>${b}</b> bản ghi (Trang ${currentSportPage}/${a})`;let f=`
-        <button type="button" onclick="goToSportPage(${currentSportPage-1})" ${currentSportPage===1?'\x64\x69\x73\x61\x62\x6c\x65\x64':''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentSportPage===1?'\x6f\x70\x61\x63\x69\x74\x79\x2d\x34\x30\x20\x63\x75\x72\x73\x6f\x72\x2d\x6e\x6f\x74\x2d\x61\x6c\x6c\x6f\x77\x65\x64\x20\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x34\x30\x30':'\x62\x67\x2d\x77\x68\x69\x74\x65\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x63\x75\x72\x73\x6f\x72\x2d\x70\x6f\x69\x6e\x74\x65\x72'}">
+    `);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+async function handlePageRegistrationSubmit(event) {
+    event.preventDefault();
+
+    const selectedSports = Array.from(
+        document.querySelectorAll('input[name="p-reg-sports"]:checked')
+    ).map(cb => cb.value);
+
+    const rawRelatives = [];
+    document.querySelectorAll('#p-relatives-container > div').forEach(row => {
+        const relNameInput = row.querySelector('.p-rel-name-input');
+        rawRelatives.push({
+            name: relNameInput ? relNameInput.value : '',
+            relation: row.querySelector('.p-rel-relation-input')?.value,
+            type: row.querySelector('.p-rel-type-input')?.value
+        });
+    });
+
+    const validation = normalizeAndValidateDelegateInput({
+        name: document.getElementById('p-reg-name').value,
+        group: document.getElementById('p-reg-group').value,
+        role: document.getElementById('p-reg-role').value,
+        phone: document.getElementById('p-reg-phone').value,
+        email: document.getElementById('p-reg-email').value,
+        travel: document.getElementById('p-reg-travel').value,
+        activity: document.getElementById('p-reg-activity').value,
+        sports: selectedSports,
+        relatives: rawRelatives
+    });
+
+    if (validation.error) {
+        alert(validation.error);
+        return;
+    }
+
+    const clean = validation.data;
+
+    const duplicate = allDelegatesData.find(d =>
+        normalizeVietnamPhone(d.phone) === clean.phone ||
+        normalizeEmailAddress(d.email) === clean.email
+    );
+    if (duplicate) {
+        const proceed = confirm(
+            `SĐT hoặc Email này đã tồn tại trong danh sách (${duplicate.name} - ${duplicate.code}). Bạn vẫn muốn tạo đăng ký mới chứ?`
+        );
+        if (!proceed) return;
+    }
+
+    const submitBtn = document.getElementById('btn-p-reg-submit');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang lưu đăng ký...';
+    }
+
+    try {
+        const usedCodes = new Set(allDelegatesData.map(d => String(d.code || '').toUpperCase()));
+        let regCode = '';
+        let guard = 0;
+        do {
+            regCode = `FAST30-${Math.floor(1000 + Math.random() * 9000)}`;
+            guard++;
+        } while (usedCodes.has(regCode) && guard < 10000);
+
+        lastCreatedCode = regCode;
+        const resolvedAvatar = resolveAvatarForDatabase(pendingAvatarData['p-reg']);
+
+        const newSeatsCount = 1 + (Array.isArray(clean.relatives) ? clean.relatives.length : 0);
+        const suggestedBus = suggestBusForNewRegistration(clean.branch, clean.role, newSeatsCount);
+
+        const record = {
+            code: regCode,
+            name: clean.name,
+            company: clean.company,
+            group: clean.group,
+            branch: clean.branch,
+            role: clean.role,
+            phone: clean.phone,
+            email: clean.email,
+            travel: clean.travel,
+            activity: clean.activity,
+            bus: suggestedBus,
+            avatar: resolvedAvatar,
+            sports: clean.sports.length > 0 ? clean.sports : null,
+            relatives: clean.relatives,
+            createdAt: firebase.database.ServerValue.TIMESTAMP
+        };
+
+        await db.ref('delegates').push(record);
+
+        document.getElementById('p-succ-name').textContent = clean.name;
+        document.getElementById('p-succ-code').textContent = regCode;
+        const badgeEl = document.getElementById('p-succ-badge-card');
+        if (badgeEl) badgeEl.innerHTML = buildDelegateBadgeCardHtml(record);
+        document.getElementById('page-register-form-view').classList.add('hidden');
+        document.getElementById('page-register-success-view').classList.remove('hidden');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        showToast(`Đăng ký thành công! Mã: ${regCode} · Dự kiến: ${suggestedBus}`);
+    } catch (error) {
+        console.error("Lỗi lưu đăng ký trang riêng:", error);
+        alert("Có lỗi xảy ra khi lưu thông tin lên Firebase, vui lòng kiểm tra lại.");
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Xác nhận đăng ký';
+        }
+    }
+}
+
+function resetPageRegisterForm() {
+    const form = document.getElementById('page-registration-form');
+    if (form) form.reset();
+    populateDepartmentDropdownForForm('p-reg', '');
+    clearAvatarSelection('p-reg');
+    const relContainer = document.getElementById('p-relatives-container');
+    if (relContainer) relContainer.innerHTML = '';
+    const succView = document.getElementById('page-register-success-view');
+    const formView = document.getElementById('page-register-form-view');
+    if (succView) succView.classList.add('hidden');
+    if (formView) formView.classList.remove('hidden');
+}
+
+function openRegisterModal() {
+    const formView = document.getElementById('register-form-view');
+    const succView = document.getElementById('register-success-view');
+    const modal = document.getElementById('register-modal');
+    if (formView) formView.classList.remove('hidden');
+    if (succView) succView.classList.add('hidden');
+    if (modal) modal.classList.remove('hidden');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeRegisterModal() {
+    document.getElementById('register-modal')?.classList.add('hidden');
+}
+
+function copyRegCode() {
+    if (lastCreatedCode) {
+        copyTextFallback(lastCreatedCode);
+        showToast(`Đã sao chép mã: ${lastCreatedCode}`);
+    }
+}
+
+function switchToLookupFromSuccess() {
+    closeRegisterModal();
+    openLookupModal();
+    if (lastCreatedCode) {
+        document.getElementById('lookup-query').value = lastCreatedCode;
+        performLookup(lastCreatedCode);
+    }
+}
+
+// ==================== 9. TAB THỂ THAO THEO MÔN & CHI NHÁNH ====================
+function getMemberBranch(item) {
+    const code = extractBranchCode(`${item.branch || ''} ${item.group || ''} ${item.company || ''}`);
+    return code || 'KHÁC';
+}
+
+function selectSportTab(sportName) {
+    currentSportTab = sportName;
+    currentSportPage = 1;
+    SPORTS_LIST.forEach(s => {
+        const btn = document.getElementById(`sport-tab-${s}`);
+        if (!btn) return;
+        if (s === sportName) {
+            btn.className = 'sport-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-fast-dark text-white shadow transition';
+        } else {
+            btn.className = 'sport-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-fast-card text-fast-textMain border border-fast-border hover:border-fast-primary transition';
+        }
+    });
+    renderSportsView();
+}
+
+function setSportBranchFilter(branch) {
+    currentSportBranch = branch;
+    currentSportPage = 1;
+    ['ALL', 'FHN', 'FDN', 'FSG'].forEach(b => {
+        const btn = document.getElementById(`sport-branch-${b}`);
+        if (!btn) return;
+        btn.className = (b === branch)
+            ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-fast-primary text-white'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+    });
+    renderSportsView();
+}
+
+function handleSportSearchInput(event) {
+    currentSportSearch = String(event.target.value || '').trim();
+    currentSportPage = 1;
+    renderSportsView();
+}
+
+function goToSportPage(pageNum) {
+    currentSportPage = pageNum;
+    renderSportsView();
+    const sec = document.getElementById('sports-view');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderSportsPagination(totalItems) {
+    const paginationBox = document.getElementById('sports-pagination');
+    const infoEl = document.getElementById('sports-page-info');
+    const buttonsEl = document.getElementById('sports-page-buttons');
+    if (!paginationBox || !infoEl || !buttonsEl) return;
+
+    if (totalItems <= SPORTS_PAGE_SIZE) {
+        paginationBox.classList.add('hidden');
+        buttonsEl.innerHTML = '';
+        infoEl.textContent = '';
+        return;
+    }
+
+    const totalPages = Math.ceil(totalItems / SPORTS_PAGE_SIZE);
+    if (currentSportPage > totalPages) currentSportPage = totalPages;
+    if (currentSportPage < 1) currentSportPage = 1;
+
+    const startIdx = (currentSportPage - 1) * SPORTS_PAGE_SIZE + 1;
+    const endIdx = Math.min(currentSportPage * SPORTS_PAGE_SIZE, totalItems);
+
+    paginationBox.classList.remove('hidden');
+    infoEl.innerHTML = `Hiển thị <b>${startIdx}–${endIdx}</b> / <b>${totalItems}</b> bản ghi (Trang ${currentSportPage}/${totalPages})`;
+
+    let btnsHtml = `
+        <button type="button" onclick="goToSportPage(${currentSportPage - 1})" ${currentSportPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentSportPage === 1 ? 'opacity-40 cursor-not-allowed bg-slate-50 text-slate-400' : 'bg-white hover:bg-slate-50 text-fast-dark cursor-pointer'}">
             ← Trước
         </button>
-    `;for(let b=1;b<=a;b++){const a=b===currentSportPage;f+=`
-            <button type="button" onclick="goToSportPage(${b})" class="w-8 h-8 rounded-xl font-bold text-xs transition cursor-pointer ${a?'\x62\x67\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65\x20\x73\x68\x61\x64\x6f\x77\x2d\x78\x73':'\x62\x67\x2d\x77\x68\x69\x74\x65\x20\x62\x6f\x72\x64\x65\x72\x20\x62\x6f\x72\x64\x65\x72\x2d\x66\x61\x73\x74\x2d\x62\x6f\x72\x64\x65\x72\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x36\x30\x30\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30'}">
-                ${b}
+    `;
+
+    for (let p = 1; p <= totalPages; p++) {
+        const isActive = p === currentSportPage;
+        btnsHtml += `
+            <button type="button" onclick="goToSportPage(${p})" class="w-8 h-8 rounded-xl font-bold text-xs transition cursor-pointer ${isActive ? 'bg-fast-dark text-white shadow-xs' : 'bg-white border border-fast-border text-slate-600 hover:bg-slate-50'}">
+                ${p}
             </button>
-        `;}f+=`
-        <button type="button" onclick="goToSportPage(${currentSportPage+1})" ${currentSportPage===a?'\x64\x69\x73\x61\x62\x6c\x65\x64':''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentSportPage===a?'\x6f\x70\x61\x63\x69\x74\x79\x2d\x34\x30\x20\x63\x75\x72\x73\x6f\x72\x2d\x6e\x6f\x74\x2d\x61\x6c\x6c\x6f\x77\x65\x64\x20\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x34\x30\x30':'\x62\x67\x2d\x77\x68\x69\x74\x65\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x63\x75\x72\x73\x6f\x72\x2d\x70\x6f\x69\x6e\x74\x65\x72'}">
+        `;
+    }
+
+    btnsHtml += `
+        <button type="button" onclick="goToSportPage(${currentSportPage + 1})" ${currentSportPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentSportPage === totalPages ? 'opacity-40 cursor-not-allowed bg-slate-50 text-slate-400' : 'bg-white hover:bg-slate-50 text-fast-dark cursor-pointer'}">
             Sau →
         </button>
-    `;e.innerHTML=f;}function renderSportsView(){SPORTS_LIST.forEach(a=>{const b=document.getElementById(`sport-count-${a}`);if(!b)return;const c=allDelegatesData.filter(b=>Array.isArray(b.sports)&&b.sports.includes(a)).length;b.textContent=c;});const d=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x65\x78\x70\x6f\x72\x74\x2d\x73\x70\x6f\x72\x74\x2d\x62\x74\x6e');if(d){if(isAdminLoggedIn)d.classList.remove('\x68\x69\x64\x64\x65\x6e');else d.classList.add('\x68\x69\x64\x64\x65\x6e');}const e=document.getElementById('\x73\x70\x6f\x72\x74\x2d\x63\x75\x72\x72\x65\x6e\x74\x2d\x74\x69\x74\x6c\x65');if(e){const a=currentSportBranch==='\x41\x4c\x4c'?'\x54\u1ea5\x74\x20\x63\u1ea3\x20\x63\x68\x69\x20\x6e\x68\xe1\x6e\x68':`Chi nhánh ${currentSportBranch}`;e.textContent=`Môn: ${currentSportTab} · ${a}`;}let a=allDelegatesData.filter(a=>Array.isArray(a.sports)&&a.sports.includes(currentSportTab));if(currentSportBranch!=='\x41\x4c\x4c'){a=a.filter(a=>getMemberBranch(a)===currentSportBranch);}if(currentSportSearch){a=a.filter(a=>{const b=[a.name,a.code,getMemberBranch(a),a.group,a.role,a.company].join('\x20');return matchesSearch(b,currentSportSearch);});}const f=document.getElementById('\x73\x70\x6f\x72\x74\x2d\x66\x69\x6c\x74\x65\x72\x65\x64\x2d\x74\x6f\x74\x61\x6c');if(f)f.textContent=`${a.length} CBNV`;const b=document.getElementById('\x73\x70\x6f\x72\x74\x73\x2d\x74\x61\x62\x6c\x65\x2d\x62\x6f\x64\x79');const c=document.getElementById('\x73\x70\x6f\x72\x74\x73\x2d\x6d\x6f\x62\x69\x6c\x65\x2d\x6c\x69\x73\x74');if(a.length===0){if(b){b.innerHTML=`<tr><td colspan="6" class="p-8 text-center text-slate-400 italic text-sm">Chưa có CBNV nào phù hợp với bộ lọc ở môn ${escapeHTML(currentSportTab)}.</td></tr>`;}if(c){c.innerHTML=`<div class="p-6 text-center text-slate-400 italic text-sm">Chưa có CBNV nào phù hợp với bộ lọc ở môn ${escapeHTML(currentSportTab)}.</div>`;}renderSportsPagination(0);return;}const g=a.length;const h=Math.max(1,Math.ceil(g/SPORTS_PAGE_SIZE));if(currentSportPage>h)currentSportPage=h;const i=(currentSportPage-1)*SPORTS_PAGE_SIZE;const j=a.slice(i,i+SPORTS_PAGE_SIZE);if(b){b.innerHTML=j.map(a=>{const b=Array.isArray(a.sports)&&a.sports.length>0?`<div class="text-[11px] text-fast-primary font-semibold mt-0.5">🏅 ${escapeHTML(a.sports.join('\x2c\x20'))}</div>`:'';const c=`<button type="button" onclick="openDelegateCardModal('${escapeHTML(a.code||a.id)}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 font-bold text-xs">Thẻ</button>`;return`
+    `;
+
+    buttonsEl.innerHTML = btnsHtml;
+}
+
+function renderSportsView() {
+    SPORTS_LIST.forEach(sport => {
+        const countEl = document.getElementById(`sport-count-${sport}`);
+        if (!countEl) return;
+        const count = allDelegatesData.filter(d => Array.isArray(d.sports) && d.sports.includes(sport)).length;
+        countEl.textContent = count;
+    });
+
+    const exportSportBtn = document.getElementById('admin-export-sport-btn');
+    if (exportSportBtn) {
+        if (isAdminLoggedIn) exportSportBtn.classList.remove('hidden');
+        else exportSportBtn.classList.add('hidden');
+    }
+
+    const titleEl = document.getElementById('sport-current-title');
+    if (titleEl) {
+        const branchLabel = currentSportBranch === 'ALL' ? 'Tất cả chi nhánh' : `Chi nhánh ${currentSportBranch}`;
+        titleEl.textContent = `Môn: ${currentSportTab} · ${branchLabel}`;
+    }
+
+    let list = allDelegatesData.filter(d => Array.isArray(d.sports) && d.sports.includes(currentSportTab));
+
+    if (currentSportBranch !== 'ALL') {
+        list = list.filter(d => getMemberBranch(d) === currentSportBranch);
+    }
+
+    if (currentSportSearch) {
+        list = list.filter(d => {
+            const searchable = [
+                d.name,
+                d.code,
+                getMemberBranch(d),
+                d.group,
+                d.role,
+                d.company
+            ].join(' ');
+            return matchesSearch(searchable, currentSportSearch);
+        });
+    }
+
+    const totalEl = document.getElementById('sport-filtered-total');
+    if (totalEl) totalEl.textContent = `${list.length} CBNV`;
+
+    const tbody = document.getElementById('sports-table-body');
+    const mobileList = document.getElementById('sports-mobile-list');
+
+    if (list.length === 0) {
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-400 italic text-sm">Chưa có CBNV nào phù hợp với bộ lọc ở môn ${escapeHTML(currentSportTab)}.</td></tr>`;
+        }
+        if (mobileList) {
+            mobileList.innerHTML = `<div class="p-6 text-center text-slate-400 italic text-sm">Chưa có CBNV nào phù hợp với bộ lọc ở môn ${escapeHTML(currentSportTab)}.</div>`;
+        }
+        renderSportsPagination(0);
+        return;
+    }
+
+    const totalFiltered = list.length;
+    const totalPages = Math.max(1, Math.ceil(totalFiltered / SPORTS_PAGE_SIZE));
+    if (currentSportPage > totalPages) currentSportPage = totalPages;
+    const startOffset = (currentSportPage - 1) * SPORTS_PAGE_SIZE;
+    const pagedList = list.slice(startOffset, startOffset + SPORTS_PAGE_SIZE);
+
+    if (tbody) {
+        tbody.innerHTML = pagedList.map(item => {
+            const sportsBadge = Array.isArray(item.sports) && item.sports.length > 0
+                ? `<div class="text-[11px] text-fast-primary font-semibold mt-0.5">🏅 ${escapeHTML(item.sports.join(', '))}</div>`
+                : '';
+            const cardBtn = `<button type="button" onclick="openDelegateCardModal('${escapeHTML(item.code || item.id)}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 font-bold text-xs">Thẻ</button>`;
+
+            return `
                 <tr class="hover:bg-fast-body transition-colors border-b border-slate-100 last:border-none align-top">
-                    <td class="p-4 pl-6 font-mono font-extrabold text-fast-primary whitespace-nowrap">${escapeHTML(a.code||'\u2014')}</td>
+                    <td class="p-4 pl-6 font-mono font-extrabold text-fast-primary whitespace-nowrap">${escapeHTML(item.code || '—')}</td>
                     <td class="p-4">
                         <div class="flex items-center gap-2.5">
-                            <img src="${getDelegateAvatarSrc(a)}" alt="${escapeHTML(a.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
+                            <img src="${getDelegateAvatarSrc(item)}" alt="${escapeHTML(item.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
                             <div>
-                                <div class="font-bold text-fast-textMain">${escapeHTML(a.name)}</div>
-                                <div class="text-[11px] text-slate-400">${escapeHTML(a.role||'')}</div>
+                                <div class="font-bold text-fast-textMain">${escapeHTML(item.name)}</div>
+                                <div class="text-[11px] text-slate-400">${escapeHTML(item.role || '')}</div>
                             </div>
                         </div>
                     </td>
-                    <td class="p-4 text-xs text-slate-600">${escapeHTML(a.company||getMemberBranch(a)||'\u2014')}</td>
-                    <td class="p-4"><span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-fast-dark/10 text-fast-dark">${escapeHTML(a.group||getMemberBranch(a)||'\u2014')}</span></td>
+                    <td class="p-4 text-xs text-slate-600">${escapeHTML(item.company || getMemberBranch(item) || '—')}</td>
+                    <td class="p-4"><span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-fast-dark/10 text-fast-dark">${escapeHTML(item.group || getMemberBranch(item) || '—')}</span></td>
                     <td class="p-4 text-xs">
-                        <div class="font-semibold text-fast-textMain">${escapeHTML(a.activity||'\u2014')}</div>
-                        ${b}
+                        <div class="font-semibold text-fast-textMain">${escapeHTML(item.activity || '—')}</div>
+                        ${sportsBadge}
                     </td>
-                    <td class="p-4 pr-6 text-right whitespace-nowrap">${c}</td>
+                    <td class="p-4 pr-6 text-right whitespace-nowrap">${cardBtn}</td>
                 </tr>
-            `;}).join('');}if(c){c.innerHTML=j.map(a=>{const b=Array.isArray(a.sports)&&a.sports.length>0?`<div class="text-[11px] text-fast-primary font-semibold">🏅 ${escapeHTML(a.sports.join('\x2c\x20'))}</div>`:'';return`
+            `;
+        }).join('');
+    }
+
+    if (mobileList) {
+        mobileList.innerHTML = pagedList.map(item => {
+            const sportsBadge = Array.isArray(item.sports) && item.sports.length > 0
+                ? `<div class="text-[11px] text-fast-primary font-semibold">🏅 ${escapeHTML(item.sports.join(', '))}</div>`
+                : '';
+
+            return `
                 <div class="bg-fast-card rounded-2xl p-4 border border-fast-border shadow-xs space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${getDelegateAvatarSrc(a)}" alt="${escapeHTML(a.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
-                            <span class="font-bold text-sm text-fast-textMain truncate">${escapeHTML(a.name)}</span>
+                            <img src="${getDelegateAvatarSrc(item)}" alt="${escapeHTML(item.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
+                            <span class="font-bold text-sm text-fast-textMain truncate">${escapeHTML(item.name)}</span>
                         </div>
-                        <button type="button" onclick="openDelegateCardModal('${escapeHTML(a.code||a.id)}')" class="px-2.5 py-0.5 rounded-lg bg-fast-primary/10 text-fast-primary font-mono font-bold text-xs shrink-0">${escapeHTML(a.code||'\u2014')}</button>
+                        <button type="button" onclick="openDelegateCardModal('${escapeHTML(item.code || item.id)}')" class="px-2.5 py-0.5 rounded-lg bg-fast-primary/10 text-fast-primary font-mono font-bold text-xs shrink-0">${escapeHTML(item.code || '—')}</button>
                     </div>
-                    <div class="text-xs text-slate-600">${escapeHTML(a.group||getMemberBranch(a)||'\u2014')}</div>
-                    <div class="text-xs text-slate-500">${escapeHTML(a.activity||'')}</div>
-                    ${b}
+                    <div class="text-xs text-slate-600">${escapeHTML(item.group || getMemberBranch(item) || '—')}</div>
+                    <div class="text-xs text-slate-500">${escapeHTML(item.activity || '')}</div>
+                    ${sportsBadge}
                 </div>
-            `;}).join('');}renderSportsPagination(g);}const DELEGATES_PAGE_SIZE=20;let currentDelegatePage=1;function getRelativesArray(a){if(Array.isArray(a.relatives)){return a.relatives.filter(a=>a&&(a.name||a.relation||a.type));}if(a.relative&&typeof a.relative==='\x6f\x62\x6a\x65\x63\x74'&&(a.relative.name||a.relative.relation||a.relative.type)){return[a.relative];}return[];}function renderRelativesDetailHtml(b){const a=getRelativesArray(b);if(a.length===0)return'';const c=a.map(a=>{const c=escapeHTML(a.name||'\x4e\x67\u01b0\u1edd\x69\x20\u0111\x69\x20\x6b\xe8\x6d');const b=[a.relation,a.type].filter(Boolean).map(escapeHTML);const d=b.length>0?` (${b.join('\x20\xb7\x20')})`:'';return`<li>• <strong class="text-slate-700">${c}</strong>${d}</li>`;}).join('');return`
+            `;
+        }).join('');
+    }
+
+    renderSportsPagination(totalFiltered);
+}
+
+// ==================== 10. DANH SÁCH ĐẠI BIỂU, LỌC XE / NGƯỜI THÂN / PHÒNG BAN & PHÂN TRANG ====================
+const DELEGATES_PAGE_SIZE = 20;
+let currentDelegatePage = 1;
+
+function getRelativesArray(item) {
+    if (Array.isArray(item.relatives)) {
+        return item.relatives.filter(r => r && (r.name || r.relation || r.type));
+    }
+    if (item.relative && typeof item.relative === 'object' && (item.relative.name || item.relative.relation || item.relative.type)) {
+        return [item.relative];
+    }
+    return [];
+}
+
+function renderRelativesDetailHtml(item) {
+    const rels = getRelativesArray(item);
+    if (rels.length === 0) return '';
+
+    const itemsHtml = rels.map(r => {
+        const relName = escapeHTML(r.name || 'Người đi kèm');
+        const metaParts = [r.relation, r.type].filter(Boolean).map(escapeHTML);
+        const metaText = metaParts.length > 0 ? ` (${metaParts.join(' · ')})` : '';
+        return `<li>• <strong class="text-slate-700">${relName}</strong>${metaText}</li>`;
+    }).join('');
+
+    return `
         <div class="mt-2 pt-2 border-t border-slate-100 text-[11px]">
             <span class="font-bold text-amber-800 inline-flex items-center gap-1">
-                <span>👨‍👩‍👧 Người thân đi kèm (${a.length}):</span>
+                <span>👨‍👩‍👧 Người thân đi kèm (${rels.length}):</span>
             </span>
-            <ul class="mt-1 space-y-0.5 text-slate-600">${c}</ul>
+            <ul class="mt-1 space-y-0.5 text-slate-600">${itemsHtml}</ul>
         </div>
-    `;}function setFilter(a){currentFilter=a;currentDelegatePage=1;const b=['\x61\x6c\x6c','\x6b\x68\x61\x63\x68','\x66\x68\x6e','\x66\x64\x6e','\x66\x73\x67'];b.forEach(b=>{const c=document.getElementById(`btn-${b}`);if(c){c.className=(b===a)?"\x70\x78\x2d\x34\x20\x70\x79\x2d\x32\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x32\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x74\x72\x61\x6e\x73\x69\x74\x69\x6f\x6e\x20\x62\x67\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65\x20\x73\x68\x61\x64\x6f\x77":"\x70\x78\x2d\x34\x20\x70\x79\x2d\x32\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x32\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x74\x72\x61\x6e\x73\x69\x74\x69\x6f\x6e\x20\x62\x67\x2d\x66\x61\x73\x74\x2d\x63\x61\x72\x64\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x36\x30\x30\x20\x62\x6f\x72\x64\x65\x72\x20\x62\x6f\x72\x64\x65\x72\x2d\x66\x61\x73\x74\x2d\x62\x6f\x72\x64\x65\x72\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x31\x30\x30";}});updateDelegatesUI();}function handleSearchInput(a){currentSearchQuery=String(a.target.value||'').trim();currentDelegatePage=1;updateDelegatesUI();}function goToDelegatePage(b){currentDelegatePage=b;updateDelegatesUI();const a=document.getElementById('\x64\x61\x6e\x68\x2d\x73\x61\x63\x68');if(a)a.scrollIntoView({behavior:'\x73\x6d\x6f\x6f\x74\x68',block:'\x73\x74\x61\x72\x74'});}function renderDelegatesPagination(b){const c=document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2d\x70\x61\x67\x69\x6e\x61\x74\x69\x6f\x6e');const d=document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2d\x70\x61\x67\x65\x2d\x69\x6e\x66\x6f');const e=document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2d\x70\x61\x67\x65\x2d\x62\x75\x74\x74\x6f\x6e\x73');if(!c||!d||!e)return;if(b<=DELEGATES_PAGE_SIZE){c.classList.add('\x68\x69\x64\x64\x65\x6e');e.innerHTML='';d.textContent='';return;}const a=Math.ceil(b/DELEGATES_PAGE_SIZE);if(currentDelegatePage>a)currentDelegatePage=a;if(currentDelegatePage<1)currentDelegatePage=1;const g=(currentDelegatePage-1)*DELEGATES_PAGE_SIZE+1;const h=Math.min(currentDelegatePage*DELEGATES_PAGE_SIZE,b);c.classList.remove('\x68\x69\x64\x64\x65\x6e');d.innerHTML=`Hiển thị <b>${g}–${h}</b> / <b>${b}</b> bản ghi (Trang ${currentDelegatePage}/${a})`;let f=`
-        <button type="button" onclick="goToDelegatePage(${currentDelegatePage-1})" ${currentDelegatePage===1?'\x64\x69\x73\x61\x62\x6c\x65\x64':''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentDelegatePage===1?'\x6f\x70\x61\x63\x69\x74\x79\x2d\x34\x30\x20\x63\x75\x72\x73\x6f\x72\x2d\x6e\x6f\x74\x2d\x61\x6c\x6c\x6f\x77\x65\x64\x20\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x34\x30\x30':'\x62\x67\x2d\x77\x68\x69\x74\x65\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x63\x75\x72\x73\x6f\x72\x2d\x70\x6f\x69\x6e\x74\x65\x72'}">
+    `;
+}
+
+function setFilter(filterType) {
+    currentFilter = filterType;
+    currentDelegatePage = 1;
+    const buttons = ['all', 'khach', 'fhn', 'fdn', 'fsg'];
+    buttons.forEach(btn => {
+        const el = document.getElementById(`btn-${btn}`);
+        if (el) {
+            el.className = (btn === filterType)
+                ? "px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-fast-dark text-white shadow-2xs"
+                : "px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-transparent text-slate-600 hover:bg-slate-100";
+        }
+    });
+    updateDelegatesUI();
+}
+
+function toggleRelativesFilter() {
+    onlyWithRelatives = !onlyWithRelatives;
+    currentDelegatePage = 1;
+    const btn = document.getElementById('btn-relatives');
+    if (btn) {
+        btn.className = onlyWithRelatives
+            ? "px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-amber-500 text-white border border-amber-500 shadow-2xs inline-flex items-center justify-center gap-1.5 shrink-0"
+            : "px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 inline-flex items-center justify-center gap-1.5 shrink-0";
+    }
+    updateDelegatesUI();
+}
+
+function handleDepartmentFilterChange(event) {
+    currentDepartmentFilter = event.target?.value || 'ALL';
+    currentDelegatePage = 1;
+    updateDelegatesUI();
+}
+
+function handleTravelFilterChange(event) {
+    currentTravelFilter = event.target?.value || 'ALL';
+    currentDelegatePage = 1;
+    updateDelegatesUI();
+}
+
+function handleBusFilterChange(event) {
+    currentBusFilter = event.target?.value || 'ALL';
+    currentDelegatePage = 1;
+    updateDelegatesUI();
+}
+
+function populateTravelFilterOptions() {
+    const selectEl = document.getElementById('travel-filter-select');
+    if (!selectEl) return;
+
+    const travelCounts = new Map([
+        ['Máy bay', 0],
+        ['Tàu hỏa', 0],
+        ['Tự túc', 0]
+    ]);
+
+    allDelegatesData.forEach(item => {
+        const t = normalizeTravelMethod(item.travel);
+        const seats = getDelegateSeatCount(item);
+        travelCounts.set(t, (travelCounts.get(t) || 0) + seats);
+    });
+
+    const prev = currentTravelFilter;
+    const icons = { 'Máy bay': '✈️', 'Tàu hỏa': '🚆', 'Tự túc': '🚗' };
+    const optionsHtml = Array.from(travelCounts.entries())
+        .map(([label, count]) => `<option value="${escapeHTML(label)}">${icons[label] || ''} ${escapeHTML(label)} (${count} người)</option>`)
+        .join('');
+
+    selectEl.innerHTML = `<option value="ALL">Tất cả phương tiện di chuyển</option>${optionsHtml}`;
+
+    if (prev !== 'ALL' && travelCounts.has(prev)) {
+        selectEl.value = prev;
+    } else {
+        currentTravelFilter = 'ALL';
+        selectEl.value = 'ALL';
+    }
+}
+
+function populateDepartmentOptions() {
+    const selectEl = document.getElementById('department-filter-select');
+    if (!selectEl) return;
+
+    const deptSet = new Set();
+    allDelegatesData.forEach(item => {
+        const dept = String(item.role || item.department || '').trim();
+        if (dept) deptSet.add(dept);
+    });
+
+    const sortedDepts = Array.from(deptSet).sort((a, b) => a.localeCompare(b, 'vi'));
+    const prevValue = currentDepartmentFilter;
+
+    selectEl.innerHTML = `<option value="ALL">Tất cả phòng ban / đơn vị (${deptSet.size})</option>` +
+        sortedDepts.map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join('');
+
+    if (prevValue !== 'ALL' && deptSet.has(prevValue)) {
+        selectEl.value = prevValue;
+    } else {
+        currentDepartmentFilter = 'ALL';
+        selectEl.value = 'ALL';
+    }
+}
+
+function populateBusFilterOptions() {
+    const selectEl = document.getElementById('bus-filter-select');
+    if (!selectEl) return;
+
+    const busCounts = new Map();
+    allDelegatesData.forEach(item => {
+        const busName = normalizeBusLabel(item.bus);
+        if (!busName) return;
+        const seats = getDelegateSeatCount(item);
+        busCounts.set(busName, (busCounts.get(busName) || 0) + seats);
+    });
+
+    const sortedBuses = Array.from(busCounts.keys()).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+    const prev = currentBusFilter;
+
+    selectEl.innerHTML = `<option value="ALL">Tất cả xe 45 chỗ (${sortedBuses.length})</option>` +
+        sortedBuses.map(b => `<option value="${escapeHTML(b)}">${escapeHTML(b)} (${busCounts.get(b)}/${BUS_CAPACITY} ghế)</option>`).join('');
+
+    if (prev !== 'ALL' && busCounts.has(prev)) {
+        selectEl.value = prev;
+    } else {
+        currentBusFilter = 'ALL';
+        selectEl.value = 'ALL';
+    }
+}
+
+function toggleLogisticsSummary() {
+    const panel = document.getElementById('logistics-summary-panel');
+    const label = document.getElementById('logistics-toggle-label');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    const isOpen = !panel.classList.contains('hidden');
+    if (label) label.textContent = isOpen ? 'Ẩn thống kê phân xe' : 'Thống kê chi nhánh & phòng ban';
+    if (isOpen) renderLogisticsSummary();
+}
+
+function renderLogisticsSummary() {
+    const branchCardsEl = document.getElementById('logistics-branch-cards');
+    const deptBodyEl = document.getElementById('logistics-dept-table-body');
+    const grandTotalEl = document.getElementById('logistics-grand-total');
+    if (!branchCardsEl || !deptBodyEl) return;
+
+    const branchStats = {
+        FHN: { cbnv: 0, rels: 0, buses: new Set(), plane: 0, train: 0, selfTravel: 0 },
+        FDN: { cbnv: 0, rels: 0, buses: new Set(), plane: 0, train: 0, selfTravel: 0 },
+        FSG: { cbnv: 0, rels: 0, buses: new Set(), plane: 0, train: 0, selfTravel: 0 }
+    };
+
+    const deptMap = new Map();
+
+    allDelegatesData.forEach(item => {
+        const branch = getMemberBranch(item);
+        const rels = getRelativesArray(item).length;
+        const dept = String(item.role || item.department || 'Chưa phân phòng ban').trim();
+        const busLabel = normalizeBusLabel(item.bus);
+
+        if (branchStats[branch]) {
+            const seats = 1 + rels;
+            const method = normalizeTravelMethod(item.travel);
+            branchStats[branch].cbnv += 1;
+            branchStats[branch].rels += rels;
+            if (busLabel) branchStats[branch].buses.add(busLabel);
+            if (method === 'Máy bay') {
+                branchStats[branch].plane += seats;
+            } else if (method === 'Tàu hỏa') {
+                branchStats[branch].train += seats;
+            } else {
+                branchStats[branch].selfTravel += seats;
+            }
+        }
+
+        if (!deptMap.has(dept)) {
+            deptMap.set(dept, { dept, FHN: 0, FDN: 0, FSG: 0, rels: 0, total: 0 });
+        }
+        const row = deptMap.get(dept);
+        if (branch === 'FHN' || branch === 'FDN' || branch === 'FSG') {
+            row[branch] += 1;
+        }
+        row.rels += rels;
+        row.total += 1 + rels;
+    });
+
+    const totalCbnv = branchStats.FHN.cbnv + branchStats.FDN.cbnv + branchStats.FSG.cbnv;
+    const totalRels = branchStats.FHN.rels + branchStats.FDN.rels + branchStats.FSG.rels;
+    if (grandTotalEl) {
+        grandTotalEl.textContent = `Tổng: ${totalCbnv + totalRels} người (${totalCbnv} CBNV + ${totalRels} người thân)`;
+    }
+
+    const branchLabels = [
+        { code: 'FHN', title: 'Chi nhánh Hà Nội (FHN)', startHint: 'Đầu số từ Xe 01' },
+        { code: 'FDN', title: 'Chi nhánh Đà Nẵng (FDN)', startHint: 'Đầu số từ Xe 20' },
+        { code: 'FSG', title: 'Chi nhánh Sài Gòn (FSG)', startHint: 'Đầu số từ Xe 30' }
+    ];
+
+    branchCardsEl.innerHTML = branchLabels.map(b => {
+        const st = branchStats[b.code];
+        const sum = st.cbnv + st.rels;
+        const estBuses = st.buses.size || Math.ceil(sum / BUS_CAPACITY);
+        return `
+            <div class="p-3.5 rounded-2xl bg-fast-body border border-fast-border space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold text-fast-dark">${b.title}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800">${estBuses} xe 45 chỗ</span>
+                </div>
+                <div class="text-lg font-black text-fast-primary">${sum} người</div>
+                <div class="text-[11px] text-slate-600">${st.cbnv} CBNV · ${st.rels} người thân · ${b.startHint}</div>
+                <div class="text-[11px] text-emerald-700 font-semibold">✈️ Máy bay: ${st.plane} · 🚆 Tàu hỏa: ${st.train} · 🚗 Tự túc: ${st.selfTravel}</div>
+            </div>
+        `;
+    }).join('');
+
+    const rows = Array.from(deptMap.values()).sort((a, b) => b.total - a.total);
+    deptBodyEl.innerHTML = rows.length === 0
+        ? `<tr><td colspan="6" class="p-5 text-center text-slate-400 italic">Chưa có dữ liệu phòng ban.</td></tr>`
+        : rows.map(r => `
+            <tr class="border-b border-slate-100 last:border-none hover:bg-fast-body/70">
+                <td class="p-3 pl-4 font-bold text-fast-textMain">${escapeHTML(r.dept)}</td>
+                <td class="p-3 text-center font-mono">${r.FHN}</td>
+                <td class="p-3 text-center font-mono">${r.FDN}</td>
+                <td class="p-3 text-center font-mono">${r.FSG}</td>
+                <td class="p-3 text-center font-mono text-amber-700 font-bold">${r.rels}</td>
+                <td class="p-3 pr-4 text-right font-mono font-extrabold text-fast-dark">${r.total}</td>
+            </tr>
+        `).join('');
+}
+
+function handleSearchInput(event) {
+    currentSearchQuery = String(event.target.value || '').trim();
+    currentDelegatePage = 1;
+    updateDelegatesUI();
+}
+
+function goToDelegatePage(pageNum) {
+    currentDelegatePage = pageNum;
+    updateDelegatesUI();
+    const sec = document.getElementById('danh-sach');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderDelegatesPagination(totalItems) {
+    const paginationBox = document.getElementById('delegates-pagination');
+    const infoEl = document.getElementById('delegates-page-info');
+    const buttonsEl = document.getElementById('delegates-page-buttons');
+    if (!paginationBox || !infoEl || !buttonsEl) return;
+
+    if (totalItems <= DELEGATES_PAGE_SIZE) {
+        paginationBox.classList.add('hidden');
+        buttonsEl.innerHTML = '';
+        infoEl.textContent = '';
+        return;
+    }
+
+    const totalPages = Math.ceil(totalItems / DELEGATES_PAGE_SIZE);
+    if (currentDelegatePage > totalPages) currentDelegatePage = totalPages;
+    if (currentDelegatePage < 1) currentDelegatePage = 1;
+
+    const startIdx = (currentDelegatePage - 1) * DELEGATES_PAGE_SIZE + 1;
+    const endIdx = Math.min(currentDelegatePage * DELEGATES_PAGE_SIZE, totalItems);
+
+    paginationBox.classList.remove('hidden');
+    infoEl.innerHTML = `Hiển thị <b>${startIdx}–${endIdx}</b> / <b>${totalItems}</b> bản ghi (Trang ${currentDelegatePage}/${totalPages})`;
+
+    let btnsHtml = `
+        <button type="button" onclick="goToDelegatePage(${currentDelegatePage - 1})" ${currentDelegatePage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentDelegatePage === 1 ? 'opacity-40 cursor-not-allowed bg-slate-50 text-slate-400' : 'bg-white hover:bg-slate-50 text-fast-dark cursor-pointer'}">
             ← Trước
         </button>
-    `;for(let b=1;b<=a;b++){const a=b===currentDelegatePage;f+=`
-            <button type="button" onclick="goToDelegatePage(${b})" class="w-8 h-8 rounded-xl font-bold text-xs transition cursor-pointer ${a?'\x62\x67\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65\x20\x73\x68\x61\x64\x6f\x77\x2d\x78\x73':'\x62\x67\x2d\x77\x68\x69\x74\x65\x20\x62\x6f\x72\x64\x65\x72\x20\x62\x6f\x72\x64\x65\x72\x2d\x66\x61\x73\x74\x2d\x62\x6f\x72\x64\x65\x72\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x36\x30\x30\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30'}">
-                ${b}
+    `;
+
+    for (let p = 1; p <= totalPages; p++) {
+        const isActive = p === currentDelegatePage;
+        btnsHtml += `
+            <button type="button" onclick="goToDelegatePage(${p})" class="w-8 h-8 rounded-xl font-bold text-xs transition cursor-pointer ${isActive ? 'bg-fast-dark text-white shadow-xs' : 'bg-white border border-fast-border text-slate-600 hover:bg-slate-50'}">
+                ${p}
             </button>
-        `;}f+=`
-        <button type="button" onclick="goToDelegatePage(${currentDelegatePage+1})" ${currentDelegatePage===a?'\x64\x69\x73\x61\x62\x6c\x65\x64':''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentDelegatePage===a?'\x6f\x70\x61\x63\x69\x74\x79\x2d\x34\x30\x20\x63\x75\x72\x73\x6f\x72\x2d\x6e\x6f\x74\x2d\x61\x6c\x6c\x6f\x77\x65\x64\x20\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x73\x6c\x61\x74\x65\x2d\x34\x30\x30':'\x62\x67\x2d\x77\x68\x69\x74\x65\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x73\x6c\x61\x74\x65\x2d\x35\x30\x20\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b\x20\x63\x75\x72\x73\x6f\x72\x2d\x70\x6f\x69\x6e\x74\x65\x72'}">
+        `;
+    }
+
+    btnsHtml += `
+        <button type="button" onclick="goToDelegatePage(${currentDelegatePage + 1})" ${currentDelegatePage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-fast-border font-bold text-xs ${currentDelegatePage === totalPages ? 'opacity-40 cursor-not-allowed bg-slate-50 text-slate-400' : 'bg-white hover:bg-slate-50 text-fast-dark cursor-pointer'}">
             Sau →
         </button>
-    `;e.innerHTML=f;}function updateDelegatesUI(){const f=allDelegatesData.filter(a=>a.group&&(a.group.toLowerCase().includes('\x6b\x68\xe1\x63\x68')||a.group.toLowerCase().includes('\u0111\u1ed1\x69\x20\x74\xe1\x63')));const g=allDelegatesData.filter(a=>getMemberBranch(a)==='\x46\x48\x4e');const h=allDelegatesData.filter(a=>getMemberBranch(a)==='\x46\x44\x4e');const i=allDelegatesData.filter(a=>getMemberBranch(a)==='\x46\x53\x47');const j=document.getElementById('\x63\x6f\x75\x6e\x74\x2d\x61\x6c\x6c');const k=document.getElementById('\x63\x6f\x75\x6e\x74\x2d\x6b\x68\x61\x63\x68');const l=document.getElementById('\x63\x6f\x75\x6e\x74\x2d\x66\x68\x6e');const m=document.getElementById('\x63\x6f\x75\x6e\x74\x2d\x66\x64\x6e');const n=document.getElementById('\x63\x6f\x75\x6e\x74\x2d\x66\x73\x67');const d=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x65\x78\x70\x6f\x72\x74\x2d\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2d\x62\x61\x72');if(d){if(isAdminLoggedIn)d.classList.remove('\x68\x69\x64\x64\x65\x6e');else d.classList.add('\x68\x69\x64\x64\x65\x6e');}if(j)j.textContent=allDelegatesData.length;if(k)k.textContent=f.length;if(l)l.textContent=g.length;if(m)m.textContent=h.length;if(n)n.textContent=i.length;let a=allDelegatesData;if(currentFilter==='\x6b\x68\x61\x63\x68')a=f;if(currentFilter==='\x66\x68\x6e')a=g;if(currentFilter==='\x66\x64\x6e')a=h;if(currentFilter==='\x66\x73\x67')a=i;if(currentSearchQuery){a=a.filter(a=>{const b=getRelativesArray(a).map(a=>a.name||'').join('\x20');const c=[a.name,a.code,a.phone,a.company,a.group,a.role,b].join('\x20');return matchesSearch(c,currentSearchQuery);});}let e=0;allDelegatesData.forEach(a=>{e+=getRelativesArray(a).length;});const o=document.getElementById('\x73\x74\x61\x74\x73\x2d\x74\x65\x78\x74');const p=document.getElementById('\x73\x74\x61\x74\x73\x2d\x64\x65\x74\x61\x69\x6c');if(o)o.innerHTML=`Tổng số lượng tham dự thực tế: <b>${allDelegatesData.length+e} người</b>`;if(p)p.innerHTML=`(Gồm <b>${allDelegatesData.length}</b> đại biểu chính thức và <b>${e}</b> người thân đi kèm)`;const b=document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2d\x74\x61\x62\x6c\x65\x2d\x62\x6f\x64\x79');const c=document.getElementById('\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2d\x6d\x6f\x62\x69\x6c\x65\x2d\x6c\x69\x73\x74');if(a.length===0){if(b)b.innerHTML=`<tr><td colspan="6" class="p-8 text-center text-slate-400 italic">Không tìm thấy kết quả phù hợp.</td></tr>`;if(c)c.innerHTML=`<div class="p-8 text-center text-slate-400 italic text-sm">Không tìm thấy kết quả phù hợp.</div>`;renderDelegatesPagination(0);return;}const q=a.length;const r=Math.max(1,Math.ceil(q/DELEGATES_PAGE_SIZE));if(currentDelegatePage>r)currentDelegatePage=r;const s=(currentDelegatePage-1)*DELEGATES_PAGE_SIZE;const t=a.slice(s,s+DELEGATES_PAGE_SIZE);if(b){b.innerHTML=t.map(a=>{const b=Array.isArray(a.sports)&&a.sports.length>0?`<div class="text-[11px] text-fast-primary font-semibold mt-0.5">🏅 ${escapeHTML(a.sports.join('\x2c\x20'))}</div>`:'';const c=renderRelativesDetailHtml(a);const d=`<button type="button" onclick="openDelegateCardModal('${escapeHTML(a.code||a.id)}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 font-bold text-xs mr-1">Thẻ</button>`;const e=isAdminLoggedIn?`
-                <button type="button" onclick="openEditModal('${a.firebaseKey||a.id}')" class="px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold text-xs mr-1">Sửa</button>
-                <button type="button" onclick="deleteDelegateRecord('${a.firebaseKey||a.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 font-bold text-xs">Xóa</button>
-            `:'';return`
+    `;
+
+    buttonsEl.innerHTML = btnsHtml;
+}
+
+function updateDelegatesUI() {
+    const khachList = allDelegatesData.filter(item => item.group && (item.group.toLowerCase().includes('khách') || item.group.toLowerCase().includes('đối tác')));
+    const fhnList = allDelegatesData.filter(item => getMemberBranch(item) === 'FHN');
+    const fdnList = allDelegatesData.filter(item => getMemberBranch(item) === 'FDN');
+    const fsgList = allDelegatesData.filter(item => getMemberBranch(item) === 'FSG');
+    const withRelativesList = allDelegatesData.filter(item => getRelativesArray(item).length > 0);
+
+    const countAll = document.getElementById('count-all');
+    const countKhach = document.getElementById('count-khach');
+    const countFhn = document.getElementById('count-fhn');
+    const countFdn = document.getElementById('count-fdn');
+    const countFsg = document.getElementById('count-fsg');
+    const countRelatives = document.getElementById('count-relatives');
+
+    const exportDelBar = document.getElementById('admin-export-delegates-bar');
+    if (exportDelBar) {
+        if (isAdminLoggedIn) exportDelBar.classList.remove('hidden');
+        else exportDelBar.classList.add('hidden');
+    }
+
+    if (countAll) countAll.textContent = allDelegatesData.length;
+    if (countKhach) countKhach.textContent = khachList.length;
+    if (countFhn) countFhn.textContent = fhnList.length;
+    if (countFdn) countFdn.textContent = fdnList.length;
+    if (countFsg) countFsg.textContent = fsgList.length;
+    if (countRelatives) countRelatives.textContent = withRelativesList.length;
+
+    populateDepartmentOptions();
+    populateTravelFilterOptions();
+    populateBusFilterOptions();
+
+    const displayList = getFilteredDelegatesList();
+
+    let totalRelativesCount = 0;
+    allDelegatesData.forEach(item => {
+        totalRelativesCount += getRelativesArray(item).length;
+    });
+
+    const statsTextEl = document.getElementById('stats-text');
+    const statsDetailEl = document.getElementById('stats-detail');
+    if (statsTextEl) statsTextEl.innerHTML = `Tổng số lượng tham dự thực tế: <b>${allDelegatesData.length + totalRelativesCount} người</b>`;
+    if (statsDetailEl) statsDetailEl.innerHTML = `(Gồm <b>${allDelegatesData.length}</b> đại biểu chính thức và <b>${totalRelativesCount}</b> người thân đi kèm)`;
+
+    const summaryPanel = document.getElementById('logistics-summary-panel');
+    if (summaryPanel && !summaryPanel.classList.contains('hidden')) {
+        renderLogisticsSummary();
+    }
+
+    const tbody = document.getElementById('delegates-table-body');
+    const mobileContainer = document.getElementById('delegates-mobile-list');
+
+    if (displayList.length === 0) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-400 italic">Không tìm thấy kết quả phù hợp.</td></tr>`;
+        if (mobileContainer) mobileContainer.innerHTML = `<div class="p-8 text-center text-slate-400 italic text-sm">Không tìm thấy kết quả phù hợp.</div>`;
+        renderDelegatesPagination(0);
+        return;
+    }
+
+    const totalFiltered = displayList.length;
+    const totalPages = Math.max(1, Math.ceil(totalFiltered / DELEGATES_PAGE_SIZE));
+    if (currentDelegatePage > totalPages) currentDelegatePage = totalPages;
+    const startOffset = (currentDelegatePage - 1) * DELEGATES_PAGE_SIZE;
+    const pagedList = displayList.slice(startOffset, startOffset + DELEGATES_PAGE_SIZE);
+
+    if (tbody) {
+        tbody.innerHTML = pagedList.map(item => {
+            const sportsBadge = Array.isArray(item.sports) && item.sports.length > 0
+                ? `<div class="text-[11px] text-fast-primary font-semibold mt-0.5">🏅 ${escapeHTML(item.sports.join(', '))}</div>`
+                : '';
+            const busLabel = normalizeBusLabel(item.bus);
+            const busBadge = busLabel
+                ? `<span class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 font-mono font-bold text-[11px]">🚌 ${escapeHTML(busLabel)} (${getDelegateSeatCount(item)} ghế)</span>`
+                : '';
+            const relDetailHtml = renderRelativesDetailHtml(item);
+            const cardBtn = `<button type="button" onclick="openDelegateCardModal('${escapeHTML(item.code || item.id)}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 font-bold text-xs mr-1">Thẻ</button>`;
+            const adminActions = isAdminLoggedIn ? `
+                <button type="button" onclick="openEditModal('${item.firebaseKey || item.id}')" class="px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold text-xs mr-1">Sửa</button>
+                <button type="button" onclick="deleteDelegateRecord('${item.firebaseKey || item.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 font-bold text-xs">Xóa</button>
+            ` : '';
+
+            return `
                 <tr class="hover:bg-fast-body transition-colors border-b border-slate-100 last:border-none align-top">
-                    <td class="p-4 pl-6 font-mono font-extrabold text-fast-primary whitespace-nowrap">${escapeHTML(a.code)}</td>
+                    <td class="p-4 pl-6 font-mono font-extrabold text-fast-primary whitespace-nowrap">
+                        <div>${escapeHTML(item.code)}</div>
+                        ${busBadge}
+                    </td>
                     <td class="p-4">
                         <div class="flex items-center gap-2.5">
-                            <img src="${getDelegateAvatarSrc(a)}" alt="${escapeHTML(a.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
+                            <img src="${getDelegateAvatarSrc(item)}" alt="${escapeHTML(item.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
                             <div>
-                                <div class="font-bold text-fast-textMain">${escapeHTML(a.name)}</div>
-                                <div class="text-[11px] text-slate-400">${escapeHTML(a.role||'')}</div>
+                                <div class="font-bold text-fast-textMain">${escapeHTML(item.name)}</div>
+                                <div class="text-[11px] text-slate-400">${escapeHTML(item.role || '')}</div>
                             </div>
                         </div>
-                        ${c}
+                        ${relDetailHtml}
                     </td>
-                    <td class="p-4 text-xs text-slate-600">${escapeHTML(a.company||'\u2014')}</td>
-                    <td class="p-4"><span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-fast-dark/10 text-fast-dark">${escapeHTML(a.group)}</span></td>
+                    <td class="p-4 text-xs text-slate-600">${escapeHTML(item.company || '—')}</td>
+                    <td class="p-4"><span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-fast-dark/10 text-fast-dark">${escapeHTML(item.group)}</span></td>
                     <td class="p-4 text-xs">
-                        <div class="font-semibold text-fast-textMain">${escapeHTML(a.activity||'\u2014')}</div>
-                        ${b}
+                        <div class="font-semibold text-fast-textMain">${escapeHTML(item.activity || '—')}</div>
+                        ${sportsBadge}
                     </td>
-                    <td class="p-4 pr-6 text-right whitespace-nowrap">${d}${e}</td>
+                    <td class="p-4 pr-6 text-right whitespace-nowrap">${cardBtn}${adminActions}</td>
                 </tr>
-            `;}).join('');}if(c){c.innerHTML=t.map(a=>{const b=Array.isArray(a.sports)&&a.sports.length>0?`<div class="text-[11px] text-fast-primary font-semibold">🏅 ${escapeHTML(a.sports.join('\x2c\x20'))}</div>`:'';const c=renderRelativesDetailHtml(a);return`
+            `;
+        }).join('');
+    }
+
+    if (mobileContainer) {
+        mobileContainer.innerHTML = pagedList.map(item => {
+            const sportsBadge = Array.isArray(item.sports) && item.sports.length > 0
+                ? `<div class="text-[11px] text-fast-primary font-semibold">🏅 ${escapeHTML(item.sports.join(', '))}</div>`
+                : '';
+            const busLabel = normalizeBusLabel(item.bus);
+            const busBadge = busLabel
+                ? `<span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 font-mono font-bold text-[11px]">🚌 ${escapeHTML(busLabel)}</span>`
+                : '';
+            const relDetailHtml = renderRelativesDetailHtml(item);
+
+            return `
                 <div class="bg-fast-card rounded-2xl p-4 border border-fast-border shadow-xs space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${getDelegateAvatarSrc(a)}" alt="${escapeHTML(a.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
-                            <span class="font-bold text-sm text-fast-textMain truncate">${escapeHTML(a.name)}</span>
+                            <img src="${getDelegateAvatarSrc(item)}" alt="${escapeHTML(item.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
+                            <div class="min-w-0">
+                                <span class="font-bold text-sm text-fast-textMain truncate block">${escapeHTML(item.name)}</span>
+                                ${item.role ? `<span class="text-[11px] text-slate-400 truncate block">${escapeHTML(item.role)}</span>` : ''}
+                            </div>
                         </div>
-                        <button type="button" onclick="openDelegateCardModal('${escapeHTML(a.code||a.id)}')" class="px-2.5 py-0.5 rounded-lg bg-fast-primary/10 text-fast-primary font-mono font-bold text-xs shrink-0">${escapeHTML(a.code)}</button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${busBadge}
+                            <button type="button" onclick="openDelegateCardModal('${escapeHTML(item.code || item.id)}')" class="px-2.5 py-0.5 rounded-lg bg-fast-primary/10 text-fast-primary font-mono font-bold text-xs">${escapeHTML(item.code)}</button>
+                        </div>
                     </div>
-                    <div class="text-xs text-slate-600">${escapeHTML(a.group)}</div>
-                    <div class="text-xs text-slate-500">${escapeHTML(a.activity||'')}</div>
-                    ${b}
-                    ${c}
+                    <div class="text-xs text-slate-600">${escapeHTML(item.group)}</div>
+                    <div class="text-xs text-slate-500">${escapeHTML(item.activity || '')}</div>
+                    ${sportsBadge}
+                    ${relDetailHtml}
                 </div>
-            `;}).join('');}renderDelegatesPagination(q);}function openLookupModal(){document.getElementById('\x6c\x6f\x6f\x6b\x75\x70\x2d\x6d\x6f\x64\x61\x6c').classList.remove('\x68\x69\x64\x64\x65\x6e');if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}function closeLookupModal(){document.getElementById('\x6c\x6f\x6f\x6b\x75\x70\x2d\x6d\x6f\x64\x61\x6c').classList.add('\x68\x69\x64\x64\x65\x6e');}function handleLookupSubmit(a){a.preventDefault();performLookup(document.getElementById('\x6c\x6f\x6f\x6b\x75\x70\x2d\x71\x75\x65\x72\x79').value.trim());}function performLookup(b){const a=document.getElementById('\x6c\x6f\x6f\x6b\x75\x70\x2d\x72\x65\x73\x75\x6c\x74');const e=b.trim().toUpperCase();const c=normalizeVietnamPhone(b);a.classList.remove('\x68\x69\x64\x64\x65\x6e');const d=allDelegatesData.find(a=>{const b=(a.code||'').trim().toUpperCase();const d=normalizeVietnamPhone(a.phone);return b===e||(c.length>=4&&d.includes(c));});if(d){a.innerHTML=buildDelegateBadgeCardHtml(d);}else{a.innerHTML=`<div class="p-4 rounded-2xl bg-fast-body border border-fast-border text-center text-xs text-slate-600">Không tìm thấy thông tin đăng ký.</div>`;}}function requireAdminAuth(a='\x74\x68\u1ef1\x63\x20\x68\x69\u1ec7\x6e\x20\x74\x68\x61\x6f\x20\x74\xe1\x63\x20\x6e\xe0\x79'){if(isAdminLoggedIn&&auth.currentUser)return true;showToast(`Vui lòng đăng nhập tài khoản BTC để ${a}.`);openAdminModal();return false;}function openAdminModal(){const b=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x6c\x6f\x67\x69\x6e\x2d\x6d\x6f\x64\x61\x6c');if(!b)return;b.classList.remove('\x68\x69\x64\x64\x65\x6e');const c=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x70\x61\x73\x73\x77\x6f\x72\x64\x2d\x69\x6e\x70\x75\x74');if(c)c.value='';const a=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x65\x6d\x61\x69\x6c\x2d\x69\x6e\x70\x75\x74');if(a&&!a.value){a.focus();}}function closeAdminModal(){const a=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x6c\x6f\x67\x69\x6e\x2d\x6d\x6f\x64\x61\x6c');if(a)a.classList.add('\x68\x69\x64\x64\x65\x6e');}function handleAdminAuthLogin(d){d.preventDefault();const b=normalizeEmailAddress(document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x65\x6d\x61\x69\x6c\x2d\x69\x6e\x70\x75\x74')?.value);const c=document.getElementById('\x61\x64\x6d\x69\x6e\x2d\x70\x61\x73\x73\x77\x6f\x72\x64\x2d\x69\x6e\x70\x75\x74')?.value||'';const a=document.getElementById('\x62\x74\x6e\x2d\x61\x64\x6d\x69\x6e\x2d\x61\x75\x74\x68\x2d\x73\x75\x62\x6d\x69\x74');if(!isValidEmailAddress(b)||!c){alert("\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6e\x68\u1ead\x70\x20\u0111\xfa\x6e\x67\x20\u0111\u1ecb\x6e\x68\x20\x64\u1ea1\x6e\x67\x20\x45\x6d\x61\x69\x6c\x20\x76\xe0\x20\x4d\u1ead\x74\x20\x6b\x68\u1ea9\x75\x20\x42\x54\x43\x2e");return;}if(a)a.disabled=true;auth.signInWithEmailAndPassword(b,c).then(()=>{closeAdminModal();showToast("\u0110\u0103\x6e\x67\x20\x6e\x68\u1ead\x70\x20\x42\x54\x43\x20\x74\x68\xe0\x6e\x68\x20\x63\xf4\x6e\x67\x21");}).catch((a)=>{console.error("\x46\x69\x72\x65\x62\x61\x73\x65\x20\x41\x75\x74\x68\x20\x73\x69\x67\x6e\x49\x6e\x20\x65\x72\x72\x6f\x72\x3a",a);alert("\u0110\u0103\x6e\x67\x20\x6e\x68\u1ead\x70\x20\x74\x68\u1ea5\x74\x20\x62\u1ea1\x69\x3a\x20\x76\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6b\x69\u1ec3\x6d\x20\x74\x72\x61\x20\x6c\u1ea1\x69\x20\x45\x6d\x61\x69\x6c\x20\x76\xe0\x20\x4d\u1ead\x74\x20\x6b\x68\u1ea9\x75\x20\x42\x54\x43\x2e");}).finally(()=>{if(a)a.disabled=false;});}function handleAdminAuthLogout(){auth.signOut().then(()=>{closeAdminModal();showToast("\u0110\xe3\x20\u0111\u0103\x6e\x67\x20\x78\x75\u1ea5\x74\x20\x71\x75\x79\u1ec1\x6e\x20\x42\x54\x43\x2e");}).catch((a)=>{console.error("\x46\x69\x72\x65\x62\x61\x73\x65\x20\x41\x75\x74\x68\x20\x73\x69\x67\x6e\x4f\x75\x74\x20\x65\x72\x72\x6f\x72\x3a",a);});}function deleteDelegateRecord(a){if(!requireAdminAuth('\x78\xf3\x61\x20\u0111\u1ea1\x69\x20\x62\x69\u1ec3\x75'))return;if(confirm("\x42\u1ea1\x6e\x20\x63\xf3\x20\x63\x68\u1eaf\x63\x20\x63\x68\u1eaf\x6e\x20\x6d\x75\u1ed1\x6e\x20\x78\xf3\x61\x20\u0111\u1ea1\x69\x20\x62\x69\u1ec3\x75\x20\x6e\xe0\x79\x20\x6b\x68\xf4\x6e\x67\x3f")){db.ref('\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2f'+a).remove().then(()=>showToast("\u0110\xe3\x20\x78\xf3\x61\x20\u0111\u1ea1\x69\x20\x62\x69\u1ec3\x75\x20\x74\x68\xe0\x6e\x68\x20\x63\xf4\x6e\x67\x21")).catch(a=>{console.error(a);alert("\x4b\x68\xf4\x6e\x67\x20\x74\x68\u1ec3\x20\x78\xf3\x61\x20\x62\u1ea3\x6e\x20\x67\x68\x69\x2e\x20\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6b\x69\u1ec3\x6d\x20\x74\x72\x61\x20\x71\x75\x79\u1ec1\x6e\x20\x42\x54\x43\x2e");});}}function openEditModal(b){if(!requireAdminAuth('\x63\x68\u1ec9\x6e\x68\x20\x73\u1eed\x61\x20\x74\x68\xf4\x6e\x67\x20\x74\x69\x6e\x20\u0111\u1ea1\x69\x20\x62\x69\u1ec3\x75'))return;const a=allDelegatesData.find(a=>(a.firebaseKey===b||a.id===b));if(!a)return;document.getElementById('\x65\x64\x69\x74\x2d\x66\x69\x72\x65\x62\x61\x73\x65\x2d\x6b\x65\x79').value=b;document.getElementById('\x65\x64\x69\x74\x2d\x6e\x61\x6d\x65').value=a.name||'';document.getElementById('\x65\x64\x69\x74\x2d\x63\x6f\x6d\x70\x61\x6e\x79').value=a.company||'';document.getElementById('\x65\x64\x69\x74\x2d\x67\x72\x6f\x75\x70').value=a.group||'\x43\x42\x4e\x56\x20\x46\x41\x53\x54\x20\x48\xe0\x20\x4e\u1ed9\x69\x20\x28\x46\x48\x4e\x29';document.getElementById('\x65\x64\x69\x74\x2d\x72\x6f\x6c\x65').value=a.role||'';document.getElementById('\x65\x64\x69\x74\x2d\x70\x68\x6f\x6e\x65').value=a.phone||'';document.getElementById('\x65\x64\x69\x74\x2d\x65\x6d\x61\x69\x6c').value=a.email||'';document.getElementById('\x65\x64\x69\x74\x2d\x74\x72\x61\x76\x65\x6c').value=a.travel||'';document.getElementById('\x65\x64\x69\x74\x2d\x61\x63\x74\x69\x76\x69\x74\x79').value=a.activity||'';setAvatarPreviewUI('\x65\x64\x69\x74',a.avatar||'');const e=Array.isArray(a.sports)?a.sports:[];document.querySelectorAll('\x69\x6e\x70\x75\x74\x5b\x6e\x61\x6d\x65\x3d\x22\x65\x64\x69\x74\x2d\x73\x70\x6f\x72\x74\x73\x22\x5d').forEach(a=>{a.checked=e.includes(a.value);});const f=document.getElementById('\x65\x64\x69\x74\x2d\x72\x65\x6c\x61\x74\x69\x76\x65\x73\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72');f.innerHTML='';const g=getRelativesArray(a);g.forEach(a=>addEditRelativeRow(a.name,a.relation,a.type));const c=document.getElementById('\x65\x64\x69\x74\x2d\x6d\x6f\x64\x61\x6c');const d=document.getElementById('\x65\x64\x69\x74\x2d\x6d\x6f\x64\x61\x6c\x2d\x63\x6f\x6e\x74\x65\x6e\x74');c.classList.remove('\x68\x69\x64\x64\x65\x6e');if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();setTimeout(()=>{c.classList.add('\x6f\x70\x61\x63\x69\x74\x79\x2d\x31\x30\x30');d.classList.remove('\x73\x63\x61\x6c\x65\x2d\x39\x35');d.classList.add('\x73\x63\x61\x6c\x65\x2d\x31\x30\x30');},10);}function addEditRelativeRow(d='',a='\x56\u1ee3\x2f\x43\x68\u1ed3\x6e\x67',b='\x4e\x67\u01b0\u1edd\x69\x20\x6c\u1edb\x6e'){const e=document.getElementById('\x65\x64\x69\x74\x2d\x72\x65\x6c\x61\x74\x69\x76\x65\x73\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72');const c='\x65\x64\x69\x74\x2d\x72\x65\x6c\x2d'+Date.now()+Math.floor(Math.random()*1000);e.insertAdjacentHTML('\x62\x65\x66\x6f\x72\x65\x65\x6e\x64',`
-        <div id="${c}" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+            `;
+        }).join('');
+    }
+
+    renderDelegatesPagination(totalFiltered);
+}
+
+// ==================== 11. TRA CỨU, FIREBASE AUTH ADMIN & CHỈNH SỬA ====================
+function openLookupModal() {
+    document.getElementById('lookup-modal').classList.remove('hidden');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeLookupModal() {
+    document.getElementById('lookup-modal').classList.add('hidden');
+}
+
+function handleLookupSubmit(event) {
+    event.preventDefault();
+    performLookup(document.getElementById('lookup-query').value.trim());
+}
+
+function performLookup(query) {
+    const resultDiv = document.getElementById('lookup-result');
+    const cleanQuery = query.trim().toUpperCase();
+    const digitsQuery = normalizeVietnamPhone(query);
+    resultDiv.classList.remove('hidden');
+
+    const found = allDelegatesData.find(item => {
+        const code = (item.code || '').trim().toUpperCase();
+        const phone = normalizeVietnamPhone(item.phone);
+        return code === cleanQuery || (digitsQuery.length >= 4 && phone.includes(digitsQuery));
+    });
+
+    if (found) {
+        resultDiv.innerHTML = buildDelegateBadgeCardHtml(found);
+    } else {
+        resultDiv.innerHTML = `<div class="p-4 rounded-2xl bg-fast-body border border-fast-border text-center text-xs text-slate-600">Không tìm thấy thông tin đăng ký.</div>`;
+    }
+}
+
+function requireAdminAuth(actionLabel = 'thực hiện thao tác này') {
+    if (isAdminLoggedIn && auth.currentUser) return true;
+    showToast(`Vui lòng đăng nhập tài khoản BTC để ${actionLabel}.`);
+    openAdminModal();
+    return false;
+}
+
+function openAdminModal() {
+    const modal = document.getElementById('admin-login-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    const passInput = document.getElementById('admin-password-input');
+    if (passInput) passInput.value = '';
+    const emailInput = document.getElementById('admin-email-input');
+    if (emailInput && !emailInput.value) {
+        emailInput.focus();
+    }
+}
+
+function closeAdminModal() {
+    const modal = document.getElementById('admin-login-modal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function handleAdminAuthLogin(event) {
+    event.preventDefault();
+    const email = normalizeEmailAddress(document.getElementById('admin-email-input')?.value);
+    const password = document.getElementById('admin-password-input')?.value || '';
+    const submitBtn = document.getElementById('btn-admin-auth-submit');
+
+    if (!isValidEmailAddress(email) || !password) {
+        alert("Vui lòng nhập đúng định dạng Email và Mật khẩu BTC.");
+        return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+            closeAdminModal();
+            showToast("Đăng nhập BTC thành công!");
+        })
+        .catch((err) => {
+            console.error("Firebase Auth signIn error:", err);
+            alert("Đăng nhập thất bại: vui lòng kiểm tra lại Email và Mật khẩu BTC.");
+        })
+        .finally(() => {
+            if (submitBtn) submitBtn.disabled = false;
+        });
+}
+
+function handleAdminAuthLogout() {
+    auth.signOut()
+        .then(() => {
+            closeAdminModal();
+            showToast("Đã đăng xuất quyền BTC.");
+        })
+        .catch((err) => {
+            console.error("Firebase Auth signOut error:", err);
+        });
+}
+
+function deleteDelegateRecord(firebaseKey) {
+    if (!requireAdminAuth('xóa đại biểu')) return;
+    if (confirm("Bạn có chắc chắn muốn xóa đại biểu này không?")) {
+        db.ref('delegates/' + firebaseKey).remove()
+            .then(() => showToast("Đã xóa đại biểu thành công!"))
+            .catch(err => {
+                console.error(err);
+                alert("Không thể xóa bản ghi. Vui lòng kiểm tra quyền BTC.");
+            });
+    }
+}
+
+function openEditModal(firebaseKey) {
+    if (!requireAdminAuth('chỉnh sửa thông tin đại biểu')) return;
+    const delegate = allDelegatesData.find(item => (item.firebaseKey === firebaseKey || item.id === firebaseKey));
+    if (!delegate) return;
+
+    const groupVal = delegate.group || 'CBNV FAST Hà Nội (FHN)';
+    document.getElementById('edit-firebase-key').value = firebaseKey;
+    document.getElementById('edit-name').value = delegate.name || '';
+    document.getElementById('edit-company').value = delegate.company || '';
+    document.getElementById('edit-group').value = groupVal;
+    populateDepartmentDropdownForForm('edit', groupVal, delegate.role || '');
+    document.getElementById('edit-phone').value = delegate.phone || '';
+    document.getElementById('edit-email').value = delegate.email || '';
+    document.getElementById('edit-travel').value = normalizeTravelMethod(delegate.travel);
+    document.getElementById('edit-activity').value = delegate.activity || '';
+    const editBusEl = document.getElementById('edit-bus');
+    if (editBusEl) editBusEl.value = normalizeBusLabel(delegate.bus);
+
+    setAvatarPreviewUI('edit', delegate.avatar || '');
+
+    const currentSports = Array.isArray(delegate.sports) ? delegate.sports : [];
+    document.querySelectorAll('input[name="edit-sports"]').forEach(cb => {
+        cb.checked = currentSports.includes(cb.value);
+    });
+
+    const container = document.getElementById('edit-relatives-container');
+    container.innerHTML = '';
+    const rels = getRelativesArray(delegate);
+    rels.forEach(r => addEditRelativeRow(r.name, r.relation, r.type));
+
+    const modal = document.getElementById('edit-modal');
+    const content = document.getElementById('edit-modal-content');
+    modal.classList.remove('hidden');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    setTimeout(() => {
+        modal.classList.add('opacity-100');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+    }, 10);
+}
+
+function addEditRelativeRow(name = '', relation = 'Vợ/Chồng', type = 'Người lớn') {
+    const container = document.getElementById('edit-relatives-container');
+    const rowId = 'edit-rel-' + Date.now() + Math.floor(Math.random() * 1000);
+    container.insertAdjacentHTML('beforeend', `
+        <div id="${rowId}" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
             <div class="flex justify-between items-center">
                 <span class="font-bold text-fast-dark">Người thân đi kèm</span>
-                <button type="button" onclick="document.getElementById('${c}').remove()" class="text-red-500 font-bold">Xóa</button>
+                <button type="button" onclick="document.getElementById('${rowId}').remove()" class="text-red-500 font-bold">Xóa</button>
             </div>
-            <input type="text" value="${escapeHTML(d)}" maxlength="80" placeholder="Họ và tên..." class="edit-rel-name w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white">
+            <input type="text" value="${escapeHTML(name)}" maxlength="80" placeholder="Họ và tên..." class="edit-rel-name w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white">
             <div class="grid grid-cols-2 gap-2">
                 <select class="edit-rel-relation px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white">
-                    <option value="Vợ/Chồng" ${a==='\x56\u1ee3\x2f\x43\x68\u1ed3\x6e\x67'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Vợ / Chồng</option>
-                    <option value="Con cái" ${a==='\x43\x6f\x6e\x20\x63\xe1\x69'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Con cái</option>
-                    <option value="Bố/Mẹ" ${a==='\x42\u1ed1\x2f\x4d\u1eb9'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Bố / Mẹ</option>
+                    <option value="Vợ/Chồng" ${relation === 'Vợ/Chồng' ? 'selected' : ''}>Vợ / Chồng</option>
+                    <option value="Con cái" ${relation === 'Con cái' ? 'selected' : ''}>Con cái</option>
+                    <option value="Bố/Mẹ" ${relation === 'Bố/Mẹ' ? 'selected' : ''}>Bố / Mẹ</option>
                 </select>
                 <select class="edit-rel-type px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white">
-                    <option value="Người lớn" ${b==='\x4e\x67\u01b0\u1edd\x69\x20\x6c\u1edb\x6e'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Người lớn</option>
-                    <option value="Trẻ em (> 6 tuổi)" ${b==='\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3e\x20\x36\x20\x74\x75\u1ed5\x69\x29'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Trẻ em (&gt; 6 tuổi)</option>
-                    <option value="Trẻ em (< 6 tuổi)" ${b==='\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3c\x20\x36\x20\x74\x75\u1ed5\x69\x29'?'\x73\x65\x6c\x65\x63\x74\x65\x64':''}>Trẻ em (&lt; 6 tuổi)</option>
+                    <option value="Người lớn" ${type === 'Người lớn' ? 'selected' : ''}>Người lớn</option>
+                    <option value="Trẻ em (> 6 tuổi)" ${type === 'Trẻ em (> 6 tuổi)' ? 'selected' : ''}>Trẻ em (&gt; 6 tuổi)</option>
+                    <option value="Trẻ em (< 6 tuổi)" ${type === 'Trẻ em (< 6 tuổi)' ? 'selected' : ''}>Trẻ em (&lt; 6 tuổi)</option>
                 </select>
             </div>
         </div>
-    `);}function closeEditModal(){const a=document.getElementById('\x65\x64\x69\x74\x2d\x6d\x6f\x64\x61\x6c');const b=document.getElementById('\x65\x64\x69\x74\x2d\x6d\x6f\x64\x61\x6c\x2d\x63\x6f\x6e\x74\x65\x6e\x74');if(!a||!b)return;a.classList.remove('\x6f\x70\x61\x63\x69\x74\x79\x2d\x31\x30\x30');b.classList.remove('\x73\x63\x61\x6c\x65\x2d\x31\x30\x30');b.classList.add('\x73\x63\x61\x6c\x65\x2d\x39\x35');setTimeout(()=>a.classList.add('\x68\x69\x64\x64\x65\x6e'),250);}async function handleEditSubmit(f){f.preventDefault();if(!requireAdminAuth('\x6c\u01b0\x75\x20\x63\x68\u1ec9\x6e\x68\x20\x73\u1eed\x61'))return;const d=document.getElementById('\x65\x64\x69\x74\x2d\x66\x69\x72\x65\x62\x61\x73\x65\x2d\x6b\x65\x79').value;if(!d)return;const g=Array.from(document.querySelectorAll('\x69\x6e\x70\x75\x74\x5b\x6e\x61\x6d\x65\x3d\x22\x65\x64\x69\x74\x2d\x73\x70\x6f\x72\x74\x73\x22\x5d\x3a\x63\x68\x65\x63\x6b\x65\x64')).map(a=>a.value);const e=[];document.querySelectorAll('\x23\x65\x64\x69\x74\x2d\x72\x65\x6c\x61\x74\x69\x76\x65\x73\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72\x20\x3e\x20\x64\x69\x76').forEach(a=>{e.push({name:a.querySelector('\x2e\x65\x64\x69\x74\x2d\x72\x65\x6c\x2d\x6e\x61\x6d\x65')?.value||'',relation:a.querySelector('\x2e\x65\x64\x69\x74\x2d\x72\x65\x6c\x2d\x72\x65\x6c\x61\x74\x69\x6f\x6e')?.value,type:a.querySelector('\x2e\x65\x64\x69\x74\x2d\x72\x65\x6c\x2d\x74\x79\x70\x65')?.value});});const c=normalizeAndValidateDelegateInput({name:document.getElementById('\x65\x64\x69\x74\x2d\x6e\x61\x6d\x65').value,group:document.getElementById('\x65\x64\x69\x74\x2d\x67\x72\x6f\x75\x70').value,company:document.getElementById('\x65\x64\x69\x74\x2d\x63\x6f\x6d\x70\x61\x6e\x79').value,role:document.getElementById('\x65\x64\x69\x74\x2d\x72\x6f\x6c\x65').value,phone:document.getElementById('\x65\x64\x69\x74\x2d\x70\x68\x6f\x6e\x65').value,email:document.getElementById('\x65\x64\x69\x74\x2d\x65\x6d\x61\x69\x6c').value,travel:document.getElementById('\x65\x64\x69\x74\x2d\x74\x72\x61\x76\x65\x6c').value,activity:document.getElementById('\x65\x64\x69\x74\x2d\x61\x63\x74\x69\x76\x69\x74\x79').value,sports:g,relatives:e});if(c.error){alert(c.error);return;}const a=c.data;const b=document.getElementById('\x62\x74\x6e\x2d\x65\x64\x69\x74\x2d\x73\x75\x62\x6d\x69\x74');if(b){b.disabled=true;b.textContent='\u0110\x61\x6e\x67\x20\x6c\u01b0\x75\x2e\x2e\x2e';}try{const b=resolveAvatarForDatabase(pendingAvatarData['\x65\x64\x69\x74']);const c={name:a.name,company:a.company,group:a.group,branch:a.branch,role:a.role,phone:a.phone,email:a.email,travel:a.travel,activity:a.activity,avatar:b,sports:a.sports.length>0?a.sports:null,relatives:a.relatives,updatedAt:firebase.database.ServerValue.TIMESTAMP,updatedBy:auth.currentUser?.email||''};await db.ref('\x64\x65\x6c\x65\x67\x61\x74\x65\x73\x2f'+d).update(c);closeEditModal();showToast("\x43\u1ead\x70\x20\x6e\x68\u1ead\x74\x20\x74\x68\xf4\x6e\x67\x20\x74\x69\x6e\x20\x74\x68\xe0\x6e\x68\x20\x63\xf4\x6e\x67\x21");}catch(a){console.error(a);alert("\x4b\x68\xf4\x6e\x67\x20\x74\x68\u1ec3\x20\x63\u1ead\x70\x20\x6e\x68\u1ead\x74\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x2e\x20\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6b\x69\u1ec3\x6d\x20\x74\x72\x61\x20\x71\x75\x79\u1ec1\x6e\x20\x42\x54\x43\x2e");}finally{if(b){b.disabled=false;b.textContent='\x4c\u01b0\x75\x20\x74\x68\x61\x79\x20\u0111\u1ed5\x69';}}}function addRelativeRow(){const a=document.getElementById('\x72\x65\x6c\x61\x74\x69\x76\x65\x73\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72');if(!a)return;const b='\x72\x65\x6c\x2d\x72\x6f\x77\x2d'+Date.now()+Math.floor(Math.random()*1000);a.insertAdjacentHTML('\x62\x65\x66\x6f\x72\x65\x65\x6e\x64',`
-        <div id="${b}" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+    `);
+}
+
+function closeEditModal() {
+    const modal = document.getElementById('edit-modal');
+    const content = document.getElementById('edit-modal-content');
+    if (!modal || !content) return;
+    modal.classList.remove('opacity-100');
+    content.classList.remove('scale-100');
+    content.classList.add('scale-95');
+    setTimeout(() => modal.classList.add('hidden'), 250);
+}
+
+async function handleEditSubmit(event) {
+    event.preventDefault();
+    if (!requireAdminAuth('lưu chỉnh sửa')) return;
+
+    const firebaseKey = document.getElementById('edit-firebase-key').value;
+    if (!firebaseKey) return;
+
+    const existingDelegate = allDelegatesData.find(item => (item.firebaseKey === firebaseKey || item.id === firebaseKey));
+
+    const selectedSports = Array.from(
+        document.querySelectorAll('input[name="edit-sports"]:checked')
+    ).map(cb => cb.value);
+
+    const rawRelatives = [];
+    document.querySelectorAll('#edit-relatives-container > div').forEach(row => {
+        rawRelatives.push({
+            name: row.querySelector('.edit-rel-name')?.value || '',
+            relation: row.querySelector('.edit-rel-relation')?.value,
+            type: row.querySelector('.edit-rel-type')?.value
+        });
+    });
+
+    const editBusInput = document.getElementById('edit-bus');
+    const rawBusValue = editBusInput ? editBusInput.value : (existingDelegate?.bus || '');
+
+    const validation = normalizeAndValidateDelegateInput({
+        name: document.getElementById('edit-name').value,
+        group: document.getElementById('edit-group').value,
+        company: document.getElementById('edit-company').value,
+        role: document.getElementById('edit-role').value,
+        phone: document.getElementById('edit-phone').value,
+        email: document.getElementById('edit-email').value,
+        travel: document.getElementById('edit-travel').value,
+        activity: document.getElementById('edit-activity').value,
+        bus: rawBusValue,
+        sports: selectedSports,
+        relatives: rawRelatives
+    });
+
+    if (validation.error) {
+        alert(validation.error);
+        return;
+    }
+
+    const clean = validation.data;
+    const submitBtn = document.getElementById('btn-edit-submit');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang lưu...';
+    }
+
+    try {
+        const resolvedAvatar = resolveAvatarForDatabase(pendingAvatarData['edit']);
+
+        const updatedFields = {
+            name: clean.name,
+            company: clean.company,
+            group: clean.group,
+            branch: clean.branch,
+            role: clean.role,
+            phone: clean.phone,
+            email: clean.email,
+            travel: clean.travel,
+            activity: clean.activity,
+            bus: clean.bus || null,
+            avatar: resolvedAvatar,
+            sports: clean.sports.length > 0 ? clean.sports : null,
+            relatives: clean.relatives,
+            updatedAt: firebase.database.ServerValue.TIMESTAMP,
+            updatedBy: auth.currentUser?.email || ''
+        };
+
+        await db.ref('delegates/' + firebaseKey).update(updatedFields);
+        closeEditModal();
+        showToast("Cập nhật thông tin thành công!");
+    } catch (err) {
+        console.error(err);
+        alert("Không thể cập nhật dữ liệu. Vui lòng kiểm tra quyền BTC.");
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Lưu thay đổi';
+        }
+    }
+}
+
+function addRelativeRow() {
+    const container = document.getElementById('relatives-container');
+    if (!container) return;
+    const rowId = 'rel-row-' + Date.now() + Math.floor(Math.random() * 1000);
+    container.insertAdjacentHTML('beforeend', `
+        <div id="${rowId}" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
             <div class="flex items-center justify-between">
                 <span class="font-extrabold text-fast-dark">Người thân đi kèm</span>
-                <button type="button" onclick="document.getElementById('${b}').remove()" class="text-red-500 font-bold">Xóa dòng</button>
+                <button type="button" onclick="document.getElementById('${rowId}').remove()" class="text-red-500 font-bold">Xóa dòng</button>
             </div>
             <input type="text" maxlength="80" placeholder="Họ và tên người thân..." class="rel-name-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white outline-none">
             <div class="grid grid-cols-2 gap-2">
@@ -244,89 +2080,840 @@ if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){lucide.createIcons();
                 </select>
             </div>
         </div>
-    `);}let reelMusicEnabled=true;let reelAudioCtx=null;let reelSynthTimer=null;let reelCustomAudio=null;let reelCustomObjectUrl='';const DEFAULT_REEL_MUSIC_URL='\x2e\x2f\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x6d\x75\x73\x69\x63\x2e\x6d\x70\x33';const NCS_MUSIC_CREDIT_TEXT=["\x53\x6f\x6e\x67\x3a\x20\x4a\x69\x6d\x20\x59\x6f\x73\x65\x66\x20\x2d\x20\x46\x69\x72\x65\x66\x6c\x79","\x4d\x75\x73\x69\x63\x20\x70\x72\x6f\x76\x69\x64\x65\x64\x20\x62\x79\x20\x4e\x6f\x43\x6f\x70\x79\x72\x69\x67\x68\x74\x53\x6f\x75\x6e\x64\x73","\x46\x72\x65\x65\x20\x44\x6f\x77\x6e\x6c\x6f\x61\x64\x2f\x53\x74\x72\x65\x61\x6d\x3a\x20\x68\x74\x74\x70\x73\x3a\x2f\x2f\x6e\x63\x73\x2e\x69\x6f\x2f\x6a\x79\x66\x69\x72\x65\x66\x6c\x79"].join("\x0a");function copyNcsMusicCredit(){copyTextFallback(NCS_MUSIC_CREDIT_TEXT);showToast("\u0110\xe3\x20\x73\x61\x6f\x20\x63\x68\xe9\x70\x20\x67\x68\x69\x20\x6e\x67\x75\u1ed3\x6e\x20\x6e\x68\u1ea1\x63\x20\x4e\x43\x53\x21");}function ensureReelAudioElement(a){if(!a)return null;if(!reelCustomAudio){reelCustomAudio=new Audio();reelCustomAudio.loop=true;reelCustomAudio.volume=0.65;reelCustomAudio.preload='\x61\x75\x74\x6f';}if(reelCustomAudio.src!==new URL(a,window.location.href).href){reelCustomAudio.src=a;}return reelCustomAudio;}function updateReelMusicUI(){const a=document.getElementById('\x72\x65\x65\x6c\x2d\x6d\x75\x73\x69\x63\x2d\x6c\x61\x62\x65\x6c');if(a){a.textContent=reelMusicEnabled?'\x4e\x68\u1ea1\x63\x20\x6e\u1ec1\x6e\x3a\x20\x42\u1ead\x74':'\x4e\x68\u1ea1\x63\x20\x6e\u1ec1\x6e\x3a\x20\x54\u1eaf\x74';}}async function playCelebrationChord(){if(!reelMusicEnabled||!reelPlaying)return;const a=reelCustomObjectUrl||DEFAULT_REEL_MUSIC_URL;if(a){try{const b=ensureReelAudioElement(a);if(b&&b.paused){await b.play();}return;}catch(a){}}try{const b=window.AudioContext||window.webkitAudioContext;if(!b)return;if(!reelAudioCtx){reelAudioCtx=new b();}if(reelAudioCtx.state==='\x73\x75\x73\x70\x65\x6e\x64\x65\x64'){await reelAudioCtx.resume();}const c=[[523.25,659.25,783.99],[698.46,880.00,1046.50],[783.99,987.77,1174.66],[523.25,783.99,1046.50]];const d=c[Math.abs(reelIndex)%c.length];const a=reelAudioCtx.currentTime;d.forEach((e,b)=>{const c=reelAudioCtx.createOscillator();const d=reelAudioCtx.createGain();c.type=b===0?'\x73\x69\x6e\x65':'\x74\x72\x69\x61\x6e\x67\x6c\x65';c.frequency.setValueAtTime(e,a+b*0.06);const f=b===0?0.06:0.035;d.gain.setValueAtTime(0.0001,a+b*0.06);d.gain.exponentialRampToValueAtTime(f,a+b*0.06+0.14);d.gain.exponentialRampToValueAtTime(0.0005,a+b*0.06+1.9);c.connect(d);d.connect(reelAudioCtx.destination);c.start(a+b*0.06);c.stop(a+b*0.06+2.0);});}catch(a){}}function startReelMusic(){stopReelMusic();if(!reelMusicEnabled||!reelPlaying)return;playCelebrationChord();if(!reelCustomObjectUrl&&!DEFAULT_REEL_MUSIC_URL){reelSynthTimer=setInterval(()=>{if(reelMusicEnabled&&reelPlaying){playCelebrationChord();}},2100);}}function stopReelMusic(){if(reelSynthTimer){clearInterval(reelSynthTimer);reelSynthTimer=null;}if(reelCustomAudio){try{reelCustomAudio.pause();}catch(a){}}}function toggleReelMusic(){reelMusicEnabled=!reelMusicEnabled;updateReelMusicUI();if(reelMusicEnabled){startReelMusic();showToast("\u0110\xe3\x20\x62\u1ead\x74\x20\x6e\x68\u1ea1\x63\x20\x6e\u1ec1\x6e\x20\x63\x6c\x69\x70\x20\x63\x68\xe0\x6f\x20\x6d\u1eeb\x6e\x67");}else{stopReelMusic();showToast("\u0110\xe3\x20\x74\u1eaf\x74\x20\x6e\x68\u1ea1\x63\x20\x6e\u1ec1\x6e");}}function handleReelMusicUpload(b){const a=b.target?.files?.[0];if(!a)return;stopReelMusic();if(reelCustomObjectUrl){URL.revokeObjectURL(reelCustomObjectUrl);reelCustomObjectUrl='';}reelCustomObjectUrl=URL.createObjectURL(a);reelMusicEnabled=true;updateReelMusicUI();if(reelPlaying){playCelebrationChord();}showToast(`Đã tải nhạc nền: ${a.name}`);}function syncReelFullscreenLabel(){const a=document.getElementById('\x72\x65\x65\x6c\x2d\x66\x73\x2d\x6c\x61\x62\x65\x6c');const b=Boolean(document.fullscreenElement);if(a){a.textContent=b?'\x54\x68\x6f\xe1\x74\x20\x46\x75\x6c\x6c':'\x46\x75\x6c\x6c\x20\x6d\xe0\x6e\x20\x68\xec\x6e\x68';}}function enterReelFullscreen(){const a=document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x77\x72\x61\x70\x70\x65\x72')||document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x6d\x6f\x64\x61\x6c');if(a&&a.requestFullscreen&&!document.fullscreenElement){a.requestFullscreen().catch(()=>{}).finally(syncReelFullscreenLabel);}}function toggleReelFullscreen(){const a=document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x77\x72\x61\x70\x70\x65\x72')||document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x6d\x6f\x64\x61\x6c');if(!document.fullscreenElement){if(a&&a.requestFullscreen){a.requestFullscreen().catch(()=>{}).finally(syncReelFullscreenLabel);}}else if(document.exitFullscreen){document.exitFullscreen().catch(()=>{}).finally(syncReelFullscreenLabel);}}document.addEventListener('\x66\x75\x6c\x6c\x73\x63\x72\x65\x65\x6e\x63\x68\x61\x6e\x67\x65',syncReelFullscreenLabel);function getReelEligibleDelegates(){return allDelegatesData.filter(a=>{if(reelBranchFilter!=='\x41\x4c\x4c'&&getMemberBranch(a)!==reelBranchFilter){return false;}return true;});}function setReelBranch(a){reelBranchFilter=a;['\x41\x4c\x4c','\x46\x48\x4e','\x46\x44\x4e','\x46\x53\x47'].forEach(b=>{const c=document.getElementById(`reel-branch-${b}`);if(!c)return;c.className=(b===a)?'\x70\x78\x2d\x33\x20\x70\x79\x2d\x31\x2e\x35\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x62\x67\x2d\x5b\x23\x46\x44\x45\x30\x34\x37\x5d\x20\x74\x65\x78\x74\x2d\x66\x61\x73\x74\x2d\x64\x61\x72\x6b':'\x70\x78\x2d\x33\x20\x70\x79\x2d\x31\x2e\x35\x20\x72\x6f\x75\x6e\x64\x65\x64\x2d\x78\x6c\x20\x74\x65\x78\x74\x2d\x78\x73\x20\x66\x6f\x6e\x74\x2d\x62\x6f\x6c\x64\x20\x62\x67\x2d\x77\x68\x69\x74\x65\x2f\x31\x35\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65\x20\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x77\x68\x69\x74\x65\x2f\x32\x35';});reelList=getReelEligibleDelegates();reelIndex=0;renderCurrentReelSlide(true);}function renderCurrentReelSlide(e=true){reelList=getReelEligibleDelegates();const c=document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x73\x6c\x69\x64\x65');const b=document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x63\x6f\x75\x6e\x74\x65\x72');if(!c)return;if(reelList.length===0){if(b)b.textContent='\x30\x20\x2f\x20\x30';c.innerHTML=`
+    `);
+}
+
+// ==================== 12. CLIP CHÀO MỪNG CHẠY LẦN LƯỢT TỪNG CBNV ====================
+let reelMusicEnabled = true;
+let reelAudioCtx = null;
+let reelSynthTimer = null;
+let reelCustomAudio = null;
+let reelCustomObjectUrl = '';
+
+const DEFAULT_REEL_MUSIC_URL = './welcome-music.mp3';
+
+const NCS_MUSIC_CREDIT_TEXT = [
+    "Song: Jim Yosef - Firefly",
+    "Music provided by NoCopyrightSounds",
+    "Free Download/Stream: https://ncs.io/jyfirefly"
+].join("\n");
+
+function copyNcsMusicCredit() {
+    copyTextFallback(NCS_MUSIC_CREDIT_TEXT);
+    showToast("Đã sao chép ghi nguồn nhạc NCS!");
+}
+
+function ensureReelAudioElement(srcUrl) {
+    if (!srcUrl) return null;
+    if (!reelCustomAudio) {
+        reelCustomAudio = new Audio();
+        reelCustomAudio.loop = true;
+        reelCustomAudio.volume = 0.65;
+        reelCustomAudio.preload = 'auto';
+    }
+    if (reelCustomAudio.src !== new URL(srcUrl, window.location.href).href) {
+        reelCustomAudio.src = srcUrl;
+    }
+    return reelCustomAudio;
+}
+
+function updateReelMusicUI() {
+    const labelEl = document.getElementById('reel-music-label');
+    if (labelEl) {
+        labelEl.textContent = reelMusicEnabled ? 'Nhạc nền: Bật' : 'Nhạc nền: Tắt';
+    }
+}
+
+async function playCelebrationChord() {
+    if (!reelMusicEnabled || !reelPlaying) return;
+
+    const sourceUrl = reelCustomObjectUrl || DEFAULT_REEL_MUSIC_URL;
+    if (sourceUrl) {
+        try {
+            const audioEl = ensureReelAudioElement(sourceUrl);
+            if (audioEl && audioEl.paused) {
+                await audioEl.play();
+            }
+            return;
+        } catch (_) {}
+    }
+
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!reelAudioCtx) {
+            reelAudioCtx = new AudioContextClass();
+        }
+        if (reelAudioCtx.state === 'suspended') {
+            await reelAudioCtx.resume();
+        }
+
+        const chordProgression = [
+            [523.25, 659.25, 783.99],
+            [698.46, 880.00, 1046.50],
+            [783.99, 987.77, 1174.66],
+            [523.25, 783.99, 1046.50]
+        ];
+        const chord = chordProgression[Math.abs(reelIndex) % chordProgression.length];
+        const now = reelAudioCtx.currentTime;
+
+        chord.forEach((freq, idx) => {
+            const osc = reelAudioCtx.createOscillator();
+            const gain = reelAudioCtx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+            const peakGain = idx === 0 ? 0.06 : 0.035;
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(peakGain, now + idx * 0.06 + 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + idx * 0.06 + 1.9);
+
+            osc.connect(gain);
+            gain.connect(reelAudioCtx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 2.0);
+        });
+    } catch (_) {}
+}
+
+function startReelMusic() {
+    stopReelMusic();
+    if (!reelMusicEnabled || !reelPlaying) return;
+
+    playCelebrationChord();
+
+    if (!reelCustomObjectUrl && !DEFAULT_REEL_MUSIC_URL) {
+        reelSynthTimer = setInterval(() => {
+            if (reelMusicEnabled && reelPlaying) {
+                playCelebrationChord();
+            }
+        }, 2100);
+    }
+}
+
+function stopReelMusic() {
+    if (reelSynthTimer) {
+        clearInterval(reelSynthTimer);
+        reelSynthTimer = null;
+    }
+    if (reelCustomAudio) {
+        try {
+            reelCustomAudio.pause();
+        } catch (_) {}
+    }
+}
+
+function toggleReelMusic() {
+    reelMusicEnabled = !reelMusicEnabled;
+    updateReelMusicUI();
+    if (reelMusicEnabled) {
+        startReelMusic();
+        showToast("Đã bật nhạc nền clip chào mừng");
+    } else {
+        stopReelMusic();
+        showToast("Đã tắt nhạc nền");
+    }
+}
+
+function handleReelMusicUpload(event) {
+    const file = event.target?.files?.[0];
+    if (!file) return;
+
+    stopReelMusic();
+    if (reelCustomObjectUrl) {
+        URL.revokeObjectURL(reelCustomObjectUrl);
+        reelCustomObjectUrl = '';
+    }
+
+    reelCustomObjectUrl = URL.createObjectURL(file);
+    reelMusicEnabled = true;
+    updateReelMusicUI();
+
+    if (reelPlaying) {
+        playCelebrationChord();
+    }
+    showToast(`Đã tải nhạc nền: ${file.name}`);
+}
+
+function syncReelFullscreenLabel() {
+    const labelEl = document.getElementById('reel-fs-label');
+    const isFs = Boolean(document.fullscreenElement);
+    if (labelEl) {
+        labelEl.textContent = isFs ? 'Thoát Full' : 'Full màn hình';
+    }
+}
+
+function enterReelFullscreen() {
+    const target = document.getElementById('welcome-reel-wrapper') || document.getElementById('welcome-reel-modal');
+    if (target && target.requestFullscreen && !document.fullscreenElement) {
+        target.requestFullscreen().catch(() => {}).finally(syncReelFullscreenLabel);
+    }
+}
+
+function toggleReelFullscreen() {
+    const target = document.getElementById('welcome-reel-wrapper') || document.getElementById('welcome-reel-modal');
+    if (!document.fullscreenElement) {
+        if (target && target.requestFullscreen) {
+            target.requestFullscreen().catch(() => {}).finally(syncReelFullscreenLabel);
+        }
+    } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {}).finally(syncReelFullscreenLabel);
+    }
+}
+
+document.addEventListener('fullscreenchange', syncReelFullscreenLabel);
+
+function getReelEligibleDelegates() {
+    return allDelegatesData.filter(d => {
+        if (reelBranchFilter !== 'ALL' && getMemberBranch(d) !== reelBranchFilter) {
+            return false;
+        }
+        return true;
+    });
+}
+
+function setReelBranch(branch) {
+    reelBranchFilter = branch;
+    ['ALL', 'FHN', 'FDN', 'FSG'].forEach(b => {
+        const btn = document.getElementById(`reel-branch-${b}`);
+        if (!btn) return;
+        btn.className = (b === branch)
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FDE047] text-fast-dark'
+            : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white/15 text-white hover:bg-white/25';
+    });
+    reelList = getReelEligibleDelegates();
+    reelIndex = 0;
+    renderCurrentReelSlide(true);
+}
+
+function renderCurrentReelSlide(restartTimer = true) {
+    reelList = getReelEligibleDelegates();
+    const slideEl = document.getElementById('welcome-reel-slide');
+    const counterEl = document.getElementById('welcome-reel-counter');
+    if (!slideEl) return;
+
+    if (reelList.length === 0) {
+        if (counterEl) counterEl.textContent = '0 / 0';
+        slideEl.innerHTML = `
             <div class="text-center py-12 space-y-2">
                 <div class="text-2xl font-extrabold text-[#FDE047]">Chưa có CBNV nào trong danh sách chào mừng</div>
                 <p class="text-sm text-white/80">Hãy đăng ký hoặc chọn chi nhánh khác để chạy clip chào mừng.</p>
             </div>
-        `;stopReelTimers();return;}if(reelIndex>=reelList.length)reelIndex=0;if(reelIndex<0)reelIndex=reelList.length-1;const a=reelList[reelIndex];const f=getDelegateAvatarSrc(a);const g=getMemberBranch(a);const d=Array.isArray(a.sports)&&a.sports.length?a.sports.join('\x20\xb7\x20'):'';if(b){b.textContent=`${reelIndex+1} / ${reelList.length}`;}c.innerHTML=`
-        <div class="flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-12 transition-all duration-500">
-            <div class="relative shrink-0 flex items-center justify-center">
-				<div class="pointer-events-none absolute -inset-9 rounded-full blur-2xl opacity-90 animate-pulse"
-					 style="background: radial-gradient(circle, rgba(253, 224, 71, 0.58) 0%, rgba(0, 181, 188, 0.30) 48%, rgba(255, 107, 53, 0.16) 70%, transparent 82%);"></div>
-				<div class="pointer-events-none absolute -inset-3.5 rounded-[40px] border border-[#FDE047]/50 shadow-[0_0_40px_rgba(253,224,71,0.38)]"></div>
-				<div class="relative z-10 w-72 h-72 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem] rounded-[34px] p-2 bg-gradient-to-br from-[#FDE047] via-amber-300 to-[#FF6B35] shadow-[0_18px_48px_rgba(0,0,0,0.6)]">
-					<img src="${f}" alt="${escapeHTML(a.name||'')}" class="w-full h-full object-cover rounded-[26px] bg-white">
-				</div>
-				<span class="z-20 absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#00282A] border border-[#FDE047] text-[#FDE047] font-mono text-xs sm:text-sm font-extrabold shadow-lg whitespace-nowrap">
-					${escapeHTML(a.code||'\x46\x41\x53\x54\x33\x30\x2d\x58\x58\x58\x58')}
-				</span>
-			</div>
+        `;
+        stopReelTimers();
+        return;
+    }
 
-            <div class="relative z-10 text-center md:text-left max-w-2xl space-y-3">
-                <span class="inline-block px-4 py-1 rounded-full bg-white/15 border border-[#FDE047]/50 text-[#FDE047] text-xs font-extrabold uppercase tracking-wider">
-                    CHÀO MỪNG FASTer · CHI NHÁNH ${escapeHTML(g)}
+    if (reelIndex >= reelList.length) reelIndex = 0;
+    if (reelIndex < 0) reelIndex = reelList.length - 1;
+
+    const person = reelList[reelIndex];
+    const avatarSrc = getDelegateAvatarSrc(person);
+    const branch = getMemberBranch(person);
+    const sportsText = Array.isArray(person.sports) && person.sports.length ? person.sports.join(' · ') : '';
+
+    if (counterEl) {
+        counterEl.textContent = `${reelIndex + 1} / ${reelList.length}`;
+    }
+
+    slideEl.innerHTML = `
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-12 transition-all duration-500 max-h-full">
+            <div class="relative shrink-0 flex items-center justify-center">
+                <div class="pointer-events-none absolute -inset-6 sm:-inset-9 rounded-full blur-2xl opacity-90 animate-pulse"
+                     style="background: radial-gradient(circle, rgba(253, 224, 71, 0.58) 0%, rgba(0, 181, 188, 0.30) 48%, rgba(255, 107, 53, 0.16) 70%, transparent 82%);"></div>
+                <div class="pointer-events-none absolute -inset-2.5 sm:-inset-3.5 rounded-[30px] sm:rounded-[40px] border border-[#FDE047]/50 shadow-[0_0_40px_rgba(253,224,71,0.38)]"></div>
+                <div class="relative z-10 w-44 h-44 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-[26px] sm:rounded-[34px] p-1.5 sm:p-2 bg-gradient-to-br from-[#FDE047] via-amber-300 to-[#FF6B35] shadow-[0_18px_48px_rgba(0,0,0,0.6)]">
+                    <img src="${avatarSrc}" alt="${escapeHTML(person.name || '')}" class="w-full h-full object-cover rounded-[20px] sm:rounded-[26px] bg-white">
+                </div>
+                <span class="z-20 absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-[#00282A] border border-[#FDE047] text-[#FDE047] font-mono text-[11px] sm:text-sm font-extrabold shadow-lg whitespace-nowrap">
+                    ${escapeHTML(person.code || 'FAST30-XXXX')}
                 </span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">
-                    ${escapeHTML(a.name||'')}
+            </div>
+
+            <div class="relative z-10 text-center md:text-left max-w-2xl space-y-1.5 sm:space-y-3 pt-2 md:pt-0">
+                <span class="inline-block px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-white/15 border border-[#FDE047]/50 text-[#FDE047] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+                    CHÀO MỪNG FASTer · CHI NHÁNH ${escapeHTML(branch)}
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-6xl text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">
+                    ${escapeHTML(person.name || '')}
                 </h2>
-                <p class="text-sm sm:text-lg text-teal-100 font-medium">
-                    ${escapeHTML(a.role||a.group||'\x43\x42\x4e\x56\x20\x46\x41\x53\x54')}
+                <p class="text-xs sm:text-lg text-teal-100 font-medium truncate">
+                    ${escapeHTML(person.role || person.group || 'CBNV FAST')}
                 </p>
-                ${d?`<div class="inline-block px-4 py-1.5 rounded-xl bg-black/30 border border-white/15 text-xs sm:text-sm font-bold text-[#FDE047]">🏅 Tham gia: ${escapeHTML(d)}</div>`:''}                
+                ${sportsText ? `<div class="inline-block px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl bg-black/30 border border-white/15 text-[11px] sm:text-sm font-bold text-[#FDE047]">🏅 Tham gia: ${escapeHTML(sportsText)}</div>` : ''}
             </div>
         </div>
-    `;if(e&&reelPlaying){startReelCycle();}}function stopReelTimers(){if(reelIntervalId){clearTimeout(reelIntervalId);reelIntervalId=null;}if(reelProgressRafId){cancelAnimationFrame(reelProgressRafId);reelProgressRafId=null;}}function startReelCycle(){stopReelTimers();if(!reelPlaying||reelList.length===0)return;reelSlideStartTime=performance.now();const a=document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x70\x72\x6f\x67\x72\x65\x73\x73');const b=(d)=>{if(!reelPlaying)return;const c=d-reelSlideStartTime;const e=Math.min(100,(c/reelDurationMs)*100);if(a)a.style.width=`${e}%`;if(c<reelDurationMs){reelProgressRafId=requestAnimationFrame(b);}};if(a)a.style.width='\x30\x25';reelProgressRafId=requestAnimationFrame(b);reelIntervalId=setTimeout(()=>{if(!reelPlaying)return;reelIndex=(reelIndex+1)%reelList.length;renderCurrentReelSlide(true);},reelDurationMs);}function toggleReelPlayPause(){reelPlaying=!reelPlaying;const a=document.getElementById('\x62\x74\x6e\x2d\x72\x65\x65\x6c\x2d\x74\x6f\x67\x67\x6c\x65');if(a){a.textContent=reelPlaying?'\u23f8\x20\x54\u1ea1\x6d\x20\x64\u1eeb\x6e\x67':'\u25b6\x20\x54\x69\u1ebf\x70\x20\x74\u1ee5\x63\x20\x63\x68\u1ea1\x79';}if(reelPlaying){startReelCycle();startReelMusic();}else{stopReelTimers();stopReelMusic();}}function nextReelSlide(){if(reelList.length===0)return;reelIndex=(reelIndex+1)%reelList.length;renderCurrentReelSlide(true);}function prevReelSlide(){if(reelList.length===0)return;reelIndex=(reelIndex-1+reelList.length)%reelList.length;renderCurrentReelSlide(true);}function changeReelSpeed(a){reelDurationMs=Number(a)||3500;if(reelPlaying)startReelCycle();}function openWelcomeReelModal(){reelBranchFilter='\x41\x4c\x4c';reelIndex=0;reelPlaying=true;const a=document.getElementById('\x62\x74\x6e\x2d\x72\x65\x65\x6c\x2d\x74\x6f\x67\x67\x6c\x65');if(a)a.textContent='\u23f8\x20\x54\u1ea1\x6d\x20\x64\u1eeb\x6e\x67';document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x6d\x6f\x64\x61\x6c')?.classList.remove('\x68\x69\x64\x64\x65\x6e');document.body.style.overflow='\x68\x69\x64\x64\x65\x6e';setReelBranch('\x41\x4c\x4c');updateReelMusicUI();startReelMusic();enterReelFullscreen();if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}function closeWelcomeReelModal(){reelPlaying=false;stopReelTimers();stopReelMusic();if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(()=>{});}document.getElementById('\x77\x65\x6c\x63\x6f\x6d\x65\x2d\x72\x65\x65\x6c\x2d\x6d\x6f\x64\x61\x6c')?.classList.add('\x68\x69\x64\x64\x65\x6e');document.body.style.overflow='';syncReelFullscreenLabel();}const eventTargetDate=new Date('\x32\x30\x32\x37\x2d\x30\x37\x2d\x31\x30\x54\x30\x38\x3a\x30\x30\x3a\x30\x30\x2b\x30\x37\x3a\x30\x30');function updateCountdown(){const a=eventTargetDate.getTime()-Date.now();if(a<=0)return;document.getElementById('\x63\x64\x2d\x64\x61\x79\x73').textContent=String(Math.floor(a/(1000*60*60*24))).padStart(2,'\x30');document.getElementById('\x63\x64\x2d\x68\x6f\x75\x72\x73').textContent=String(Math.floor((a%(1000*60*60*24))/(1000*60*60))).padStart(2,'\x30');document.getElementById('\x63\x64\x2d\x6d\x69\x6e\x75\x74\x65\x73').textContent=String(Math.floor((a%(1000*60*60))/(1000*60))).padStart(2,'\x30');document.getElementById('\x63\x64\x2d\x73\x65\x63\x6f\x6e\x64\x73').textContent=String(Math.floor((a%(1000*60))/1000)).padStart(2,'\x30');}updateCountdown();setInterval(updateCountdown,1000);function selectDetailedDay(b){currentDetailedDay=b;document.querySelectorAll('\x2e\x64\x70\x2d\x64\x61\x79\x2d\x74\x61\x62').forEach(a=>{a.classList.remove('\x62\x67\x2d\x5b\x23\x30\x30\x39\x37\x39\x43\x5d','\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65','\x73\x68\x61\x64\x6f\x77\x2d\x73\x6d');a.classList.add('\x62\x67\x2d\x74\x72\x61\x6e\x73\x70\x61\x72\x65\x6e\x74','\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x5b\x23\x46\x41\x46\x39\x46\x36\x5d','\x74\x65\x78\x74\x2d\x5b\x23\x32\x44\x33\x37\x34\x38\x5d');const b=a.querySelector('\x73\x70\x61\x6e\x3a\x66\x69\x72\x73\x74\x2d\x63\x68\x69\x6c\x64');const c=a.querySelector('\x73\x70\x61\x6e\x3a\x6c\x61\x73\x74\x2d\x63\x68\x69\x6c\x64');if(b){b.classList.remove('\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65');b.classList.add('\x74\x65\x78\x74\x2d\x5b\x23\x32\x44\x33\x37\x34\x38\x5d');}if(c){c.classList.remove('\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65\x2f\x39\x30');c.classList.add('\x74\x65\x78\x74\x2d\x5b\x23\x36\x34\x37\x34\x38\x42\x5d');}});const a=document.getElementById(`dp-tab-${b}`);if(a){a.classList.remove('\x62\x67\x2d\x74\x72\x61\x6e\x73\x70\x61\x72\x65\x6e\x74','\x68\x6f\x76\x65\x72\x3a\x62\x67\x2d\x5b\x23\x46\x41\x46\x39\x46\x36\x5d','\x74\x65\x78\x74\x2d\x5b\x23\x32\x44\x33\x37\x34\x38\x5d');a.classList.add('\x62\x67\x2d\x5b\x23\x30\x30\x39\x37\x39\x43\x5d','\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65','\x73\x68\x61\x64\x6f\x77\x2d\x73\x6d');const b=a.querySelector('\x73\x70\x61\x6e\x3a\x66\x69\x72\x73\x74\x2d\x63\x68\x69\x6c\x64');const c=a.querySelector('\x73\x70\x61\x6e\x3a\x6c\x61\x73\x74\x2d\x63\x68\x69\x6c\x64');if(b){b.classList.remove('\x74\x65\x78\x74\x2d\x5b\x23\x32\x44\x33\x37\x34\x38\x5d');b.classList.add('\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65');}if(c){c.classList.remove('\x74\x65\x78\x74\x2d\x5b\x23\x36\x34\x37\x34\x38\x42\x5d');c.classList.add('\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65\x2f\x39\x30');}}document.querySelectorAll('\x2e\x64\x70\x2d\x64\x61\x79\x2d\x73\x65\x63\x74\x69\x6f\x6e').forEach(a=>a.classList.add('\x68\x69\x64\x64\x65\x6e'));const c=document.getElementById(`dp-day-panel-${b}`);if(c)c.classList.remove('\x68\x69\x64\x64\x65\x6e');}function downloadICS(){const c=['\x42\x45\x47\x49\x4e\x3a\x56\x43\x41\x4c\x45\x4e\x44\x41\x52','\x56\x45\x52\x53\x49\x4f\x4e\x3a\x32\x2e\x30','\x50\x52\x4f\x44\x49\x44\x3a\x2d\x2f\x2f\x46\x41\x53\x54\x20\x53\x6f\x66\x74\x77\x61\x72\x65\x2f\x2f\x46\x41\x53\x54\x20\x33\x30\x20\x4e\x61\x6d\x2f\x2f\x56\x49','\x42\x45\x47\x49\x4e\x3a\x56\x45\x56\x45\x4e\x54','\x55\x49\x44\x3a\x66\x61\x73\x74\x33\x30\x2d\x66\x6c\x63\x2d\x71\x75\x61\x6e\x67\x62\x69\x6e\x68\x2d\x34\x6e\x33\x64\x2d\x32\x30\x32\x37\x40\x66\x61\x73\x74\x2e\x63\x6f\x6d\x2e\x76\x6e','\x44\x54\x53\x54\x41\x4d\x50\x3a\x32\x30\x32\x36\x31\x31\x32\x36\x54\x30\x38\x30\x30\x30\x30\x5a','\x44\x54\x53\x54\x41\x52\x54\x3a\x32\x30\x32\x37\x30\x37\x31\x30\x54\x30\x31\x30\x30\x30\x30\x5a','\x44\x54\x45\x4e\x44\x3a\x32\x30\x32\x37\x30\x37\x31\x33\x54\x31\x30\x30\x30\x30\x30\x5a','\x53\x55\x4d\x4d\x41\x52\x59\x3a\x46\x41\x53\x54\x20\x33\x30\x20\x4e\u0103\x6d\x20\x28\x31\x39\x39\x37\u2013\x32\x30\x32\x37\x29\x20\u2014\x20\x46\x4c\x43\x20\x51\x75\x61\x6e\x67\x20\x42\x69\x6e\x68\x20\x42\x65\x61\x63\x68\x20\x26\x20\x47\x6f\x6c\x66\x20\x52\x65\x73\x6f\x72\x74\x20\x28\x34\x4e\x33\u0110\x29','\x4c\x4f\x43\x41\x54\x49\x4f\x4e\x3a\x46\x4c\x43\x20\x51\x75\x61\x6e\x67\x20\x42\x69\x6e\x68\x20\x42\x65\x61\x63\x68\x20\x26\x20\x47\x6f\x6c\x66\x20\x52\x65\x73\x6f\x72\x74\x2c\x20\x48\u1ea3\x69\x20\x4e\x69\x6e\x68\x2c\x20\x51\x75\u1ea3\x6e\x67\x20\x4e\x69\x6e\x68\x2c\x20\x51\x75\u1ea3\x6e\x67\x20\x42\xec\x6e\x68','\x45\x4e\x44\x3a\x56\x45\x56\x45\x4e\x54','\x45\x4e\x44\x3a\x56\x43\x41\x4c\x45\x4e\x44\x41\x52'].join('\x0d\x0a');const d=new Blob([c],{type:'\x74\x65\x78\x74\x2f\x63\x61\x6c\x65\x6e\x64\x61\x72\x3b\x63\x68\x61\x72\x73\x65\x74\x3d\x75\x74\x66\x2d\x38'});const b=URL.createObjectURL(d);const a=document.createElement('\x61');a.href=b;a.download='\x46\x41\x53\x54\x2d\x33\x30\x2d\x4e\x61\x6d\x2d\x46\x4c\x43\x2d\x51\x75\x61\x6e\x67\x2d\x42\x69\x6e\x68\x2d\x34\x4e\x33\x44\x2d\x32\x30\x32\x37\x2e\x69\x63\x73';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(b);showToast('\u0110\xe3\x20\x74\u1ea3\x69\x20\x6c\u1ecb\x63\x68\x20\x73\u1ef1\x20\x6b\x69\u1ec7\x6e\x20\x76\u1ec1\x20\x74\x68\x69\u1ebf\x74\x20\x62\u1ecb\x21');}const mockupDetails={polo:{title:'\xc1\x6f\x20\x50\x6f\x6c\x6f\x20\u0110\u1ed3\x6e\x67\x20\x50\x68\u1ee5\x63\x20\x46\x41\x53\x54\x20\x33\x30\x20\x4e\u0103\x6d',desc:'\xc1\x6f\x20\x70\x6f\x6c\x6f\x20\x78\x61\x6e\x68\x20\x54\x65\x61\x6c\x20\x74\x68\xea\x75\x20\x6c\x6f\x67\x6f\x20\x46\x41\x53\x54\x20\x33\x30\x20\x6e\u1ec1\x6e\x20\x74\x72\u1eaf\x6e\x67\x20\x76\x69\u1ec1\x6e\x20\x76\xe0\x6e\x67\x20\x74\u1ea1\x69\x20\x6e\x67\u1ef1\x63\x20\x74\x72\xe1\x69\x2e',specs:['\x3c\x73\x74\x72\x6f\x6e\x67\x3e\x43\x68\u1ea5\x74\x20\x6c\x69\u1ec7\x75\x3a\x3c\x2f\x73\x74\x72\x6f\x6e\x67\x3e\x20\x43\xe1\x20\x73\u1ea5\x75\x20\x74\x68\x6f\xe1\x6e\x67\x20\x6d\xe1\x74','\x3c\x73\x74\x72\x6f\x6e\x67\x3e\x4b\xed\x63\x68\x20\x63\u1ee1\x3a\x3c\x2f\x73\x74\x72\x6f\x6e\x67\x3e\x20\x53\x20\u2013\x20\x33\x58\x4c']},badge:{title:'\x54\x68\u1ebb\x20\u0110\u1ea1\x69\x20\x42\x69\u1ec3\x75\x20\x26\x20\x44\xe2\x79\x20\u0110\x65\x6f\x20\x51\x52',desc:'\x54\x68\u1ebb\x20\u0111\u1ecb\x6e\x68\x20\x64\x61\x6e\x68\x20\x63\xe1\x20\x6e\x68\xe2\x6e\x20\x74\xed\x63\x68\x20\x68\u1ee3\x70\x20\x6d\xe3\x20\x51\x52\x20\x68\u1ed7\x20\x74\x72\u1ee3\x20\x63\x68\x65\x63\x6b\x2d\x69\x6e\x20\x76\xe0\x20\x6b\u1ebf\x74\x20\x6e\u1ed1\x69\x2e',specs:['\x3c\x73\x74\x72\x6f\x6e\x67\x3e\x4b\xed\x63\x68\x20\x74\x68\u01b0\u1edb\x63\x3a\x3c\x2f\x73\x74\x72\x6f\x6e\x67\x3e\x20\x39\x63\x6d\x20\x78\x20\x31\x32\x63\x6d']},stage:{title:'\x42\x61\x63\x6b\x64\x72\x6f\x70\x20\x53\xe2\x6e\x20\x4b\x68\u1ea5\x75\x20\x43\x68\xed\x6e\x68\x20\x47\x61\x6c\x61\x20\x44\x69\x6e\x6e\x65\x72',desc:'\x4d\xe0\x6e\x20\x68\xec\x6e\x68\x20\x4c\x45\x44\x20\x74\x72\x75\x6e\x67\x20\x74\xe2\x6d\x20\x74\u1ea1\x69\x20\u0111\xea\x6d\x20\x47\x61\x6c\x61\x20\x6b\u1ef7\x20\x6e\x69\u1ec7\x6d\x20\x33\x30\x20\x6e\u0103\x6d\x2e',specs:['\x3c\x73\x74\x72\x6f\x6e\x67\x3e\x54\x68\u1edd\x69\x20\x67\x69\x61\x6e\x3a\x3c\x2f\x73\x74\x72\x6f\x6e\x67\x3e\x20\x31\x38\x3a\x30\x30\x20\x6e\x67\xe0\x79\x20\x31\x32\x2f\x30\x37\x2f\x32\x30\x32\x37']},flag:{title:'\x42\x61\x6e\x6e\x65\x72\x20\x26\x20\x43\u1edd\x20\x50\x68\u01b0\u1edb\x6e\x20\u0110\xf3\x6e\x20\x4b\x68\xe1\x63\x68',desc:'\x48\u1ec7\x20\x74\x68\u1ed1\x6e\x67\x20\x63\u1edd\x20\x70\x68\u01b0\u1edb\x6e\x20\x76\xe0\x20\x73\x74\x61\x6e\x64\x65\x65\x20\x63\x68\xe0\x6f\x20\u0111\xf3\x6e\x20\x63\xe1\x63\x20\u0111\x6f\xe0\x6e\x20\x33\x20\x6d\x69\u1ec1\x6e\x2e',specs:['\x3c\x73\x74\x72\x6f\x6e\x67\x3e\x4b\xed\x63\x68\x20\x74\x68\u01b0\u1edb\x63\x20\x63\u1edd\x3a\x3c\x2f\x73\x74\x72\x6f\x6e\x67\x3e\x20\x30\x2e\x38\x6d\x20\x78\x20\x32\x2e\x32\x6d']}};function openMockupModal(b){const a=mockupDetails[b];if(!a)return;document.getElementById('\x6d\x6f\x63\x6b\x75\x70\x2d\x6d\x6f\x64\x61\x6c\x2d\x74\x69\x74\x6c\x65').textContent=a.title;document.getElementById('\x6d\x6f\x63\x6b\x75\x70\x2d\x6d\x6f\x64\x61\x6c\x2d\x64\x65\x73\x63').textContent=a.desc;document.getElementById('\x6d\x6f\x63\x6b\x75\x70\x2d\x6d\x6f\x64\x61\x6c\x2d\x73\x70\x65\x63\x73').innerHTML=a.specs.map(a=>`<p>• ${a}</p>`).join('');document.getElementById('\x6d\x6f\x63\x6b\x75\x70\x2d\x6d\x6f\x64\x61\x6c').classList.remove('\x68\x69\x64\x64\x65\x6e');}function closeMockupModal(){document.getElementById('\x6d\x6f\x63\x6b\x75\x70\x2d\x6d\x6f\x64\x61\x6c').classList.add('\x68\x69\x64\x64\x65\x6e');}const resortGallery=[{src:'\x68\x74\x74\x70\x73\x3a\x2f\x2f\x69\x6d\x61\x67\x65\x73\x2e\x75\x6e\x73\x70\x6c\x61\x73\x68\x2e\x63\x6f\x6d\x2f\x70\x68\x6f\x74\x6f\x2d\x31\x35\x38\x32\x37\x31\x39\x35\x30\x38\x34\x36\x31\x2d\x39\x30\x35\x63\x36\x37\x33\x37\x37\x31\x66\x64\x3f\x61\x75\x74\x6f\x3d\x66\x6f\x72\x6d\x61\x74\x26\x66\x69\x74\x3d\x63\x72\x6f\x70\x26\x77\x3d\x31\x36\x30\x30\x26\x71\x3d\x38\x35',title:'\x48\u1ed3\x20\x62\u01a1\x69\x20\x6e\x67\x6f\xe0\x69\x20\x74\x72\u1edd\x69\x20\x26\x20\x56\u01b0\u1edd\x6e\x20\x6e\x68\x69\u1ec7\x74\x20\u0111\u1edb\x69',desc:'\x4b\x68\xf4\x6e\x67\x20\x67\x69\x61\x6e\x20\x6e\x67\x68\u1ec9\x20\x64\u01b0\u1ee1\x6e\x67\x20\x76\xe0\x20\x74\x68\u01b0\x20\x67\x69\xe3\x6e\x20\x74\u1ea1\x69\x20\x46\x4c\x43\x20\x51\x75\u1ea3\x6e\x67\x20\x42\xec\x6e\x68\x2e'},{src:'\x68\x74\x74\x70\x73\x3a\x2f\x2f\x69\x6d\x61\x67\x65\x73\x2e\x75\x6e\x73\x70\x6c\x61\x73\x68\x2e\x63\x6f\x6d\x2f\x70\x68\x6f\x74\x6f\x2d\x31\x35\x30\x37\x35\x32\x35\x34\x32\x38\x30\x33\x34\x2d\x62\x37\x32\x33\x63\x66\x39\x36\x31\x64\x33\x65\x3f\x61\x75\x74\x6f\x3d\x66\x6f\x72\x6d\x61\x74\x26\x66\x69\x74\x3d\x63\x72\x6f\x70\x26\x77\x3d\x31\x36\x30\x30\x26\x71\x3d\x38\x35',title:'\x42\xe3\x69\x20\x62\x69\u1ec3\x6e\x20\x63\xe1\x74\x20\x74\x72\u1eaf\x6e\x67\x20\x6d\u1ecb\x6e',desc:'\u0110\u1ecb\x61\x20\u0111\x69\u1ec3\x6d\x20\x54\x65\x61\x6d\x20\x42\x75\x69\x6c\x64\x69\x6e\x67\x20\x26\x20\x67\x69\x61\x6f\x20\x6c\u01b0\x75\x2e'},{src:'\x68\x74\x74\x70\x73\x3a\x2f\x2f\x69\x6d\x61\x67\x65\x73\x2e\x75\x6e\x73\x70\x6c\x61\x73\x68\x2e\x63\x6f\x6d\x2f\x70\x68\x6f\x74\x6f\x2d\x31\x35\x36\x36\x30\x37\x33\x37\x37\x31\x32\x35\x39\x2d\x36\x61\x38\x35\x30\x36\x30\x39\x39\x39\x34\x35\x3f\x61\x75\x74\x6f\x3d\x66\x6f\x72\x6d\x61\x74\x26\x66\x69\x74\x3d\x63\x72\x6f\x70\x26\x77\x3d\x31\x36\x30\x30\x26\x71\x3d\x38\x35',title:'\x48\u1ec7\x20\x74\x68\u1ed1\x6e\x67\x20\x56\x69\x6c\x6c\x61\x20\x26\x20\x50\x68\xf2\x6e\x67\x20\x6e\x67\x68\u1ec9',desc:'\x4c\u01b0\x75\x20\x74\x72\xfa\x20\x74\x69\u1ec7\x6e\x20\x6e\x67\x68\x69\x20\x63\x68\x6f\x20\x74\x6f\xe0\x6e\x20\x74\x68\u1ec3\x20\x43\x42\x4e\x56\x2e'},{src:'\x68\x74\x74\x70\x73\x3a\x2f\x2f\x69\x6d\x61\x67\x65\x73\x2e\x75\x6e\x73\x70\x6c\x61\x73\x68\x2e\x63\x6f\x6d\x2f\x70\x68\x6f\x74\x6f\x2d\x31\x35\x31\x39\x31\x36\x37\x37\x35\x38\x34\x38\x31\x2d\x38\x33\x66\x35\x35\x30\x62\x62\x34\x39\x62\x33\x3f\x61\x75\x74\x6f\x3d\x66\x6f\x72\x6d\x61\x74\x26\x66\x69\x74\x3d\x63\x72\x6f\x70\x26\x77\x3d\x31\x36\x30\x30\x26\x71\x3d\x38\x35',title:'\x54\x72\x75\x6e\x67\x20\x74\xe2\x6d\x20\x48\u1ed9\x69\x20\x6e\x67\x68\u1ecb\x20\x26\x20\x47\x61\x6c\x61\x20\x44\x69\x6e\x6e\x65\x72',desc:'\x53\u1ea3\x6e\x68\x20\x74\u1ed5\x20\x63\x68\u1ee9\x63\x20\x73\u1ef1\x20\x6b\x69\u1ec7\x6e\x20\x63\x68\xed\x6e\x68\x2e'}];let currentLightboxIndex=0;let isLightboxZoomed=false;function resetLightboxZoom(){isLightboxZoomed=false;const a=document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x69\x6d\x67');const b=document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x7a\x6f\x6f\x6d\x2d\x6c\x61\x62\x65\x6c');if(a)a.style.transform='\x73\x63\x61\x6c\x65\x28\x31\x29';if(b)b.textContent='\x50\x68\xf3\x6e\x67\x20\x74\x6f\x20\x31\x2e\x38\x78';}function toggleLightboxZoom(){const a=document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x69\x6d\x67');const b=document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x7a\x6f\x6f\x6d\x2d\x6c\x61\x62\x65\x6c');if(!a)return;isLightboxZoomed=!isLightboxZoomed;a.style.transform=isLightboxZoomed?'\x73\x63\x61\x6c\x65\x28\x31\x2e\x38\x29':'\x73\x63\x61\x6c\x65\x28\x31\x29';if(b)b.textContent=isLightboxZoomed?'\x54\x68\x75\x20\x6e\x68\u1ecf\x20\x31\x2e\x30\x78':'\x50\x68\xf3\x6e\x67\x20\x74\x6f\x20\x31\x2e\x38\x78';}function renderLightboxSlide(){const a=resortGallery[currentLightboxIndex];if(!a)return;resetLightboxZoom();document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x69\x6d\x67').src=a.src;document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x74\x69\x74\x6c\x65').textContent=a.title;document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x64\x65\x73\x63').textContent=a.desc;document.getElementById('\x6c\x69\x67\x68\x74\x62\x6f\x78\x2d\x63\x6f\x75\x6e\x74\x65\x72').textContent=`${currentLightboxIndex+1} / ${resortGallery.length}`;}function openResortLightbox(a){currentLightboxIndex=a||0;renderLightboxSlide();document.getElementById('\x72\x65\x73\x6f\x72\x74\x2d\x6c\x69\x67\x68\x74\x62\x6f\x78').classList.remove('\x68\x69\x64\x64\x65\x6e');document.body.style.overflow='\x68\x69\x64\x64\x65\x6e';}function changeLightboxSlide(a){currentLightboxIndex=(currentLightboxIndex+a+resortGallery.length)%resortGallery.length;renderLightboxSlide();}function closeResortLightbox(){resetLightboxZoom();document.getElementById('\x72\x65\x73\x6f\x72\x74\x2d\x6c\x69\x67\x68\x74\x62\x6f\x78').classList.add('\x68\x69\x64\x64\x65\x6e');document.body.style.overflow='';}function formatPhone(b){const a=String(b||'').replace(/\D/g,'');const c=a.replace(/(\d{4})(\d{3})(\d{3})/,'\x24\x31\x20\x24\x32\x20\x24\x33');return{raw:a,formatted: c};}const bcdData={leader:{badge:"\x54\x52\u01af\u1ede\x4e\x47\x20\x42\x41\x4e\x20\x43\x48\u1ec8\x20\u0110\u1ea0\x4f\x20\x46\x33\x30\x4e",name:"\x41\x6e\x68\x20\x50\x68\x61\x6e\x20\x51\x75\u1ed1\x63\x20\x4b\x68\xe1\x6e\x68",desc:"\x54\x72\u01b0\u1edf\x6e\x67\x20\x62\x61\x6e\x20\xb7\x20\x43\x68\u1ec9\x20\u0111\u1ea1\x6f\x20\x63\x68\x75\x6e\x67\x20\x74\x6f\xe0\x6e\x20\x62\u1ed9\x20\x63\x68\x75\u1ed7\x69\x20\x68\x6f\u1ea1\x74\x20\u0111\u1ed9\x6e\x67\x20\x4b\u1ef7\x20\x6e\x69\u1ec7\x6d\x20\x33\x30\x20\x6e\u0103\x6d\x20\x46\x41\x53\x54",phone:formatPhone("\x30\x39\x30\x33\x34\x30\x36\x36\x39\x36")},deputies:[{role:"\x50\x48\xd3\x20\x42\x41\x4e",name:"\x41\x6e\x68\x20\x50\x68\u1ea1\x6d\x20\x4e\x67\u1ecd\x63\x20\x48\xf9\x6e\x67",sub:"\x50\x68\xf3\x20\x42\x61\x6e\x20\x43\x68\u1ec9\x20\u0110\u1ea1\x6f\x20\x46\x33\x30\x4e",phone:formatPhone("\x30\x39\x31\x33\x30\x35\x37\x39\x36\x39")},{role:"\x50\x48\xd3\x20\x42\x41\x4e",name:"\x41\x6e\x68\x20\x4c\xea\x20\x4b\x68\u1eaf\x63\x20\x42\xec\x6e\x68",sub:"\x50\x68\xf3\x20\x42\x61\x6e\x20\x43\x68\u1ec9\x20\u0110\u1ea1\x6f\x20\x46\x33\x30\x4e",phone:formatPhone("\x30\x39\x30\x33\x34\x33\x32\x30\x30\x31")},{role:"\x50\x48\xd3\x20\x42\x41\x4e",name:"\x43\x68\u1ecb\x20\x4e\x69\x6e\x68\x20\x54\x68\u1ecb\x20\x54\u1ed1\x20\x55\x79\xea\x6e",sub:"\x50\x68\xf3\x20\x42\x61\x6e\x20\x43\x68\u1ec9\x20\u0110\u1ea1\x6f\x20\x46\x33\x30\x4e",phone:formatPhone("\x30\x39\x38\x39\x30\x30\x36\x30\x34\x32")}],members:[{name:"\x43\x68\u1ecb\x20\x4e\x67\x75\x79\u1ec5\x6e\x20\x54\x68\u1ecb\x20\x4d\u1ef9\x20\x48\u1ed3\x6e\x67",tag:"\x4d\u1ea3\x6e\x67\x20\x4d\x61\x72\x6b\x65\x74\x69\x6e\x67\x2c\x20\x50\x52",tagColor:"\x62\x67\x2d\x5b\x23\x30\x30\x39\x37\x39\x43\x5d\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65",badgeColor:"\x62\x67\x2d\x5b\x23\x45\x30\x46\x32\x46\x31\x5d\x20\x74\x65\x78\x74\x2d\x5b\x23\x30\x30\x36\x38\x36\x42\x5d",desc:"\x50\x68\u1ee5\x20\x74\x72\xe1\x63\x68\x20\x74\x72\x75\x79\u1ec1\x6e\x20\x74\x68\xf4\x6e\x67\x2c\x20\x6e\x68\u1ead\x6e\x20\x64\x69\u1ec7\x6e\x20\x74\x68\u01b0\u01a1\x6e\x67\x20\x68\x69\u1ec7\x75\x20\x76\xe0\x20\x71\x75\x61\x6e\x20\x68\u1ec7\x20\x62\xe1\x6f\x20\x63\x68\xed\x20\x46\x33\x30\x4e\x2e",shortTag:"\x4d\x6b\x74\x67\x2c\x20\x50\x52",phone:formatPhone("\x30\x33\x33\x32\x37\x31\x34\x34\x31\x37")},{name:"\x41\x6e\x68\x20\x4e\x67\x75\x79\u1ec5\x6e\x20\x44\x75\x79\x20\x48\x69\u1ec3\x6e",tag:"\x4d\u1ea3\x6e\x67\x20\x4d\x61\x72\x6b\x65\x74\x69\x6e\x67\x2c\x20\x50\x52",tagColor:"\x62\x67\x2d\x5b\x23\x30\x30\x39\x37\x39\x43\x5d\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65",badgeColor:"\x62\x67\x2d\x5b\x23\x45\x30\x46\x32\x46\x31\x5d\x20\x74\x65\x78\x74\x2d\x5b\x23\x30\x30\x36\x38\x36\x42\x5d",desc:"\x50\x68\u1ee5\x20\x74\x72\xe1\x63\x68\x20\x74\x72\x75\x79\u1ec1\x6e\x20\x74\x68\xf4\x6e\x67\x20\x73\u1ed1\x20\x76\xe0\x20\u1ea5\x6e\x20\x70\x68\u1ea9\x6d\x20\x73\u1ef1\x20\x6b\x69\u1ec7\x6e\x20\x46\x33\x30\x4e\x2e",shortTag:"\x4d\x6b\x74\x67\x2c\x20\x50\x52",phone:formatPhone("\x30\x39\x37\x32\x39\x37\x33\x39\x39\x39")},{name:"\x43\x68\u1ecb\x20\x4e\x67\x75\x79\u1ec5\x6e\x20\x54\x68\u1ecb\x20\x4d\x69\x6e\x68\x20\x4e\x67\x75\x79\u1ec7\x74",tag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x50\x52\x20\x6e\u1ed9\x69\x20\x62\u1ed9",tagColor:"\x62\x67\x2d\x5b\x23\x39\x41\x36\x42\x31\x36\x5d\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65",badgeColor:"\x62\x67\x2d\x5b\x23\x46\x45\x46\x33\x43\x37\x5d\x20\x74\x65\x78\x74\x2d\x5b\x23\x39\x32\x34\x30\x30\x45\x5d",desc:"\x50\x68\u1ee5\x20\x74\x72\xe1\x63\x68\x20\x62\x69\xea\x6e\x20\x74\u1ead\x70\x20\x4b\u1ef7\x20\x79\u1ebf\x75\x20\x33\x30\x20\x6e\u0103\x6d\x20\x46\x41\x53\x54\x20\x76\xe0\x20\x74\x72\x75\x79\u1ec1\x6e\x20\x74\x68\xf4\x6e\x67\x20\x6e\u1ed9\x69\x20\x62\u1ed9\x20\x33\x20\x6d\x69\u1ec1\x6e\x2e",shortTag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x50\x52\x20\x6e\u1ed9\x69\x20\x62\u1ed9",phone:formatPhone("\x30\x39\x31\x32\x30\x30\x30\x31\x31\x34")},{name:"\x41\x6e\x68\x20\x4e\x67\x75\x79\u1ec5\x6e\x20\x54\x68\xe0\x6e\x68\x20\u0110\u1ed3\x6e\x67",tag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x4e\x67\x68\u1ec9\x20\x6d\xe1\x74\x2c\x20\x56\u0103\x6e\x20\x74\x68\u1ec3",tagColor:"\x62\x67\x2d\x5b\x23\x46\x46\x36\x42\x33\x35\x5d\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65",badgeColor:"\x62\x67\x2d\x5b\x23\x46\x46\x45\x44\x44\x35\x5d\x20\x74\x65\x78\x74\x2d\x5b\x23\x43\x32\x34\x31\x30\x43\x5d",desc:"\x50\x68\u1ee5\x20\x74\x72\xe1\x63\x68\x20\x6e\u1ed9\x69\x20\x64\x75\x6e\x67\x20\x6b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\u0111\x69\u1ec1\x75\x20\x70\x68\u1ed1\x69\x20\x68\u1ead\x75\x20\x63\u1ea7\x6e\x20\x6e\x67\x68\u1ec9\x20\x6d\xe1\x74\x20\x76\xe0\x20\x63\xe1\x63\x20\x67\x69\u1ea3\x69\x20\x76\u0103\x6e\x20\x74\x68\u1ec3\x2e",shortTag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x4e\x67\x68\u1ec9\x20\x6d\xe1\x74\x2c\x20\x56\u0103\x6e\x20\x74\x68\u1ec3",phone:formatPhone("\x30\x39\x30\x33\x34\x30\x30\x31\x33\x31")},{name:"\x41\x6e\x68\x20\x48\x6f\xe0\x6e\x67\x20\x4d\x69\x6e\x68\x20\x51\x75\x61\x6e\x67",tag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x4e\x67\x68\u1ec9\x20\x6d\xe1\x74\x2c\x20\x56\u0103\x6e\x20\x74\x68\u1ec3",tagColor:"\x62\x67\x2d\x5b\x23\x46\x46\x36\x42\x33\x35\x5d\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65",badgeColor:"\x62\x67\x2d\x5b\x23\x46\x46\x45\x44\x44\x35\x5d\x20\x74\x65\x78\x74\x2d\x5b\x23\x43\x32\x34\x31\x30\x43\x5d",desc:"\x50\x68\u1ee5\x20\x74\x72\xe1\x63\x68\x20\x74\u01b0\x20\x6c\x69\u1ec7\x75\x20\x6b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x68\xe0\x6e\x68\x20\x74\x72\xec\x6e\x68\x20\x6e\x67\x68\u1ec9\x20\x6d\xe1\x74\x20\x33\x20\x6d\x69\u1ec1\x6e\x20\x76\xe0\x20\x68\u1ed9\x69\x20\x74\x68\x61\x6f\x20\u2013\x20\x76\u0103\x6e\x20\x6e\x67\x68\u1ec7\x2e",shortTag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x4e\x67\x68\u1ec9\x20\x6d\xe1\x74\x2c\x20\x56\u0103\x6e\x20\x74\x68\u1ec3",phone:formatPhone("\x30\x39\x30\x33\x36\x36\x34\x38\x38\x36")},{name:"\x41\x6e\x68\x20\x42\xf9\x69\x20\x51\x75\x61\x6e\x67\x20\x54\x68\xe0\x6e\x68",tag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x4e\x67\x68\u1ec9\x20\x6d\xe1\x74\x2c\x20\x56\u0103\x6e\x20\x74\x68\u1ec3",tagColor:"\x62\x67\x2d\x5b\x23\x46\x46\x36\x42\x33\x35\x5d\x20\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65",badgeColor:"\x62\x67\x2d\x5b\x23\x46\x46\x45\x44\x44\x35\x5d\x20\x74\x65\x78\x74\x2d\x5b\x23\x43\x32\x34\x31\x30\x43\x5d",desc:"\x50\x68\u1ee5\x20\x74\x72\xe1\x63\x68\x20\x6e\u1ed9\x69\x20\x64\x75\x6e\x67\x20\x6b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x74\u1ed5\x20\x63\x68\u1ee9\x63\x20\x6e\x67\x68\u1ec9\x20\x6d\xe1\x74\x20\x76\xe0\x20\x70\x68\x6f\x6e\x67\x20\x74\x72\xe0\x6f\x20\x76\u0103\x6e\x20\x74\x68\u1ec3\x2e",shortTag:"\x4b\u1ef7\x20\x79\u1ebf\x75\x2c\x20\x4e\x67\x68\u1ec9\x20\x6d\xe1\x74\x2c\x20\x56\u0103\x6e\x20\x74\x68\u1ec3",phone:formatPhone("\x30\x39\x31\x33\x33\x39\x31\x34\x30\x33")}]};function renderBCD(){const a=document.getElementById("\x62\x63\x64\x2d\x6c\x65\x61\x64\x65\x72\x2d\x63\x61\x72\x64");if(a){const b=bcdData.leader;a.innerHTML=`
+    `;
+
+    if (restartTimer && reelPlaying) {
+        startReelCycle();
+    }
+}
+
+function stopReelTimers() {
+    if (reelIntervalId) {
+        clearTimeout(reelIntervalId);
+        reelIntervalId = null;
+    }
+    if (reelProgressRafId) {
+        cancelAnimationFrame(reelProgressRafId);
+        reelProgressRafId = null;
+    }
+}
+
+function startReelCycle() {
+    stopReelTimers();
+    if (!reelPlaying || reelList.length === 0) return;
+
+    reelSlideStartTime = performance.now();
+    const progEl = document.getElementById('welcome-reel-progress');
+
+    const stepProgress = (now) => {
+        if (!reelPlaying) return;
+        const elapsed = now - reelSlideStartTime;
+        const pct = Math.min(100, (elapsed / reelDurationMs) * 100);
+        if (progEl) progEl.style.width = `${pct}%`;
+        if (elapsed < reelDurationMs) {
+            reelProgressRafId = requestAnimationFrame(stepProgress);
+        }
+    };
+
+    if (progEl) progEl.style.width = '0%';
+    reelProgressRafId = requestAnimationFrame(stepProgress);
+
+    reelIntervalId = setTimeout(() => {
+        if (!reelPlaying) return;
+        reelIndex = (reelIndex + 1) % reelList.length;
+        renderCurrentReelSlide(true);
+    }, reelDurationMs);
+}
+
+function toggleReelPlayPause() {
+    reelPlaying = !reelPlaying;
+    const btn = document.getElementById('btn-reel-toggle');
+    if (btn) {
+        btn.textContent = reelPlaying ? '⏸ Tạm dừng' : '▶ Tiếp tục chạy';
+    }
+    if (reelPlaying) {
+        startReelCycle();
+        startReelMusic();
+    } else {
+        stopReelTimers();
+        stopReelMusic();
+    }
+}
+
+function nextReelSlide() {
+    if (reelList.length === 0) return;
+    reelIndex = (reelIndex + 1) % reelList.length;
+    renderCurrentReelSlide(true);
+}
+
+function prevReelSlide() {
+    if (reelList.length === 0) return;
+    reelIndex = (reelIndex - 1 + reelList.length) % reelList.length;
+    renderCurrentReelSlide(true);
+}
+
+function changeReelSpeed(msVal) {
+    reelDurationMs = Number(msVal) || 3500;
+    if (reelPlaying) startReelCycle();
+}
+
+function openWelcomeReelModal() {
+    reelBranchFilter = 'ALL';
+    reelIndex = 0;
+    reelPlaying = true;
+    const toggleBtn = document.getElementById('btn-reel-toggle');
+    if (toggleBtn) toggleBtn.textContent = '⏸ Tạm dừng';
+
+    document.getElementById('welcome-reel-modal')?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    setReelBranch('ALL');
+    updateReelMusicUI();
+    startReelMusic();
+    enterReelFullscreen();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeWelcomeReelModal() {
+    reelPlaying = false;
+    stopReelTimers();
+    stopReelMusic();
+    if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+    }
+    document.getElementById('welcome-reel-modal')?.classList.add('hidden');
+    document.body.style.overflow = '';
+    syncReelFullscreenLabel();
+}
+
+// ==================== 13. COUNTDOWN, LỊCH TRÌNH, ẤN PHẨM & LIGHTBOX ====================
+const eventTargetDate = new Date('2027-07-10T08:00:00+07:00');
+function updateCountdown() {
+    const distance = eventTargetDate.getTime() - Date.now();
+    if (distance <= 0) return;
+    document.getElementById('cd-days').textContent = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+    document.getElementById('cd-minutes').textContent = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+    document.getElementById('cd-seconds').textContent = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function selectDetailedDay(dayNum) {
+    currentDetailedDay = dayNum;
+    document.querySelectorAll('.dp-day-tab').forEach(tab => {
+        tab.classList.remove('bg-[#00979C]', 'text-white', 'shadow-sm');
+        tab.classList.add('bg-transparent', 'hover:bg-[#FAF9F6]', 'text-[#2D3748]');
+        const titleSpan = tab.querySelector('span:first-child');
+        const subSpan = tab.querySelector('span:last-child');
+        if (titleSpan) { titleSpan.classList.remove('text-white'); titleSpan.classList.add('text-[#2D3748]'); }
+        if (subSpan) { subSpan.classList.remove('text-white/90'); subSpan.classList.add('text-[#64748B]'); }
+    });
+
+    const activeTab = document.getElementById(`dp-tab-${dayNum}`);
+    if (activeTab) {
+        activeTab.classList.remove('bg-transparent', 'hover:bg-[#FAF9F6]', 'text-[#2D3748]');
+        activeTab.classList.add('bg-[#00979C]', 'text-white', 'shadow-sm');
+        const titleSpan = activeTab.querySelector('span:first-child');
+        const subSpan = activeTab.querySelector('span:last-child');
+        if (titleSpan) { titleSpan.classList.remove('text-[#2D3748]'); titleSpan.classList.add('text-white'); }
+        if (subSpan) { subSpan.classList.remove('text-[#64748B]'); subSpan.classList.add('text-white/90'); }
+    }
+
+    document.querySelectorAll('.dp-day-section').forEach(sec => sec.classList.add('hidden'));
+    const activeSec = document.getElementById(`dp-day-panel-${dayNum}`);
+    if (activeSec) activeSec.classList.remove('hidden');
+}
+
+function downloadICS() {
+    const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//FAST Software//FAST 30 Nam//VI',
+        'BEGIN:VEVENT',
+        'UID:fast30-flc-quangbinh-4n3d-2027@fast.com.vn',
+        'DTSTAMP:20261126T080000Z',
+        'DTSTART:20270710T010000Z',
+        'DTEND:20270713T100000Z',
+        'SUMMARY:FAST 30 Năm (1997–2027) — FLC Quang Binh Beach & Golf Resort (4N3Đ)',
+        'LOCATION:FLC Quang Binh Beach & Golf Resort, Hải Ninh, Quảng Ninh, Quảng Bình',
+        'END:VEVENT',
+        'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'FAST-30-Nam-FLC-Quang-Binh-4N3D-2027.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Đã tải lịch sự kiện về thiết bị!');
+}
+
+const mockupDetails = {
+    polo: { title: 'Áo Polo Đồng Phục FAST 30 Năm', desc: 'Áo polo xanh Teal thêu logo FAST 30 nền trắng viền vàng tại ngực trái.', specs: ['<strong>Chất liệu:</strong> Cá sấu thoáng mát', '<strong>Kích cỡ:</strong> S – 3XL'] },
+    badge: { title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh cá nhân tích hợp mã QR hỗ trợ check-in và kết nối.', specs: ['<strong>Kích thước:</strong> 9cm x 12cm'] },
+    stage: { title: 'Backdrop Sân Khấu Chính Gala Dinner', desc: 'Màn hình LED trung tâm tại đêm Gala kỷ niệm 30 năm.', specs: ['<strong>Thời gian:</strong> 18:00 ngày 12/07/2027'] },
+    flag: { title: 'Banner & Cờ Phướn Đón Khách', desc: 'Hệ thống cờ phướn và standee chào đón các đoàn 3 miền.', specs: ['<strong>Kích thước cờ:</strong> 0.8m x 2.2m'] }
+};
+
+function openMockupModal(key) {
+    const info = mockupDetails[key];
+    if (!info) return;
+    document.getElementById('mockup-modal-title').textContent = info.title;
+    document.getElementById('mockup-modal-desc').textContent = info.desc;
+    document.getElementById('mockup-modal-specs').innerHTML = info.specs.map(s => `<p>• ${s}</p>`).join('');
+    document.getElementById('mockup-modal').classList.remove('hidden');
+}
+
+function closeMockupModal() {
+    document.getElementById('mockup-modal').classList.add('hidden');
+}
+
+const resortGallery = [
+    { src: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1600&q=85', title: 'Hồ bơi ngoài trời & Vườn nhiệt đới', desc: 'Không gian nghỉ dưỡng và thư giãn tại FLC Quảng Bình.' },
+    { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85', title: 'Bãi biển cát trắng mịn', desc: 'Địa điểm Team Building & giao lưu.' },
+    { src: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85', title: 'Hệ thống Villa & Phòng nghỉ', desc: 'Lưu trú tiện nghi cho toàn thể CBNV.' },
+    { src: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=85', title: 'Trung tâm Hội nghị & Gala Dinner', desc: 'Sảnh tổ chức sự kiện chính.' }
+];
+
+const mockupGallery = [
+    { key: 'polo', src: 'polo-30.png', title: 'Áo Polo Đồng Phục FAST 30 Năm', desc: 'Áo polo xanh Teal (#00979C) phối viền cam (#FF6B35), logo FAST 30 Năm thêu ngực trái.' },
+    { key: 'badge', src: 'badge-30.png', title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh FAST 30 Năm tông Teal – Vàng kim kèm ảnh chân dung và mã QR.' },
+    { key: 'stage', src: 'stage-30.png', title: 'Backdrop Sân Khấu Chính Gala Dinner', desc: 'Màn hình LED sân khấu Gala với logo FAST 30 Năm và thông điệp "Am hiểu nghiệp vụ, Tận tâm đồng hành".' },
+    { key: 'flag', src: 'flag-30.png', title: 'Banner & Cờ Phướn Đón Khách', desc: 'Hệ thống cờ phướn và standee chào đón các đoàn 3 miền tại Quảng Bình.' }
+];
+
+let activeLightboxItems = resortGallery;
+let currentLightboxIndex = 0;
+let isLightboxZoomed = false;
+
+function resetLightboxZoom() {
+    isLightboxZoomed = false;
+    const img = document.getElementById('lightbox-img');
+    const label = document.getElementById('lightbox-zoom-label');
+    if (img) img.style.transform = 'scale(1)';
+    if (label) label.textContent = 'Phóng to 1.8x';
+}
+
+function toggleLightboxZoom() {
+    const img = document.getElementById('lightbox-img');
+    const label = document.getElementById('lightbox-zoom-label');
+    if (!img) return;
+    isLightboxZoomed = !isLightboxZoomed;
+    img.style.transform = isLightboxZoomed ? 'scale(1.8)' : 'scale(1)';
+    if (label) label.textContent = isLightboxZoomed ? 'Thu nhỏ 1.0x' : 'Phóng to 1.8x';
+}
+
+function renderLightboxSlide() {
+    const item = activeLightboxItems[currentLightboxIndex];
+    if (!item) return;
+    resetLightboxZoom();
+    document.getElementById('lightbox-img').src = item.src;
+    document.getElementById('lightbox-title').textContent = item.title;
+    document.getElementById('lightbox-desc').textContent = item.desc;
+    document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${activeLightboxItems.length}`;
+}
+
+function openResortLightbox(index) {
+    activeLightboxItems = resortGallery;
+    currentLightboxIndex = index || 0;
+    renderLightboxSlide();
+    document.getElementById('resort-lightbox').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function openMockupLightbox(key) {
+    activeLightboxItems = mockupGallery;
+    const foundIdx = mockupGallery.findIndex(m => m.key === key);
+    currentLightboxIndex = foundIdx >= 0 ? foundIdx : 0;
+    renderLightboxSlide();
+    document.getElementById('resort-lightbox').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function changeLightboxSlide(step) {
+    currentLightboxIndex = (currentLightboxIndex + step + activeLightboxItems.length) % activeLightboxItems.length;
+    renderLightboxSlide();
+}
+
+function closeResortLightbox() {
+    resetLightboxZoom();
+    document.getElementById('resort-lightbox').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
+// ==================== 14. BAN CHỈ ĐẠO F30N ====================
+function formatPhone(rawPhone) {
+    const clean = String(rawPhone || '').replace(/\D/g, '');
+    const formatted = clean.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
+    return { raw: clean, formatted };
+}
+
+const bcdData = {
+    leader: { badge: "TRƯỞNG BAN CHỈ ĐẠO F30N", name: "Anh Phan Quốc Khánh", desc: "Trưởng ban · Chỉ đạo chung toàn bộ chuỗi hoạt động Kỷ niệm 30 năm FAST", phone: formatPhone("0903406696") },
+    deputies: [
+        { role: "PHÓ BAN", name: "Anh Phạm Ngọc Hùng", sub: "Phó Ban Chỉ Đạo F30N", phone: formatPhone("0913057969") },
+        { role: "PHÓ BAN", name: "Anh Lê Khắc Bình", sub: "Phó Ban Chỉ Đạo F30N", phone: formatPhone("0903432001") },
+        { role: "PHÓ BAN", name: "Chị Ninh Thị Tố Uyên", sub: "Phó Ban Chỉ Đạo F30N", phone: formatPhone("0989006042") }
+    ],
+    members: [
+        { name: "Chị Nguyễn Thị Mỹ Hồng", tag: "Mảng Marketing, PR", tagColor: "bg-[#00979C] text-white", badgeColor: "bg-[#E0F2F1] text-[#00686B]", desc: "Phụ trách truyền thông, nhận diện thương hiệu và quan hệ báo chí F30N.", shortTag: "Mktg, PR", phone: formatPhone("0332714417") },
+        { name: "Anh Nguyễn Duy Hiển", tag: "Mảng Marketing, PR", tagColor: "bg-[#00979C] text-white", badgeColor: "bg-[#E0F2F1] text-[#00686B]", desc: "Phụ trách truyền thông số và ấn phẩm sự kiện F30N.", shortTag: "Mktg, PR", phone: formatPhone("0972973999") },
+        { name: "Chị Nguyễn Thị Minh Nguyệt", tag: "Kỷ yếu, PR nội bộ", tagColor: "bg-[#9A6B16] text-white", badgeColor: "bg-[#FEF3C7] text-[#92400E]", desc: "Phụ trách biên tập Kỷ yếu 30 năm FAST và truyền thông nội bộ 3 miền.", shortTag: "Kỷ yếu, PR nội bộ", phone: formatPhone("0912000114") },
+        { name: "Anh Nguyễn Thành Đồng", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-[#FF6B35] text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách nội dung kỷ yếu, điều phối hậu cần nghỉ mát và các giải văn thể.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0903400131") },
+        { name: "Anh Hoàng Minh Quang", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-[#FF6B35] text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách tư liệu kỷ yếu, hành trình nghỉ mát 3 miền và hội thao – văn nghệ.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0903664886") },
+        { name: "Anh Bùi Quang Thành", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-[#FF6B35] text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách nội dung kỷ yếu, tổ chức nghỉ mát và phong trào văn thể.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0913391403") }
+    ]
+};
+
+function renderBCD() {
+    const leaderEl = document.getElementById("bcd-leader-card");
+    if (leaderEl) {
+        const l = bcdData.leader;
+        leaderEl.innerHTML = `
             <div class="bg-gradient-to-br from-[#00686B] via-[#00898E] to-[#00979C] text-white rounded-2xl p-6 shadow-md border border-[#E5C158]/50 space-y-4">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-[#E5C158]/60 text-[#FDE047] text-[11px] font-bold tracking-wider uppercase">${b.badge}</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-[#E5C158]/60 text-[#FDE047] text-[11px] font-bold tracking-wider uppercase">${l.badge}</span>
                 <div>
-                    <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">${b.name}</h3>
-                    <p class="text-teal-50 text-sm mt-1.5 leading-relaxed">${b.desc}</p>
+                    <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">${l.name}</h3>
+                    <p class="text-teal-50 text-sm mt-1.5 leading-relaxed">${l.desc}</p>
                 </div>
                 <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
-                    <a href="tel:${b.phone.raw}" class="text-sm font-bold text-[#FDE047] hover:underline">${b.phone.formatted}</a>
-                    <a href="https://zalo.me/${b.phone.raw}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#0068FF] text-white text-xs font-bold">Zalo</a>
+                    <a href="tel:${l.phone.raw}" class="text-sm font-bold text-[#FDE047] hover:underline">${l.phone.formatted}</a>
+                    <a href="https://zalo.me/${l.phone.raw}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#0068FF] text-white text-xs font-bold">Zalo</a>
                 </div>
             </div>
-        `;}const b=document.getElementById("\x62\x63\x64\x2d\x64\x65\x70\x75\x74\x69\x65\x73\x2d\x67\x72\x69\x64");if(b){b.innerHTML=bcdData.deputies.map(a=>`
+        `;
+    }
+
+    const depEl = document.getElementById("bcd-deputies-grid");
+    if (depEl) {
+        depEl.innerHTML = bcdData.deputies.map(d => `
             <div class="bg-white rounded-2xl p-4 border border-[#E2E8F0] shadow-xs flex flex-col justify-between space-y-3">
                 <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E0F2F1] text-[#00686B] text-[10px] font-extrabold uppercase">${a.role}</span>
-                    <h4 class="font-extrabold text-[#1E293B] text-base mt-1">${a.name}</h4>
-                    <p class="text-xs text-[#64748B]">${a.sub}</p>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E0F2F1] text-[#00686B] text-[10px] font-extrabold uppercase">${d.role}</span>
+                    <h4 class="font-extrabold text-[#1E293B] text-base mt-1">${d.name}</h4>
+                    <p class="text-xs text-[#64748B]">${d.sub}</p>
                 </div>
                 <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-                    <a href="tel:${a.phone.raw}" class="text-xs font-bold text-[#00686B]">${a.phone.formatted}</a>
-                    <a href="https://zalo.me/${a.phone.raw}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#0068FF] text-white text-[11px] font-bold">Zalo</a>
+                    <a href="tel:${d.phone.raw}" class="text-xs font-bold text-[#00686B]">${d.phone.formatted}</a>
+                    <a href="https://zalo.me/${d.phone.raw}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#0068FF] text-white text-[11px] font-bold">Zalo</a>
                 </div>
             </div>
-        `).join("");}const c=document.getElementById("\x62\x63\x64\x2d\x6d\x65\x6d\x62\x65\x72\x73\x2d\x67\x72\x69\x64");if(c){c.innerHTML=bcdData.members.map(a=>`
+        `).join("");
+    }
+
+    const memEl = document.getElementById("bcd-members-grid");
+    if (memEl) {
+        memEl.innerHTML = bcdData.members.map(m => `
             <div class="bg-white rounded-2xl p-6 border border-[#E2E8F0] shadow-xs flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${a.badgeColor}">THÀNH VIÊN BCĐ</span>
-                        <span class="px-3 py-1 rounded-full text-[11px] font-bold ${a.tagColor}">${a.tag}</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${m.badgeColor}">THÀNH VIÊN BCĐ</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold ${m.tagColor}">${m.tag}</span>
                     </div>
-                    <h4 class="text-lg font-extrabold text-[#00686B]">${a.name}</h4>
-                    <p class="text-sm text-[#475569] leading-relaxed">${a.desc}</p>
+                    <h4 class="text-lg font-extrabold text-[#00686B]">${m.name}</h4>
+                    <p class="text-sm text-[#475569] leading-relaxed">${m.desc}</p>
                 </div>
                 <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between bg-[#F8FAFC] px-3 py-2 rounded-xl">
-                    <span class="text-xs font-extrabold text-[#00686B]">${a.phone.formatted}</span>
-                    <a href="https://zalo.me/${a.phone.raw}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1 rounded-full bg-[#0068FF] text-white text-xs font-bold">Zalo</a>
+                    <span class="text-xs font-extrabold text-[#00686B]">${m.phone.formatted}</span>
+                    <a href="https://zalo.me/${m.phone.raw}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1 rounded-full bg-[#0068FF] text-white text-xs font-bold">Zalo</a>
                 </div>
             </div>
-        `).join("");}}function setDrawGroup(b,a){currentDrawGroup='\x61\x6c\x6c';document.querySelectorAll('\x2e\x64\x72\x61\x77\x2d\x66\x69\x6c\x74\x65\x72\x2d\x62\x74\x6e').forEach(a=>{a.classList.remove('\x62\x67\x2d\x77\x68\x69\x74\x65','\x74\x65\x78\x74\x2d\x5b\x23\x30\x30\x36\x38\x36\x42\x5d','\x73\x68\x61\x64\x6f\x77\x2d\x73\x6d');a.classList.add('\x62\x67\x2d\x77\x68\x69\x74\x65\x2f\x31\x35','\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65');});if(a){a.classList.remove('\x62\x67\x2d\x77\x68\x69\x74\x65\x2f\x31\x35','\x74\x65\x78\x74\x2d\x77\x68\x69\x74\x65');a.classList.add('\x62\x67\x2d\x77\x68\x69\x74\x65','\x74\x65\x78\x74\x2d\x5b\x23\x30\x30\x36\x38\x36\x42\x5d','\x73\x68\x61\x64\x6f\x77\x2d\x73\x6d');}}function selectPrizeCard(b){if(isDrawing)return;currentPrize=b;document.querySelectorAll('\x2e\x70\x72\x69\x7a\x65\x2d\x63\x61\x72\x64').forEach(a=>{a.classList.remove('\x72\x69\x6e\x67\x2d\x34','\x72\x69\x6e\x67\x2d\x5b\x23\x46\x44\x45\x30\x34\x37\x5d','\x73\x63\x61\x6c\x65\x2d\x31\x30\x35','\x73\x68\x61\x64\x6f\x77\x2d\x32\x78\x6c','\x62\x6f\x72\x64\x65\x72\x2d\x77\x68\x69\x74\x65');a.classList.add('\x62\x6f\x72\x64\x65\x72\x2d\x77\x68\x69\x74\x65\x2f\x31\x35');});const a=document.getElementById(`prize-card-${b}`);if(a){a.classList.remove('\x62\x6f\x72\x64\x65\x72\x2d\x77\x68\x69\x74\x65\x2f\x31\x35');a.classList.add('\x72\x69\x6e\x67\x2d\x34','\x72\x69\x6e\x67\x2d\x5b\x23\x46\x44\x45\x30\x34\x37\x5d','\x73\x63\x61\x6c\x65\x2d\x31\x30\x35','\x73\x68\x61\x64\x6f\x77\x2d\x32\x78\x6c','\x62\x6f\x72\x64\x65\x72\x2d\x77\x68\x69\x74\x65');}}function renderLuckyDrawCardInSlot(b,c,d,e=false){const a=document.getElementById('\x64\x72\x61\x77\x2d\x77\x69\x6e\x6e\x65\x72\x2d\x63\x61\x72\x64\x2d\x73\x6c\x6f\x74');if(!a)return;a.innerHTML=buildLuckyDrawCardHtml(b,c,d,e);}function startLuckyDraw(){if(isDrawing)return;if(!requireAdminAuth('\x71\x75\x61\x79\x20\x73\u1ed1\x20\x4c\x75\x63\x6b\x79\x20\x44\x72\x61\x77'))return;const d=prizeCounts[currentPrize]||0;const a=prizeConfig[currentPrize].max;if(d>=a){alert(`${currentPrize} đã quay đủ số lượng (${a}/${a} suất)!`);return;}const b=allDelegatesData.filter(a=>{if(winningHistory.some(b=>b.code===a.code))return false;const b=getMemberBranch(a);if(currentDrawGroup==='\x61\x6c\x6c')return true;if(currentDrawGroup==='\x66\x68\x6e')return b==='\x46\x48\x4e';if(currentDrawGroup==='\x66\x64\x6e')return b==='\x46\x44\x4e';if(currentDrawGroup==='\x66\x73\x67')return b==='\x46\x53\x47';if(currentDrawGroup==='\x6b\x68\x61\x63\x68')return(a.group||'').toLowerCase().includes('\x6b\x68\xe1\x63\x68')||(a.group||'').toLowerCase().includes('\u0111\u1ed1\x69\x20\x74\xe1\x63');return true;});if(b.length===0){alert("\x4b\x68\xf4\x6e\x67\x20\x63\xf2\x6e\x20\u0111\u1ea1\x69\x20\x62\x69\u1ec3\x75\x20\x68\u1ee3\x70\x20\x6c\u1ec7\x20\x63\x68\u01b0\x61\x20\x74\x72\xfa\x6e\x67\x20\x67\x69\u1ea3\x69\x20\x74\x72\x6f\x6e\x67\x20\x6e\x68\xf3\x6d\x20\x6e\xe0\x79\x21");return;}isDrawing=true;const c=document.getElementById('\x62\x74\x6e\x2d\x73\x74\x61\x72\x74\x2d\x64\x72\x61\x77');if(c)c.disabled=true;let e=0;const f=d+1;const g=setInterval(()=>{const h=b[Math.floor(Math.random()*b.length)];renderLuckyDrawCardInSlot(h,currentPrize,`Suất ${f}/${a}`,false);e++;if(e>25){clearInterval(g);const e=b[Math.floor(Math.random()*b.length)];const f=d+1;const h={code:e.code||'',name:e.name||'',group:e.group||'',company:e.company||'',role:e.role||'',branch:getMemberBranch(e),avatar:e.avatar||null,prizeWon:currentPrize,slotNumber:f,quota:a,drawnBy:auth.currentUser?.email||'',drawnAt:firebase.database.ServerValue.TIMESTAMP};db.ref('\x6c\x75\x63\x6b\x79\x44\x72\x61\x77\x57\x69\x6e\x6e\x65\x72\x73').push(h).then(()=>{renderLuckyDrawCardInSlot(e,currentPrize,`Suất ${f}/${a}`,true);showToast(`Chúc mừng ${e.name} trúng ${currentPrize}!`);}).catch((b)=>{console.error("\x4c\u1ed7\x69\x20\x6c\u01b0\x75\x20\x6b\u1ebf\x74\x20\x71\x75\u1ea3\x20\x4c\x75\x63\x6b\x79\x20\x44\x72\x61\x77\x3a",b);prizeCounts[currentPrize]=f;winningHistory.unshift({...e,prizeWon:currentPrize,slotNumber:f,quota:a});renderLuckyDrawCardInSlot(e,currentPrize,`Suất ${f}/${a}`,true);updatePrizeCardsUI();updateWinnerHistoryUI();}).finally(()=>{isDrawing=false;if(c)c.disabled=false;});}},85);}async function deleteLuckyDrawWinner(b){if(isDrawing)return;if(!requireAdminAuth('\x78\xf3\x61\x20\x6b\u1ebf\x74\x20\x71\x75\u1ea3\x20\x71\x75\x61\x79\x20\x74\x68\u01b0\u1edf\x6e\x67'))return;const a=winningHistory.find(a=>(a.firebaseKey&&a.firebaseKey===b)||(a.id&&a.id===b)||(a.code&&a.code===b));if(!a){showToast("\x4b\x68\xf4\x6e\x67\x20\x74\xec\x6d\x20\x74\x68\u1ea5\x79\x20\x6b\u1ebf\x74\x20\x71\x75\u1ea3\x20\x74\x72\xfa\x6e\x67\x20\x67\x69\u1ea3\x69\x20\x63\u1ea7\x6e\x20\x78\xf3\x61\x2e");return;}const c=confirm(`Xóa riêng kết quả trúng ${a.prizeWon||'\x67\x69\u1ea3\x69\x20\x74\x68\u01b0\u1edf\x6e\x67'} của "${a.name||a.code}"? (Danh sách đại biểu vẫn được giữ nguyên)`);if(!c)return;try{if(a.firebaseKey){await db.ref('\x6c\x75\x63\x6b\x79\x44\x72\x61\x77\x57\x69\x6e\x6e\x65\x72\x73\x2f'+a.firebaseKey).remove();}else{winningHistory=winningHistory.filter(b=>b!==a);const b={'\x47\x69\u1ea3\x69\x20\x42\u1ea3\x79':0,'\x47\x69\u1ea3\x69\x20\x53\xe1\x75':0,'\x47\x69\u1ea3\x69\x20\x4e\u0103\x6d':0,'\x47\x69\u1ea3\x69\x20\x54\u01b0':0,'\x47\x69\u1ea3\x69\x20\x42\x61':0,'\x47\x69\u1ea3\x69\x20\x4e\x68\xec':0,'\x47\x69\u1ea3\x69\x20\x4e\x68\u1ea5\x74':0};winningHistory.forEach(a=>{if(a.prizeWon&&Object.prototype.hasOwnProperty.call(b,a.prizeWon)){b[a.prizeWon]++;}});prizeCounts=b;updatePrizeCardsUI();updateWinnerHistoryUI();}showToast(`Đã xóa kết quả của ${a.name||a.code} (${a.prizeWon||''}).`);}catch(a){console.error("\x4c\u1ed7\x69\x20\x78\xf3\x61\x20\x6b\u1ebf\x74\x20\x71\x75\u1ea3\x20\x71\x75\x61\x79\x20\x74\x68\u01b0\u1edf\x6e\x67\x3a",a);alert("\x4b\x68\xf4\x6e\x67\x20\x74\x68\u1ec3\x20\x78\xf3\x61\x20\x6b\u1ebf\x74\x20\x71\x75\u1ea3\x20\x6e\xe0\x79\x2e\x20\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6b\x69\u1ec3\x6d\x20\x74\x72\x61\x20\x71\x75\x79\u1ec1\x6e\x20\x42\x54\x43\x20\x76\xe0\x20\x46\x69\x72\x65\x62\x61\x73\x65\x20\x52\x75\x6c\x65\x73\x2e");}}function updatePrizeCardsUI(){let a=0;Object.keys(prizeConfig).forEach(b=>{const c=prizeCounts[b]||0;a+=c;const d=document.getElementById(`prize-card-${b}`);if(d){const a=d.querySelector('\x2e\x64\x72\x61\x77\x6e\x2d\x63\x6f\x75\x6e\x74');if(a)a.textContent=c;}});const b=document.getElementById('\x74\x6f\x74\x61\x6c\x2d\x64\x72\x61\x77\x6e\x2d\x63\x6f\x75\x6e\x74\x65\x72');if(b)b.textContent=`Đã trao: ${a} / 28 giải`;}function updateWinnerHistoryUI(){let a=0;Object.keys(prizeConfig).forEach(c=>{const b=winningHistory.filter(a=>a.prizeWon===c);a+=b.length;const d=document.getElementById(`history-card-${c}`);if(!d)return;const e=d.querySelector('\x2e\x73\x6c\x6f\x74\x2d\x62\x61\x64\x67\x65');const f=d.querySelector('\x2e\x77\x69\x6e\x6e\x65\x72\x73\x2d\x6c\x69\x73\x74\x2d\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72');if(e)e.textContent=`${b.length}/${prizeConfig[c].max} suất`;if(f){f.innerHTML=b.length===0?`<div class="text-xs text-teal-100/70 italic text-center py-4">Chưa có người trúng</div>`:b.map(a=>{const b=escapeHTML(a.firebaseKey||a.id||a.code||'');const c=isAdminLoggedIn?`<button type="button" onclick="event.stopPropagation(); deleteLuckyDrawWinner('${b}')" title="Xóa riêng kết quả này" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-rose-600 text-white/80 hover:text-white text-xs font-bold shrink-0 transition">✕</button>`:'';return`
-                        <div onclick="openDelegateCardModal('${escapeHTML(a.code||a.id||'')}')" class="cursor-pointer p-2.5 rounded-2xl bg-[#00282A]/75 hover:bg-[#00282A] border border-[#FDE047]/35 flex items-center justify-between gap-2 text-xs transition">
+        `).join("");
+    }
+}
+
+// ==================== 15. LUCKY DRAW (HIỂN THỊ THẺ CBNV + XÓA RIÊNG TỪNG KẾT QUẢ + AUTH) ====================
+function setDrawGroup(groupKey, btnEl) {
+    currentDrawGroup = groupKey || 'all';
+    document.querySelectorAll('.draw-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-[#00686B]', 'shadow-sm');
+        btn.classList.add('bg-white/15', 'text-white');
+    });
+    if (btnEl) {
+        btnEl.classList.remove('bg-white/15', 'text-white');
+        btnEl.classList.add('bg-white', 'text-[#00686B]', 'shadow-sm');
+    }
+}
+
+function selectPrizeCard(prizeName) {
+    if (isDrawing) return;
+    currentPrize = prizeName;
+    document.querySelectorAll('.prize-card').forEach(card => {
+        card.classList.remove('ring-4', 'ring-[#FDE047]', 'scale-105', 'shadow-2xl', 'border-white');
+        card.classList.add('border-white/15');
+    });
+    const activeCard = document.getElementById(`prize-card-${prizeName}`);
+    if (activeCard) {
+        activeCard.classList.remove('border-white/15');
+        activeCard.classList.add('ring-4', 'ring-[#FDE047]', 'scale-105', 'shadow-2xl', 'border-white');
+    }
+}
+
+function renderLuckyDrawCardInSlot(person, prizeName, slotText, isWinner = false) {
+    const slot = document.getElementById('draw-winner-card-slot');
+    if (!slot) return;
+    slot.innerHTML = buildLuckyDrawCardHtml(person, prizeName, slotText, isWinner);
+}
+
+function startLuckyDraw() {
+    if (isDrawing) return;
+    if (!requireAdminAuth('quay số Lucky Draw')) return;
+
+    const currentDrawn = prizeCounts[currentPrize] || 0;
+    const maxAllowed = prizeConfig[currentPrize].max;
+
+    if (currentDrawn >= maxAllowed) {
+        alert(`${currentPrize} đã quay đủ số lượng (${maxAllowed}/${maxAllowed} suất)!`);
+        return;
+    }
+
+    const eligibleList = allDelegatesData.filter(item => {
+        if (winningHistory.some(w => w.code === item.code)) return false;
+        const branch = getMemberBranch(item);
+        if (currentDrawGroup === 'all') return true;
+        if (currentDrawGroup === 'fhn') return branch === 'FHN';
+        if (currentDrawGroup === 'fdn') return branch === 'FDN';
+        if (currentDrawGroup === 'fsg') return branch === 'FSG';
+        if (currentDrawGroup === 'khach') return (item.group || '').toLowerCase().includes('khách') || (item.group || '').toLowerCase().includes('đối tác');
+        return true;
+    });
+
+    if (eligibleList.length === 0) {
+        alert("Không còn đại biểu hợp lệ chưa trúng giải trong nhóm này!");
+        return;
+    }
+
+    isDrawing = true;
+    const btnStart = document.getElementById('btn-start-draw');
+    if (btnStart) btnStart.disabled = true;
+
+    let counter = 0;
+    const nextSlotNumber = currentDrawn + 1;
+
+    const interval = setInterval(() => {
+        const rand = eligibleList[Math.floor(Math.random() * eligibleList.length)];
+        renderLuckyDrawCardInSlot(
+            rand,
+            currentPrize,
+            `Suất ${nextSlotNumber}/${maxAllowed}`,
+            false
+        );
+        counter++;
+        if (counter > 25) {
+            clearInterval(interval);
+            const winner = eligibleList[Math.floor(Math.random() * eligibleList.length)];
+            const slotNum = currentDrawn + 1;
+
+            const wonRecord = {
+                code: winner.code || '',
+                name: winner.name || '',
+                group: winner.group || '',
+                company: winner.company || '',
+                role: winner.role || '',
+                branch: getMemberBranch(winner),
+                avatar: winner.avatar || null,
+                prizeWon: currentPrize,
+                slotNumber: slotNum,
+                quota: maxAllowed,
+                drawnBy: auth.currentUser?.email || '',
+                drawnAt: firebase.database.ServerValue.TIMESTAMP
+            };
+
+            db.ref('luckyDrawWinners').push(wonRecord)
+                .then(() => {
+                    renderLuckyDrawCardInSlot(
+                        winner,
+                        currentPrize,
+                        `Suất ${slotNum}/${maxAllowed}`,
+                        true
+                    );
+                    showToast(`Chúc mừng ${winner.name} trúng ${currentPrize}!`);
+                })
+                .catch((err) => {
+                    console.error("Lỗi lưu kết quả Lucky Draw:", err);
+                    prizeCounts[currentPrize] = slotNum;
+                    winningHistory.unshift({ ...winner, prizeWon: currentPrize, slotNumber: slotNum, quota: maxAllowed });
+                    renderLuckyDrawCardInSlot(winner, currentPrize, `Suất ${slotNum}/${maxAllowed}`, true);
+                    updatePrizeCardsUI();
+                    updateWinnerHistoryUI();
+                })
+                .finally(() => {
+                    isDrawing = false;
+                    if (btnStart) btnStart.disabled = false;
+                });
+        }
+    }, 85);
+}
+
+async function deleteLuckyDrawWinner(identifier) {
+    if (isDrawing) return;
+    if (!requireAdminAuth('xóa kết quả quay thưởng')) return;
+
+    const target = winningHistory.find(
+        w => (w.firebaseKey && w.firebaseKey === identifier) ||
+             (w.id && w.id === identifier) ||
+             (w.code && w.code === identifier)
+    );
+    if (!target) {
+        showToast("Không tìm thấy kết quả trúng giải cần xóa.");
+        return;
+    }
+
+    const ok = confirm(
+        `Xóa riêng kết quả trúng ${target.prizeWon || 'giải thưởng'} của "${target.name || target.code}"? (Danh sách đại biểu vẫn được giữ nguyên)`
+    );
+    if (!ok) return;
+
+    try {
+        if (target.firebaseKey) {
+            await db.ref('luckyDrawWinners/' + target.firebaseKey).remove();
+        } else {
+            winningHistory = winningHistory.filter(w => w !== target);
+            const counts = {
+                'Giải Bảy': 0, 'Giải Sáu': 0, 'Giải Năm': 0,
+                'Giải Tư': 0, 'Giải Ba': 0, 'Giải Nhì': 0, 'Giải Nhất': 0
+            };
+            winningHistory.forEach(w => {
+                if (w.prizeWon && Object.prototype.hasOwnProperty.call(counts, w.prizeWon)) {
+                    counts[w.prizeWon]++;
+                }
+            });
+            prizeCounts = counts;
+            updatePrizeCardsUI();
+            updateWinnerHistoryUI();
+        }
+        showToast(`Đã xóa kết quả của ${target.name || target.code} (${target.prizeWon || ''}).`);
+    } catch (err) {
+        console.error("Lỗi xóa kết quả quay thưởng:", err);
+        alert("Không thể xóa kết quả này. Vui lòng kiểm tra quyền BTC và Firebase Rules.");
+    }
+}
+
+function updatePrizeCardsUI() {
+    let total = 0;
+    Object.keys(prizeConfig).forEach(prize => {
+        const count = prizeCounts[prize] || 0;
+        total += count;
+        const card = document.getElementById(`prize-card-${prize}`);
+        if (card) {
+            const span = card.querySelector('.drawn-count');
+            if (span) span.textContent = count;
+        }
+    });
+    const totalEl = document.getElementById('total-drawn-counter');
+    if (totalEl) totalEl.textContent = `Đã trao: ${total} / 28 giải`;
+}
+
+function updateWinnerHistoryUI() {
+    let total = 0;
+    Object.keys(prizeConfig).forEach(prizeName => {
+        const winners = winningHistory.filter(w => w.prizeWon === prizeName);
+        total += winners.length;
+        const card = document.getElementById(`history-card-${prizeName}`);
+        if (!card) return;
+        const badge = card.querySelector('.slot-badge');
+        const listEl = card.querySelector('.winners-list-container');
+        if (badge) badge.textContent = `${winners.length}/${prizeConfig[prizeName].max} suất`;
+        if (listEl) {
+            listEl.innerHTML = winners.length === 0
+                ? `<div class="text-xs text-teal-100/70 italic text-center py-4">Chưa có người trúng</div>`
+                : winners.map(w => {
+                    const keyOrCode = escapeHTML(w.firebaseKey || w.id || w.code || '');
+                    const removeBtn = isAdminLoggedIn
+                        ? `<button type="button" onclick="event.stopPropagation(); deleteLuckyDrawWinner('${keyOrCode}')" title="Xóa riêng kết quả này" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-rose-600 text-white/80 hover:text-white text-xs font-bold shrink-0 transition">✕</button>`
+                        : '';
+                    return `
+                        <div onclick="openDelegateCardModal('${escapeHTML(w.code || w.id || '')}')" class="cursor-pointer p-2.5 rounded-2xl bg-[#00282A]/75 hover:bg-[#00282A] border border-[#FDE047]/35 flex items-center justify-between gap-2 text-xs transition">
                             <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                <img src="${getDelegateAvatarSrc(a)}" alt="${escapeHTML(a.name)}" class="w-9 h-9 rounded-xl object-cover border border-[#FDE047]/60 bg-white shrink-0">
+                                <img src="${getDelegateAvatarSrc(w)}" alt="${escapeHTML(w.name)}" class="w-9 h-9 rounded-xl object-cover border border-[#FDE047]/60 bg-white shrink-0">
                                 <div class="min-w-0 flex-1">
-                                    <div class="font-bold text-white truncate">${escapeHTML(a.name)}</div>
-                                    <div class="font-mono text-[11px] text-[#FDE047] truncate">${escapeHTML(a.code||'\u2014')} · ${escapeHTML(getMemberBranch(a))}</div>
+                                    <div class="font-bold text-white truncate">${escapeHTML(w.name)}</div>
+                                    <div class="font-mono text-[11px] text-[#FDE047] truncate">${escapeHTML(w.code || '—')} · ${escapeHTML(getMemberBranch(w))}</div>
                                 </div>
                             </div>
-                            ${c}
+                            ${removeBtn}
                         </div>
-                    `;}).join('');}});const b=document.getElementById('\x6f\x76\x65\x72\x61\x6c\x6c\x2d\x77\x69\x6e\x6e\x65\x72\x2d\x63\x6f\x75\x6e\x74');if(b)b.textContent=`Tổng đã trao: ${a} / 28 giải`;}function resetLuckyDraw(){if(isDrawing)return;if(!requireAdminAuth('\x6c\xe0\x6d\x20\x6d\u1edb\x69\x20\x6b\x68\x75\x6e\x67\x20\x71\x75\x61\x79'))return;const a=document.getElementById('\x64\x72\x61\x77\x2d\x77\x69\x6e\x6e\x65\x72\x2d\x63\x61\x72\x64\x2d\x73\x6c\x6f\x74');if(a){a.innerHTML=`
+                    `;
+                }).join('');
+        }
+    });
+    const overall = document.getElementById('overall-winner-count');
+    if (overall) overall.textContent = `Tổng đã trao: ${total} / 28 giải`;
+}
+
+function resetLuckyDraw() {
+    if (isDrawing) return;
+    if (!requireAdminAuth('làm mới khung quay')) return;
+
+    const slot = document.getElementById('draw-winner-card-slot');
+    if (slot) {
+        slot.innerHTML = `
             <div class="rounded-[32px] bg-[#00282A]/75 border border-[#FDE047]/35 p-8 sm:p-10 text-center space-y-2.5 shadow-inner">
                 <div id="draw-display-code" class="font-mono text-4xl sm:text-6xl font-black text-[#FDE047] tracking-widest">
                     FAST30-XXXX
@@ -334,41 +2921,566 @@ if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){lucide.createIcons();
                 <h3 id="draw-winner-name" class="text-xl sm:text-2xl font-bold text-white">Sẵn sàng quay số</h3>
                 <p id="draw-winner-company" class="text-xs sm:text-sm text-teal-100/85">Chọn hạng giải phía trên rồi bấm "Bắt đầu quay số"</p>
             </div>
-        `;}}let toastTimeout;function showToast(c){const a=document.getElementById('\x74\x6f\x61\x73\x74\x2d\x62\x6f\x78');const b=document.getElementById('\x74\x6f\x61\x73\x74\x2d\x6d\x65\x73\x73\x61\x67\x65');if(!a||!b)return;b.textContent=c;a.classList.remove('\x74\x72\x61\x6e\x73\x6c\x61\x74\x65\x2d\x79\x2d\x32\x30','\x6f\x70\x61\x63\x69\x74\x79\x2d\x30');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>{a.classList.add('\x74\x72\x61\x6e\x73\x6c\x61\x74\x65\x2d\x79\x2d\x32\x30','\x6f\x70\x61\x63\x69\x74\x79\x2d\x30');},3000);}function copyTextFallback(b){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b).catch(()=>{});return;}const a=document.createElement('\x74\x65\x78\x74\x61\x72\x65\x61');a.value=b;document.body.appendChild(a);a.select();document.execCommand('\x63\x6f\x70\x79');document.body.removeChild(a);}function escapeHTML(a){return String(a||'').replace(/&/g,'\x26\x61\x6d\x70\x3b').replace(/</g,'\x26\x6c\x74\x3b').replace(/>/g,'\x26\x67\x74\x3b').replace(/"/g,'\x26\x71\x75\x6f\x74\x3b');}document.addEventListener("\x44\x4f\x4d\x43\x6f\x6e\x74\x65\x6e\x74\x4c\x6f\x61\x64\x65\x64",()=>{renderBCD();selectPrizeCard('\x47\x69\u1ea3\x69\x20\x42\u1ea3\x79');if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();});function normalizeSearchText(a){return String(a||'').normalize('\x4e\x46\x43').toLowerCase().normalize('\x4e\x46\x44').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'\x64').replace(/\s+/g,'\x20').trim();}function matchesSearch(d,e){const a=String(e||'').normalize('\x4e\x46\x43').toLowerCase().trim();if(!a)return true;const b=String(d||'').normalize('\x4e\x46\x43').toLowerCase();if(b.includes(a))return true;const c=normalizeSearchText(a);const f=normalizeSearchText(b);return c?f.includes(c):true;}function escapeCsvCell(b){const a=String(b??'').replace(/\r?\n/g,'\x20').trim();if(/[",\n;]/.test(a)){return`"${a.replace(/"/g,'\x22\x22')}"`;}return a;}function downloadCsvFile(c,d,e){const f=[d.map(escapeCsvCell).join('\x2c'),...e.map(a=>a.map(escapeCsvCell).join('\x2c'))];const g=new Blob(['\ufeff'+f.join('\x0d\x0a')],{type:'\x74\x65\x78\x74\x2f\x63\x73\x76\x3b\x63\x68\x61\x72\x73\x65\x74\x3d\x75\x74\x66\x2d\x38\x3b'});const b=URL.createObjectURL(g);const a=document.createElement('\x61');a.href=b;a.download=c;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(b);}function getFilteredDelegatesList(){const b=allDelegatesData.filter(a=>a.group&&(a.group.toLowerCase().includes('\x6b\x68\xe1\x63\x68')||a.group.toLowerCase().includes('\u0111\u1ed1\x69\x20\x74\xe1\x63')));const c=allDelegatesData.filter(a=>getMemberBranch(a)==='\x46\x48\x4e');const d=allDelegatesData.filter(a=>getMemberBranch(a)==='\x46\x44\x4e');const e=allDelegatesData.filter(a=>getMemberBranch(a)==='\x46\x53\x47');let a=allDelegatesData;if(currentFilter==='\x6b\x68\x61\x63\x68')a=b;if(currentFilter==='\x66\x68\x6e')a=c;if(currentFilter==='\x66\x64\x6e')a=d;if(currentFilter==='\x66\x73\x67')a=e;if(currentSearchQuery){a=a.filter(a=>{const b=getRelativesArray(a).map(a=>a.name||'').join('\x20');const c=[a.name,a.code,a.phone,a.company,a.group,a.role,b].join('\x20');return matchesSearch(c,currentSearchQuery);});}return a;}function exportDelegatesCSV(){if(!requireAdminAuth('\x6b\u1ebf\x74\x20\x78\x75\u1ea5\x74\x20\x64\x61\x6e\x68\x20\x73\xe1\x63\x68'))return;const a=getFilteredDelegatesList();if(!a.length){showToast("\x4b\x68\xf4\x6e\x67\x20\x63\xf3\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x20\u0111\u1ea1\x69\x20\x62\x69\u1ec3\x75\x20\u0111\u1ec3\x20\x6b\u1ebf\x74\x20\x78\x75\u1ea5\x74\x2e");return;}const b=["\x4d\xe3","\x48\u1ecd\x20\x76\xe0\x20\x74\xea\x6e","\x43\x68\x69\x20\x6e\x68\xe1\x6e\x68","\u0110\u01a1\x6e\x20\x76\u1ecb\x20\x2f\x20\x4e\x68\xf3\x6d","\x43\x68\u1ee9\x63\x20\x76\u1ee5","\x53\u1ed1\x20\u0111\x69\u1ec7\x6e\x20\x74\x68\x6f\u1ea1\x69","\x45\x6d\x61\x69\x6c","\x44\x69\x20\x63\x68\x75\x79\u1ec3\x6e","\x48\x6f\u1ea1\x74\x20\u0111\u1ed9\x6e\x67\x20\x74\x68\x61\x6d\x20\x67\x69\x61","\x4d\xf4\x6e\x20\x74\x68\u1ec3\x20\x74\x68\x61\x6f","\x53\u1ed1\x20\x6e\x67\u01b0\u1edd\x69\x20\x74\x68\xe2\x6e\x20\u0111\x69\x20\x6b\xe8\x6d","\x44\x61\x6e\x68\x20\x73\xe1\x63\x68\x20\x6e\x67\u01b0\u1edd\x69\x20\x74\x68\xe2\x6e"];const c=a.map(a=>{const b=getRelativesArray(a);const c=b.map(a=>`${a.name||''} (${[a.relation,a.type].filter(Boolean).join('\x20\x2d\x20')})`).join('\x3b\x20');return[a.code||'',a.name||'',getMemberBranch(a),a.group||a.company||'',a.role||'',a.phone||'',a.email||'',a.travel||'',a.activity||'',Array.isArray(a.sports)?a.sports.join('\x2c\x20'):'',b.length,c];});const d=new Date().toISOString().slice(0,10);downloadCsvFile(`FAST30-Danh-Sach-${currentFilter}-${d}.csv`,b,c);showToast(`Đã kết xuất ${a.length} đại biểu ra file CSV!`);}function getFilteredSportList(){let a=allDelegatesData.filter(a=>Array.isArray(a.sports)&&a.sports.includes(currentSportTab));if(currentSportBranch!=='\x41\x4c\x4c'){a=a.filter(a=>getMemberBranch(a)===currentSportBranch);}if(currentSportSearch){a=a.filter(a=>{const b=[a.name,a.code,getMemberBranch(a),a.group,a.role,a.company].join('\x20');return matchesSearch(b,currentSportSearch);});}return a;}function exportCurrentSportCSV(){if(!requireAdminAuth('\x6b\u1ebf\x74\x20\x78\x75\u1ea5\x74\x20\x64\x61\x6e\x68\x20\x73\xe1\x63\x68\x20\x74\x68\u1ec3\x20\x74\x68\x61\x6f'))return;const a=getFilteredSportList();if(!a.length){showToast(`Không có FASTer nào ở môn ${currentSportTab} để kết xuất.`);return;}const b=["\x4d\xf4\x6e\x20\x74\x68\x69\x20\u0111\u1ea5\x75","\x4d\xe3","\x48\u1ecd\x20\x76\xe0\x20\x74\xea\x6e","\x43\x68\x69\x20\x6e\x68\xe1\x6e\x68","\u0110\u01a1\x6e\x20\x76\u1ecb\x20\x2f\x20\x4e\x68\xf3\x6d","\x43\x68\u1ee9\x63\x20\x76\u1ee5","\x53\u1ed1\x20\u0111\x69\u1ec7\x6e\x20\x74\x68\x6f\u1ea1\x69","\x54\u1ea5\x74\x20\x63\u1ea3\x20\x6d\xf4\x6e\x20\u0111\xe3\x20\u0111\u0103\x6e\x67\x20\x6b\xfd"];const c=a.map(a=>[currentSportTab,a.code||'',a.name||'',getMemberBranch(a),a.group||a.company||'',a.role||'',a.phone||'',Array.isArray(a.sports)?a.sports.join('\x2c\x20'):'']);const d=normalizeSearchText(currentSportTab).replace(/\s+/g,'\x2d');const e=new Date().toISOString().slice(0,10);downloadCsvFile(`FAST30-The-Thao-${d}-${currentSportBranch}-${e}.csv`,b,c);showToast(`Đã kết xuất ${a.length} VĐV môn ${currentSportTab}!`);}async function generateMockDelegates(a=215){if(!requireAdminAuth(`tạo ${a} CBNV mẫu`))return;const c=confirm(`Bạn có chắc muốn tạo tự động ${a} CBNV mẫu cho 3 miền (FHN, FDN, FSG) lên Firebase không?`);if(!c)return;const b=document.getElementById('\x62\x74\x6e\x2d\x67\x65\x6e\x2d\x6d\x6f\x63\x6b\x2d\x64\x65\x6c\x65\x67\x61\x74\x65\x73');if(b){b.disabled=true;b.innerHTML=`<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang tạo ${a} CBNV...</span>`;if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}try{const d=['\x4e\x67\x75\x79\u1ec5\x6e','\x54\x72\u1ea7\x6e','\x4c\xea','\x50\x68\u1ea1\x6d','\x48\x6f\xe0\x6e\x67','\x48\x75\u1ef3\x6e\x68','\x50\x68\x61\x6e','\x56\u0169','\x56\xf5','\u0110\u1eb7\x6e\x67','\x42\xf9\x69','\u0110\u1ed7','\x48\u1ed3','\x4e\x67\xf4','\x44\u01b0\u01a1\x6e\x67','\x4c\xfd','\u0110\x69\x6e\x68','\x54\x72\u1ecb\x6e\x68','\u0110\xe0\x6f'];const e=['\x56\u0103\x6e','\x54\x68\u1ecb','\x4d\x69\x6e\x68','\x48\x6f\xe0\x6e\x67','\x54\x68\x61\x6e\x68','\x51\x75\u1ed1\x63','\x41\x6e\x68','\u0110\u1ee9\x63','\x4e\x67\u1ecd\x63','\x54\x68\x75','\x48\u1eef\x75','\x47\x69\x61','\x42\u1ea3\x6f','\x50\x68\u01b0\u01a1\x6e\x67','\x4b\x68\xe1\x6e\x68','\x54\x75\u1ea5\x6e','\x48\u1ea3\x69','\x4b\x69\x6d'];const f=['\x41\x6e','\x42\xec\x6e\x68','\x43\x68\xe2\x75','\x43\u01b0\u1edd\x6e\x67','\x44\u0169\x6e\x67','\x44\x75\x79','\x47\x69\x61\x6e\x67','\x48\xe0','\x48\u1ea3\x69','\x48\u1eb1\x6e\x67','\x48\x69\u1ebf\x75','\x48\x6f\x61','\x48\xf9\x6e\x67','\x48\x75\x79','\x48\u01b0\u01a1\x6e\x67','\x4b\x68\x61\x6e\x67','\x4b\x68\xe1\x6e\x68','\x4b\x68\x6f\x61','\x4c\x61\x6e','\x4c\x69\x6e\x68','\x4c\x6f\x6e\x67','\x4d\x61\x69','\x4d\x69\x6e\x68','\x4d\x79','\x4e\x61\x6d','\x4e\x67\x61','\x4e\x67\xe2\x6e','\x4e\x67\x68\u0129\x61','\x4e\x67\x75\x79\xea\x6e','\x4e\x68\x75\x6e\x67','\x50\x68\x6f\x6e\x67','\x50\x68\xfa\x63','\x50\x68\u01b0\u01a1\x6e\x67','\x51\x75\xe2\x6e','\x51\x75\x61\x6e\x67','\x51\x75\u1ef3\x6e\x68','\x53\u01a1\x6e','\x54\xe2\x6d','\x54\xe2\x6e','\x54\x68\u1ea3\x6f','\x54\x68\u1eaf\x6e\x67','\x54\x68\xe0\x6e\x68','\x54\x68\u1ecb\x6e\x68','\x54\x68\x75','\x54\x68\u1ee7\x79','\x54\x72\x61\x6e\x67','\x54\x72\x75\x6e\x67','\x54\xfa','\x54\x75\u1ea5\x6e','\x54\xf9\x6e\x67','\x55\x79\xea\x6e','\x56\xe2\x6e','\x56\x69\u1ec7\x74','\x56\x69\x6e\x68','\x59\u1ebf\x6e'];const c=[{code:'\x46\x48\x4e',group:'\x43\x42\x4e\x56\x20\x46\x41\x53\x54\x20\x48\xe0\x20\x4e\u1ed9\x69\x20\x28\x46\x48\x4e\x29',weight:0.45},{code:'\x46\x53\x47',group:'\x43\x42\x4e\x56\x20\x46\x41\x53\x54\x20\x54\x50\x2e\x48\x43\x4d\x20\x28\x46\x53\x47\x29',weight:0.35},{code:'\x46\x44\x4e',group:'\x43\x42\x4e\x56\x20\x46\x41\x53\x54\x20\u0110\xe0\x20\x4e\u1eb5\x6e\x67\x20\x28\x46\x44\x4e\x29',weight:0.20}];const i=['\x54\u01b0\x20\x76\u1ea5\x6e\x20\u1ee9\x6e\x67\x20\x64\u1ee5\x6e\x67','\x4c\u1ead\x70\x20\x74\x72\xec\x6e\x68\x20\x76\x69\xea\x6e','\x4b\x69\u1ec3\x6d\x20\x74\x68\u1eed\x20\x70\x68\u1ea7\x6e\x20\x6d\u1ec1\x6d\x20\x28\x51\x43\x29','\x50\x68\xe2\x6e\x20\x74\xed\x63\x68\x20\x6e\x67\x68\x69\u1ec7\x70\x20\x76\u1ee5\x20\x28\x42\x41\x29','\x43\x68\u0103\x6d\x20\x73\xf3\x63\x20\x6b\x68\xe1\x63\x68\x20\x68\xe0\x6e\x67','\x4b\x69\x6e\x68\x20\x64\x6f\x61\x6e\x68\x20\x67\x69\u1ea3\x69\x20\x70\x68\xe1\x70','\x54\x72\x69\u1ec3\x6e\x20\x6b\x68\x61\x69\x20\x45\x52\x50','\x48\xe0\x6e\x68\x20\x63\x68\xed\x6e\x68\x20\u2013\x20\x4e\x68\xe2\x6e\x20\x73\u1ef1','\x4b\u1ebf\x20\x74\x6f\xe1\x6e\x20\x6e\u1ed9\x69\x20\x62\u1ed9','\x4d\x61\x72\x6b\x65\x74\x69\x6e\x67\x20\x26\x20\x54\x72\x75\x79\u1ec1\x6e\x20\x74\x68\xf4\x6e\x67'];const j=['\u0110\x69\x20\x63\xf9\x6e\x67\x20\u0111\x6f\xe0\x6e\x20\x46\x41\x53\x54','\x42\x61\x79\x20\u0111\u1ebf\x6e\x20\u0110\u1ed3\x6e\x67\x20\x48\u1edb\x69\x20\x28\x56\x44\x48\x29','\x54\u1ef1\x20\x74\xfa\x63\x20\x70\x68\u01b0\u01a1\x6e\x67\x20\x74\x69\u1ec7\x6e'];const k=['\x54\x68\x61\x6d\x20\x64\u1ef1\x20\x74\x72\u1ecd\x6e\x20\x67\xf3\x69','\x47\x61\x6c\x61\x20\x44\x69\x6e\x6e\x65\x72\x20\x26\x20\x48\u1ed9\x69\x20\x74\x68\x61\x6f\x20\x33\x30\x20\x4e\u0103\x6d','\x47\x61\x6c\x61\x20\x44\x69\x6e\x6e\x65\x72\x20\x26\x20\x54\x65\x61\x6d\x20\x42\x75\x69\x6c\x64\x69\x6e\x67\x20\x42\xe3\x69\x20\x42\x69\u1ec3\x6e'];const l=['\x50\x69\x63\x6b\x6c\x65\x62\x61\x6c\x6c','\x42\xf3\x6e\x67\x20\u0111\xe1','\x43\u1ea7\x75\x20\x6c\xf4\x6e\x67','\x42\u01a1\x69\x20\x6c\u1ed9\x69','\x43\x68\u1ea1\x79\x20\x62\u1ed9'];const m=['\x56\u1ee3\x2f\x43\x68\u1ed3\x6e\x67','\x43\x6f\x6e\x20\x63\xe1\x69','\x42\u1ed1\x2f\x4d\u1eb9'];const n=['\x4e\x67\u01b0\u1edd\x69\x20\x6c\u1edb\x6e','\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3e\x20\x36\x20\x74\x75\u1ed5\x69\x29','\x54\x72\u1ebb\x20\x65\x6d\x20\x28\x3c\x20\x36\x20\x74\x75\u1ed5\x69\x29'];const b=(a)=>a[Math.floor(Math.random()*a.length)];const o=()=>{const a=Math.random();if(a<c[0].weight)return c[0];if(a<c[0].weight+c[1].weight)return c[1];return c[2];};const g=new Set(allDelegatesData.map(a=>String(a.code||'').toUpperCase()));const p=()=>{let a='';let b=0;do{a=`FAST30-${Math.floor(1000+Math.random()*9000)}`;b++;}while(g.has(a)&&b<20000);g.add(a);return a;};const h={};const q=Date.now();for(let c=0;c<a;c++){const a=o();const r=normalizePersonName(`${b(d)} ${b(e)} ${b(f)}`);const s=p();const t=`09${Math.floor(10000000+Math.random()*89999999)}`;const u=normalizeSearchText(r).replace(/\s+/g,'\x2e')+`.${c+1}@fast.com.vn`;const v=[...l].sort(()=>Math.random()-0.5);const w=Math.random()<0.35?0:(Math.random()<0.7?1:2);const x=v.slice(0,w);let g=null;if(Math.random()<0.22){const a=Math.random()<0.65?1:2;g=[];for(let c=0;c<a;c++){g.push({name:normalizePersonName(`${b(d)} ${b(e)} ${b(f)}`),relation:b(m),type:b(n)});}}const y=db.ref('\x64\x65\x6c\x65\x67\x61\x74\x65\x73').push().key;h[y]={code: s,name:r,company:a.group,group:a.group,branch:a.code,role:b(i),phone: t,email:u,travel:b(j),activity:b(k),avatar:null,sports:x,relatives: g,isMockData:true,createdAt:q-c*1000};}await db.ref('\x64\x65\x6c\x65\x67\x61\x74\x65\x73').update(h);showToast(`Đã tạo thành công ${a} CBNV mẫu!`);}catch(a){console.error("\x4c\u1ed7\x69\x20\x74\u1ea1\x6f\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x20\x6d\u1eab\x75\x3a",a);alert("\x4b\x68\xf4\x6e\x67\x20\x74\x68\u1ec3\x20\x74\u1ea1\x6f\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x20\x6d\u1eab\x75\x2e\x20\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6b\x69\u1ec3\x6d\x20\x74\x72\x61\x20\x71\x75\x79\u1ec1\x6e\x20\u0111\u0103\x6e\x67\x20\x6e\x68\u1ead\x70\x20\x42\x54\x43\x20\x76\xe0\x20\x46\x69\x72\x65\x62\x61\x73\x65\x20\x52\x75\x6c\x65\x73\x2e");}finally{if(b){b.disabled=false;b.innerHTML=`<i data-lucide="wand-2" class="w-4 h-4"></i><span>Tạo ${a} CBNV mẫu</span>`;if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}}}async function clearAllDelegatesData(){if(!requireAdminAuth('\x78\xf3\x61\x20\x74\x6f\xe0\x6e\x20\x62\u1ed9\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75'))return;const b=allDelegatesData.length;if(b===0&&winningHistory.length===0){showToast("\x44\x61\x6e\x68\x20\x73\xe1\x63\x68\x20\x68\x69\u1ec7\x6e\x20\x74\u1ea1\x69\x20\u0111\x61\x6e\x67\x20\x74\x72\u1ed1\x6e\x67\x2c\x20\x6b\x68\xf4\x6e\x67\x20\x63\xf3\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x20\u0111\u1ec3\x20\x78\xf3\x61\x2e");return;}const c=prompt(`CẢNH BÁO: Thao tác này sẽ XÓA TOÀN BỘ ${b} bản ghi đại biểu (và dữ liệu quay thưởng liên quan) trên Firebase và không thể hoàn tác.\n\nNhập chính xác chữ "XOA" để xác nhận:`);if(c===null)return;if(c.trim().toUpperCase()!=='\x58\x4f\x41'){alert('\x43\x68\x75\u1ed7\x69\x20\x78\xe1\x63\x20\x6e\x68\u1ead\x6e\x20\x6b\x68\xf4\x6e\x67\x20\x6b\x68\u1edb\x70\x2e\x20\u0110\xe3\x20\x68\u1ee7\x79\x20\x74\x68\x61\x6f\x20\x74\xe1\x63\x20\x78\xf3\x61\x2e');return;}const a=document.getElementById('\x62\x74\x6e\x2d\x63\x6c\x65\x61\x72\x2d\x61\x6c\x6c\x2d\x64\x65\x6c\x65\x67\x61\x74\x65\x73');if(a){a.disabled=true;a.innerHTML=`<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang xóa...</span>`;if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}try{await Promise.all([db.ref('\x64\x65\x6c\x65\x67\x61\x74\x65\x73').remove(),db.ref('\x6c\x75\x63\x6b\x79\x44\x72\x61\x77\x57\x69\x6e\x6e\x65\x72\x73').remove().catch(()=>{})]);currentDelegatePage=1;currentSportPage=1;showToast("\u0110\xe3\x20\x78\xf3\x61\x20\x74\x6f\xe0\x6e\x20\x62\u1ed9\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x20\u0111\u1ea1\x69\x20\x62\x69\u1ec3\x75\x20\x76\xe0\x20\x6b\u1ebf\x74\x20\x71\x75\u1ea3\x20\x71\x75\x61\x79\x20\x74\x68\u01b0\u1edf\x6e\x67\x21");}catch(a){console.error("\x4c\u1ed7\x69\x20\x78\xf3\x61\x20\x74\x6f\xe0\x6e\x20\x62\u1ed9\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x3a",a);alert("\x4b\x68\xf4\x6e\x67\x20\x74\x68\u1ec3\x20\x78\xf3\x61\x20\x74\x6f\xe0\x6e\x20\x62\u1ed9\x20\x64\u1eef\x20\x6c\x69\u1ec7\x75\x2e\x20\x56\x75\x69\x20\x6c\xf2\x6e\x67\x20\x6b\x69\u1ec3\x6d\x20\x74\x72\x61\x20\x71\x75\x79\u1ec1\x6e\x20\u0111\u0103\x6e\x67\x20\x6e\x68\u1ead\x70\x20\x42\x54\x43\x20\x76\xe0\x20\x46\x69\x72\x65\x62\x61\x73\x65\x20\x52\x75\x6c\x65\x73\x2e");}finally{if(a){a.disabled=false;a.innerHTML=`<i data-lucide="trash-2" class="w-4 h-4"></i><span>Xóa toàn bộ dữ liệu</span>`;if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64')lucide.createIcons();}}}function buildLuckyDrawCardHtml(a,b,d,c=false){const e=getDelegateAvatarSrc(a);const f=getMemberBranch(a);const g=c?'\x62\x6f\x72\x64\x65\x72\x2d\x5b\x23\x46\x44\x45\x30\x34\x37\x5d\x20\x72\x69\x6e\x67\x2d\x34\x20\x72\x69\x6e\x67\x2d\x5b\x23\x46\x44\x45\x30\x34\x37\x5d\x2f\x34\x35\x20\x73\x68\x61\x64\x6f\x77\x2d\x5b\x30\x5f\x32\x34\x70\x78\x5f\x36\x35\x70\x78\x5f\x72\x67\x62\x61\x28\x30\x2c\x36\x38\x2c\x37\x31\x2c\x30\x2e\x34\x35\x29\x5d':'\x62\x6f\x72\x64\x65\x72\x2d\x5b\x23\x45\x35\x43\x31\x35\x38\x5d\x20\x73\x68\x61\x64\x6f\x77\x2d\x5b\x30\x5f\x31\x38\x70\x78\x5f\x34\x35\x70\x78\x5f\x72\x67\x62\x61\x28\x30\x2c\x36\x38\x2c\x37\x31\x2c\x30\x2e\x33\x32\x29\x5d';return`
-        <div class="relative rounded-[32px] overflow-hidden border-2 ${g} text-white text-left transition-all duration-200"
+        `;
+    }
+}
+
+// ==================== 16. TIỆN ÍCH CHUNG, XUẤT CSV & DỮ LIỆU MẪU ====================
+let toastTimeout;
+function showToast(msg) {
+    const box = document.getElementById('toast-box');
+    const textEl = document.getElementById('toast-message');
+    if (!box || !textEl) return;
+    textEl.textContent = msg;
+    box.classList.remove('translate-y-20', 'opacity-0');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+    }, 3000);
+}
+
+function copyTextFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+        return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+}
+
+function escapeHTML(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderBCD();
+    selectPrizeCard('Giải Bảy');
+    populateDepartmentDropdownForForm('p-reg', '');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+
+function normalizeSearchText(str) {
+    return String(str || '')
+        .normalize('NFC')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function matchesSearch(targetText, rawQuery) {
+    const qRaw = String(rawQuery || '').normalize('NFC').toLowerCase().trim();
+    if (!qRaw) return true;
+
+    const tRaw = String(targetText || '').normalize('NFC').toLowerCase();
+    if (tRaw.includes(qRaw)) return true;
+
+    const qNorm = normalizeSearchText(qRaw);
+    const tNorm = normalizeSearchText(tRaw);
+    if (!qNorm) return true;
+    if (tNorm.includes(qNorm)) return true;
+
+    const qBusNum = qNorm.replace(/\b0+(\d+)\b/g, '$1');
+    const tBusNum = tNorm.replace(/\b0+(\d+)\b/g, '$1');
+    return tBusNum.includes(qBusNum);
+}
+
+function escapeCsvCell(val) {
+    const str = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+    if (/[",\n;]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+}
+
+function downloadCsvFile(filename, headers, rows) {
+    const lines = [
+        headers.map(escapeCsvCell).join(','),
+        ...rows.map(r => r.map(escapeCsvCell).join(','))
+    ];
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], {
+        type: 'text/csv;charset=utf-8;'
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+function getFilteredDelegatesList() {
+    const khachList = allDelegatesData.filter(item =>
+        item.group && (item.group.toLowerCase().includes('khách') || item.group.toLowerCase().includes('đối tác'))
+    );
+    const fhnList = allDelegatesData.filter(item => getMemberBranch(item) === 'FHN');
+    const fdnList = allDelegatesData.filter(item => getMemberBranch(item) === 'FDN');
+    const fsgList = allDelegatesData.filter(item => getMemberBranch(item) === 'FSG');
+
+    let list = allDelegatesData;
+    if (currentFilter === 'khach') list = khachList;
+    if (currentFilter === 'fhn') list = fhnList;
+    if (currentFilter === 'fdn') list = fdnList;
+    if (currentFilter === 'fsg') list = fsgList;
+
+    if (onlyWithRelatives) {
+        list = list.filter(item => getRelativesArray(item).length > 0);
+    }
+
+    if (currentDepartmentFilter !== 'ALL') {
+        list = list.filter(item => String(item.role || item.department || '').trim() === currentDepartmentFilter);
+    }
+
+    if (currentTravelFilter !== 'ALL') {
+        list = list.filter(item => normalizeTravelMethod(item.travel) === currentTravelFilter);
+    }
+
+    if (currentBusFilter !== 'ALL') {
+        list = list.filter(item => normalizeBusLabel(item.bus) === currentBusFilter);
+    }
+
+    if (currentSearchQuery) {
+        list = list.filter(item => {
+            const relNames = getRelativesArray(item).map(r => r.name || '').join(' ');
+            const searchable = [
+                item.name,
+                item.code,
+                item.bus,
+                item.travel,
+                item.phone,
+                item.company,
+                item.group,
+                item.role,
+                relNames
+            ].join(' ');
+            return matchesSearch(searchable, currentSearchQuery);
+        });
+    }
+    return list;
+}
+
+function exportDelegatesCSV() {
+    if (!requireAdminAuth('kết xuất danh sách')) return;
+    const list = getFilteredDelegatesList();
+    if (!list.length) {
+        showToast("Không có dữ liệu đại biểu để kết xuất.");
+        return;
+    }
+
+    const headers = [
+        "Số xe",
+        "Mã",
+        "Họ và tên",
+        "Chi nhánh",
+        "Đơn vị / Nhóm",
+        "Phòng ban / Bộ phận",
+        "Số điện thoại",
+        "Email",
+        "Di chuyển tới Quảng Bình",
+        "Hoạt động tham gia",
+        "Môn thể thao",
+        "Tổng ghế (gồm người thân)",
+        "Số người thân đi kèm",
+        "Danh sách người thân"
+    ];
+
+    const rows = list.map(item => {
+        const rels = getRelativesArray(item);
+        const relText = rels
+            .map(r => `${r.name || ''} (${[r.relation, r.type].filter(Boolean).join(' - ')})`)
+            .join('; ');
+        return [
+            normalizeBusLabel(item.bus),
+            item.code || '',
+            item.name || '',
+            getMemberBranch(item),
+            item.group || item.company || '',
+            item.role || '',
+            item.phone || '',
+            item.email || '',
+            normalizeTravelMethod(item.travel),
+            item.activity || '',
+            Array.isArray(item.sports) ? item.sports.join(', ') : '',
+            1 + rels.length,
+            rels.length,
+            relText
+        ];
+    });
+
+    const dateTag = new Date().toISOString().slice(0, 10);
+    const filterTags = [currentFilter];
+    if (onlyWithRelatives) filterTags.push('co-nguoi-than');
+    if (currentDepartmentFilter !== 'ALL') filterTags.push(normalizeSearchText(currentDepartmentFilter).replace(/\s+/g, '-'));
+    if (currentTravelFilter !== 'ALL') filterTags.push(normalizeSearchText(currentTravelFilter).replace(/\s+/g, '-'));
+    if (currentBusFilter !== 'ALL') filterTags.push(normalizeSearchText(currentBusFilter).replace(/\s+/g, '-'));
+    downloadCsvFile(`FAST30-Danh-Sach-${filterTags.join('-')}-${dateTag}.csv`, headers, rows);
+    showToast(`Đã kết xuất ${list.length} đại biểu (tổng ${list.reduce((s, i) => s + getDelegateSeatCount(i), 0)} người) ra file CSV!`);
+}
+
+function exportRelativesCSV() {
+    if (!requireAdminAuth('kết xuất danh sách người thân')) return;
+    const baseList = getFilteredDelegatesList();
+    const rows = [];
+
+    baseList.forEach(item => {
+        const rels = getRelativesArray(item);
+        rels.forEach(r => {
+            rows.push([
+                normalizeBusLabel(item.bus),
+                item.code || '',
+                item.name || '',
+                getMemberBranch(item),
+                item.role || item.company || '',
+                item.phone || '',
+                r.name || '',
+                r.relation || '',
+                r.type || '',
+                normalizeTravelMethod(item.travel),
+                item.activity || ''
+            ]);
+        });
+    });
+
+    if (!rows.length) {
+        showToast("Không có người thân đi kèm nào trong bộ lọc hiện tại.");
+        return;
+    }
+
+    const headers = [
+        "Số xe",
+        "Mã CBNV",
+        "Họ tên CBNV",
+        "Chi nhánh",
+        "Phòng ban / Đơn vị",
+        "SĐT CBNV",
+        "Họ tên người thân",
+        "Mối quan hệ",
+        "Đối tượng",
+        "Di chuyển tới Quảng Bình",
+        "Hoạt động tham gia"
+    ];
+
+    const dateTag = new Date().toISOString().slice(0, 10);
+    downloadCsvFile(`FAST30-Danh-Sach-Nguoi-Than-${dateTag}.csv`, headers, rows);
+    showToast(`Đã kết xuất ${rows.length} người thân ra file CSV!`);
+}
+
+function getFilteredSportList() {
+    let list = allDelegatesData.filter(d => Array.isArray(d.sports) && d.sports.includes(currentSportTab));
+    if (currentSportBranch !== 'ALL') {
+        list = list.filter(d => getMemberBranch(d) === currentSportBranch);
+    }
+    if (currentSportSearch) {
+        list = list.filter(d => {
+            const searchable = [
+                d.name,
+                d.code,
+                getMemberBranch(d),
+                d.group,
+                d.role,
+                d.company
+            ].join(' ');
+            return matchesSearch(searchable, currentSportSearch);
+        });
+    }
+    return list;
+}
+
+function exportCurrentSportCSV() {
+    if (!requireAdminAuth('kết xuất danh sách thể thao')) return;
+    const list = getFilteredSportList();
+    if (!list.length) {
+        showToast(`Không có FASTer nào ở môn ${currentSportTab} để kết xuất.`);
+        return;
+    }
+
+    const headers = [
+        "Môn thi đấu",
+        "Mã",
+        "Họ và tên",
+        "Chi nhánh",
+        "Đơn vị / Nhóm",
+        "Phòng ban",
+        "Số điện thoại",
+        "Tất cả môn đã đăng ký"
+    ];
+
+    const rows = list.map(item => [
+        currentSportTab,
+        item.code || '',
+        item.name || '',
+        getMemberBranch(item),
+        item.group || item.company || '',
+        item.role || '',
+        item.phone || '',
+        Array.isArray(item.sports) ? item.sports.join(', ') : ''
+    ]);
+
+    const slugSport = normalizeSearchText(currentSportTab).replace(/\s+/g, '-');
+    const dateTag = new Date().toISOString().slice(0, 10);
+    downloadCsvFile(`FAST30-The-Thao-${slugSport}-${currentSportBranch}-${dateTag}.csv`, headers, rows);
+    showToast(`Đã kết xuất ${list.length} VĐV môn ${currentSportTab}!`);
+}
+
+async function generateMockDelegates(totalCount = 215) {
+    if (!requireAdminAuth(`tạo ${totalCount} CBNV mẫu`)) return;
+
+    const ok = confirm(
+        `Bạn có chắc muốn tạo tự động ${totalCount} CBNV mẫu cho 3 miền (FHN, FDN, FSG) theo cây phòng ban và đề xuất xe 45 chỗ lên Firebase không?`
+    );
+    if (!ok) return;
+
+    const btn = document.getElementById('btn-gen-mock-delegates');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang tạo ${totalCount} CBNV...</span>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    try {
+        const lastNames = [
+            'Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Huỳnh', 'Phan', 'Vũ', 'Võ',
+            'Đặng', 'Bùi', 'Đỗ', 'Hồ', 'Ngô', 'Dương', 'Lý', 'Đinh', 'Trịnh', 'Đào'
+        ];
+        const middleNames = [
+            'Văn', 'Thị', 'Minh', 'Hoàng', 'Thanh', 'Quốc', 'Anh', 'Đức', 'Ngọc',
+            'Thu', 'Hữu', 'Gia', 'Bảo', 'Phương', 'Khánh', 'Tuấn', 'Hải', 'Kim'
+        ];
+        const firstNames = [
+            'An', 'Bình', 'Châu', 'Cường', 'Dũng', 'Duy', 'Giang', 'Hà', 'Hải',
+            'Hằng', 'Hiếu', 'Hoa', 'Hùng', 'Huy', 'Hương', 'Khang', 'Khánh', 'Khoa',
+            'Lan', 'Linh', 'Long', 'Mai', 'Minh', 'My', 'Nam', 'Nga', 'Ngân', 'Nghĩa',
+            'Nguyên', 'Nhung', 'Phong', 'Phúc', 'Phương', 'Quân', 'Quang', 'Quỳnh',
+            'Sơn', 'Tâm', 'Tân', 'Thảo', 'Thắng', 'Thành', 'Thịnh', 'Thu', 'Thủy',
+            'Trang', 'Trung', 'Tú', 'Tuấn', 'Tùng', 'Uyên', 'Vân', 'Việt', 'Vinh', 'Yến'
+        ];
+
+        const branches = [
+            { code: 'FHN', group: 'CBNV FAST Hà Nội (FHN)', weight: 0.45 },
+            { code: 'FSG', group: 'CBNV FAST TP.HCM (FSG)', weight: 0.35 },
+            { code: 'FDN', group: 'CBNV FAST Đà Nẵng (FDN)', weight: 0.20 }
+        ];
+
+        const travels = [
+            'Máy bay',
+            'Tàu hỏa',
+            'Tự túc'
+        ];
+
+        const activities = [
+            'Tham dự trọn gói',
+            'Gala Dinner & Hội thao 30 Năm',
+            'Gala Dinner & Team Building Bãi Biển'
+        ];
+
+        const sportsPool = ['Pickleball', 'Bóng đá', 'Cầu lông', 'Bơi lội', 'Chạy bộ'];
+        const relations = ['Vợ/Chồng', 'Con cái', 'Bố/Mẹ'];
+        const relTypes = ['Người lớn', 'Trẻ em (> 6 tuổi)', 'Trẻ em (< 6 tuổi)'];
+
+        const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const pickBranch = () => {
+            const r = Math.random();
+            if (r < branches[0].weight) return branches[0];
+            if (r < branches[0].weight + branches[1].weight) return branches[1];
+            return branches[2];
+        };
+
+        const usedCodes = new Set(
+            allDelegatesData.map(d => String(d.code || '').toUpperCase())
+        );
+
+        const generateUniqueCode = () => {
+            let code = '';
+            let guard = 0;
+            do {
+                code = `FAST30-${Math.floor(1000 + Math.random() * 9000)}`;
+                guard++;
+            } while (usedCodes.has(code) && guard < 20000);
+            usedCodes.add(code);
+            return code;
+        };
+
+        const generatedRecords = [];
+        const baseTime = Date.now();
+
+        for (let i = 0; i < totalCount; i++) {
+            const branchObj = pickBranch();
+            const deptList = (BRANCH_DEPARTMENTS[branchObj.code] || ['Khác']).filter(d => d !== 'Khác');
+            const fullName = normalizePersonName(`${pickRandom(lastNames)} ${pickRandom(middleNames)} ${pickRandom(firstNames)}`);
+            const code = generateUniqueCode();
+            const phone = `09${Math.floor(10000000 + Math.random() * 89999999)}`;
+            const slugEmail = normalizeSearchText(fullName).replace(/\s+/g, '.') + `.${i + 1}@fast.com.vn`;
+
+            const shuffledSports = [...sportsPool].sort(() => Math.random() - 0.5);
+            const sportCount = Math.random() < 0.35 ? 0 : (Math.random() < 0.7 ? 1 : 2);
+            const chosenSports = shuffledSports.slice(0, sportCount);
+
+            let relatives = null;
+            if (Math.random() < 0.22) {
+                const relCount = Math.random() < 0.65 ? 1 : 2;
+                relatives = [];
+                for (let r = 0; r < relCount; r++) {
+                    relatives.push({
+                        name: normalizePersonName(`${pickRandom(lastNames)} ${pickRandom(middleNames)} ${pickRandom(firstNames)}`),
+                        relation: pickRandom(relations),
+                        type: pickRandom(relTypes)
+                    });
+                }
+            }
+
+            const newKey = db.ref('delegates').push().key;
+            generatedRecords.push({
+                firebaseKey: newKey,
+                id: newKey,
+                code,
+                name: fullName,
+                company: branchObj.group,
+                group: branchObj.group,
+                branch: branchObj.code,
+                role: pickRandom(deptList),
+                phone,
+                email: slugEmail,
+                travel: pickRandom(travels),
+                activity: pickRandom(activities),
+                avatar: null,
+                sports: chosenSports,
+                relatives,
+                isMockData: true,
+                createdAt: baseTime - i * 1000
+            });
+        }
+
+        const { assignments } = computeAutoBusPlan([...allDelegatesData, ...generatedRecords]);
+        const updates = {};
+
+        allDelegatesData.forEach(existing => {
+            const key = existing.firebaseKey || existing.id;
+            const assigned = assignments.get(key);
+            if (key && assigned && existing.bus !== assigned.busLabel) {
+                updates[`${key}/bus`] = assigned.busLabel;
+            }
+        });
+
+        generatedRecords.forEach(rec => {
+            const assigned = assignments.get(rec.firebaseKey);
+            const { firebaseKey, id, ...payload } = rec;
+            payload.bus = assigned ? assigned.busLabel : null;
+            updates[firebaseKey] = payload;
+        });
+
+        await db.ref('delegates').update(updates);
+        showToast(`Đã tạo thành công ${totalCount} CBNV mẫu kèm đề xuất xe 45 chỗ!`);
+    } catch (err) {
+        console.error("Lỗi tạo dữ liệu mẫu:", err);
+        alert("Không thể tạo dữ liệu mẫu. Vui lòng kiểm tra quyền đăng nhập BTC và Firebase Rules.");
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="wand-2" class="w-4 h-4"></i><span>Tạo ${totalCount} CBNV mẫu</span>`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+    }
+}
+
+async function clearAllDelegatesData() {
+    if (!requireAdminAuth('xóa toàn bộ dữ liệu')) return;
+
+    const totalRecords = allDelegatesData.length;
+    if (totalRecords === 0 && winningHistory.length === 0) {
+        showToast("Danh sách hiện tại đang trống, không có dữ liệu để xóa.");
+        return;
+    }
+
+    const confirmText = prompt(
+        `CẢNH BÁO: Thao tác này sẽ XÓA TOÀN BỘ ${totalRecords} bản ghi đại biểu (và dữ liệu quay thưởng liên quan) trên Firebase và không thể hoàn tác.\n\nNhập chính xác chữ "XOA" để xác nhận:`
+    );
+
+    if (confirmText === null) return;
+    if (confirmText.trim().toUpperCase() !== 'XOA') {
+        alert('Chuỗi xác nhận không khớp. Đã hủy thao tác xóa.');
+        return;
+    }
+
+    const btn = document.getElementById('btn-clear-all-delegates');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang xóa...</span>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    try {
+        await Promise.all([
+            db.ref('delegates').remove(),
+            db.ref('luckyDrawWinners').remove().catch(() => {})
+        ]);
+
+        currentDelegatePage = 1;
+        currentSportPage = 1;
+        showToast("Đã xóa toàn bộ dữ liệu đại biểu và kết quả quay thưởng!");
+    } catch (err) {
+        console.error("Lỗi xóa toàn bộ dữ liệu:", err);
+        alert("Không thể xóa toàn bộ dữ liệu. Vui lòng kiểm tra quyền đăng nhập BTC và Firebase Rules.");
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="trash-2" class="w-4 h-4"></i><span>Xóa toàn bộ</span>`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+    }
+}
+
+function buildLuckyDrawCardHtml(person, prizeName, slotText, isWinner = false) {
+    const avatarSrc = getDelegateAvatarSrc(person);
+    const branch = getMemberBranch(person);
+    const frameRing = isWinner
+        ? 'border-[#FDE047] ring-4 ring-[#FDE047]/45 shadow-[0_24px_65px_rgba(0,68,71,0.45)]'
+        : 'border-[#E5C158] shadow-[0_18px_45px_rgba(0,68,71,0.32)]';
+
+    return `
+        <div class="relative rounded-[32px] overflow-hidden border-2 ${frameRing} text-white text-left transition-all duration-200"
              style="background: radial-gradient(circle at 88% 12%, rgba(253, 224, 71, 0.24), transparent 42%), radial-gradient(circle at 12% 88%, rgba(255, 107, 53, 0.22), transparent 45%), linear-gradient(145deg, #003E41 0%, #00686B 55%, #00898E 100%);">
 
-            <!-- Đầu thẻ -->
             <div class="px-5 sm:px-7 py-3 sm:py-3.5 bg-[#00282A]/80 border-b border-[#E5C158]/35 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-					${buildFast30CardLogoHtml()}
-					<span class="text-[9px] sm:text-sm font-extrabold uppercase tracking-wider sm:tracking-[0.14em] text-[#FDE047] truncate">
-						FAST 30 NĂM<br>1997–2027
-					</span>
-				</div>				
+                    ${buildFast30CardLogoHtml()}
+                    <span class="text-[9px] sm:text-sm font-extrabold uppercase tracking-wider sm:tracking-[0.14em] text-[#FDE047] truncate">
+                        FAST 30 NĂM<br>1997–2027
+                    </span>
+                </div>
                 <span class="px-3.5 py-1 rounded-full bg-[#FF6B35] text-white font-mono text-xs sm:text-sm font-extrabold shadow whitespace-nowrap shrink-0">
-                    ${escapeHTML(a.code||'\x46\x41\x53\x54\x33\x30\x2d\x58\x58\x58\x58')}
+                    ${escapeHTML(person.code || 'FAST30-XXXX')}
                 </span>
             </div>
 
-            <!-- Thân thẻ (đã bỏ Chương trình & Môn thể thao) -->
             <div class="p-5 sm:p-7 space-y-5">
                 <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
                     <div class="relative shrink-0">
                         <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl p-1.5 bg-gradient-to-br from-[#FDE047] via-amber-300 to-[#FF6B35] shadow-xl">
-                            <img src="${e}" alt="${escapeHTML(a.name||'\x43\x42\x4e\x56')}" class="w-full h-full object-cover rounded-[20px] bg-white">
+                            <img src="${avatarSrc}" alt="${escapeHTML(person.name || 'CBNV')}" class="w-full h-full object-cover rounded-[20px] bg-white">
                         </div>
                     </div>
 
                     <div class="min-w-0 flex-1 w-full text-center sm:text-left space-y-1.5">
                         <span class="inline-block px-3 py-1 rounded-xl bg-white/15 border border-[#FDE047]/40 text-[11px] font-extrabold uppercase tracking-wider text-[#FDE047]">
-                            CHI NHÁNH ${escapeHTML(f)}
+                            CHI NHÁNH ${escapeHTML(branch)}
                         </span>
                         <h4 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug break-words">
-                            ${escapeHTML(a.name||'')}
+                            ${escapeHTML(person.name || '')}
                         </h4>
                         <p class="text-sm text-teal-100 font-semibold">
-                            ${escapeHTML(a.role||a.group||'\x43\x42\x4e\x56\x20\x46\x41\x53\x54')}
+                            ${escapeHTML(person.role || person.group || 'CBNV FAST')}
                         </p>
                         <p class="text-xs sm:text-sm text-amber-200/95 font-medium">
                             Quảng Bình · 10–13/07/2027
@@ -376,32 +3488,35 @@ if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){lucide.createIcons();
                     </div>
                 </div>
 
-                <!-- Dải thông báo hạng giải -->
                 <div class="px-4 py-2.5 rounded-2xl bg-[#00282A]/75 border border-[#FDE047]/55 flex items-center justify-between gap-2 text-xs sm:text-sm">
                     <span class="font-extrabold uppercase tracking-wider text-[#FDE047]">
-                        ${c?`🏆 CHÚC MỪNG TRÚNG ${escapeHTML(b)}`:`🎰 ĐANG QUAY ${escapeHTML(b)}`}
+                        ${isWinner ? `🏆 CHÚC MỪNG TRÚNG ${escapeHTML(prizeName)}` : `🎰 ĐANG QUAY ${escapeHTML(prizeName)}`}
                     </span>
                     <span class="font-mono font-bold text-amber-200 shrink-0">
-                        ${escapeHTML(d)}
+                        ${escapeHTML(slotText)}
                     </span>
                 </div>
 
-                <!-- Chân thẻ -->
                 <div class="pt-3 border-t border-white/15 text-center text-xs sm:text-sm text-amber-100/95 italic">
                     “Am hiểu nghiệp vụ, Tận tâm đồng hành”
                 </div>
             </div>
         </div>
-    `;}function buildFast30CardLogoHtml(){const a=Math.random().toString(36).slice(2,7);return`
+    `;
+}
+
+function buildFast30CardLogoHtml() {
+    const uid = Math.random().toString(36).slice(2, 7);
+    return `
         <div class="px-2 py-1 rounded-xl bg-white border border-[#D4AF37] shadow-sm inline-flex items-center justify-center shrink-0">
             <svg viewBox="0 0 320 225" class="h-8 sm:h-10 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo FAST 30 Năm">
                 <defs>
-                    <linearGradient id="tealCardLogo-${a}" x1="0" y1="0" x2="1" y2="1">
+                    <linearGradient id="tealCardLogo-${uid}" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stop-color="#00B5BC"/>
                         <stop offset="55%" stop-color="#00898E"/>
                         <stop offset="100%" stop-color="#005F63"/>
                     </linearGradient>
-                    <linearGradient id="goldCardLogo-${a}" x1="0" y1="0" x2="1" y2="1">
+                    <linearGradient id="goldCardLogo-${uid}" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stop-color="#F7E08B"/>
                         <stop offset="45%" stop-color="#D4AF37"/>
                         <stop offset="100%" stop-color="#A67C1E"/>
@@ -409,10 +3524,10 @@ if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){lucide.createIcons();
                 </defs>
                 <text x="28" y="32" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="4" fill="#00898E">FAST</text>
                 <polygon points="54.5,19.5 57.5,25 51.5,25" fill="#E53E3E"/>
-                <path d="M32,42 H126 L104,84 H114 C136,84 148,98 148,120 C148,148 126,166 90,166 C60,166 36,154 24,134 L48,118 C56,130 70,138 88,138 C106,138 118,129 118,116 C118,104 108,97 90,97 H72 L94,64 H32 Z" fill="url(#tealCardLogo-${a})" stroke="#D4AF37" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M32,42 H126 L104,84 H114 C136,84 148,98 148,120 C148,148 126,166 90,166 C60,166 36,154 24,134 L48,118 C56,130 70,138 88,138 C106,138 118,129 118,116 C118,104 108,97 90,97 H72 L94,64 H32 Z" fill="url(#tealCardLogo-${uid})" stroke="#D4AF37" stroke-width="3.5" stroke-linejoin="round"/>
                 <g transform="translate(216, 103)">
-                    <ellipse cx="0" cy="0" rx="64" ry="62" fill="url(#tealCardLogo-${a})" stroke="#D4AF37" stroke-width="3.5"/>
-                    <ellipse cx="4" cy="2" rx="46" ry="45" fill="url(#goldCardLogo-${a})"/>
+                    <ellipse cx="0" cy="0" rx="64" ry="62" fill="url(#tealCardLogo-${uid})" stroke="#D4AF37" stroke-width="3.5"/>
+                    <ellipse cx="4" cy="2" rx="46" ry="45" fill="url(#goldCardLogo-${uid})"/>
                     <ellipse cx="-5" cy="0" rx="34" ry="35" fill="#FFFFFF"/>
                 </g>
                 <path d="M44,183 C112,163 202,155 292,158 C296,158 297,163 292,164 C206,169 118,179 50,195 C42,197 38,185 44,183 Z" fill="#00979C" stroke="#D4AF37" stroke-width="2.2"/>
@@ -420,4 +3535,5 @@ if(typeof lucide!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){lucide.createIcons();
                 <text x="160" y="213" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13.2" letter-spacing="0.4" fill="#007A7E">AM HIỂU NGHIỆP VỤ, TẬN TÂM ĐỒNG HÀNH</text>
             </svg>
         </div>
-    `;}
+    `;
+}
