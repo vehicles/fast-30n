@@ -1276,11 +1276,11 @@ function renderSportsView() {
                             <img src="${getDelegateAvatarSrc(item)}" alt="${escapeHTML(item.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
                             <div>
                                 <div class="font-bold text-fast-textMain">${escapeHTML(item.name)}</div>
-                                <div class="text-[11px] text-slate-400">${escapeHTML(item.role || '')}</div>
+                                <div class="text-[11px] text-slate-400">Chi nhánh ${escapeHTML(getMemberBranch(item))}</div>
                             </div>
                         </div>
                     </td>
-                    <td class="p-4 text-xs text-slate-600">${escapeHTML(item.company || getMemberBranch(item) || '—')}</td>
+                    <td class="p-4 text-xs font-semibold text-fast-textMain">${escapeHTML(item.role || item.department || '—')}</td>
                     <td class="p-4"><span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-fast-dark/10 text-fast-dark">${escapeHTML(item.group || getMemberBranch(item) || '—')}</span></td>
                     <td class="p-4 text-xs">
                         <div class="font-semibold text-fast-textMain">${escapeHTML(item.activity || '—')}</div>
@@ -1731,12 +1731,12 @@ function updateDelegatesUI() {
                             <img src="${getDelegateAvatarSrc(item)}" alt="${escapeHTML(item.name)}" class="w-9 h-9 rounded-xl object-cover border border-fast-border shrink-0">
                             <div>
                                 <div class="font-bold text-fast-textMain">${escapeHTML(item.name)}</div>
-                                <div class="text-[11px] text-slate-400">${escapeHTML(item.role || '')}</div>
+                                <div class="text-[11px] text-slate-400">Chi nhánh ${escapeHTML(getMemberBranch(item))}</div>
                             </div>
                         </div>
                         ${relDetailHtml}
                     </td>
-                    <td class="p-4 text-xs text-slate-600">${escapeHTML(item.company || '—')}</td>
+                    <td class="p-4 text-xs font-semibold text-fast-textMain">${escapeHTML(item.role || item.department || '—')}</td>
                     <td class="p-4"><span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-fast-dark/10 text-fast-dark">${escapeHTML(item.group)}</span></td>
                     <td class="p-4 text-xs">
                         <div class="font-semibold text-fast-textMain">${escapeHTML(item.activity || '—')}</div>
